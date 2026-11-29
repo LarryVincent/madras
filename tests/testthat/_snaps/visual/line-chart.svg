@@ -61,12 +61,12 @@
 <text x='661.41' y='532.80' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2026</text>
 <text x='690.11' y='544.24' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='19.01px' lengthAdjust='spacingAndGlyphs'>Year</text>
 <text transform='translate(36.08,121.86) rotate(-90)' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='23.52px' lengthAdjust='spacingAndGlyphs'>Score</text>
-<line x1='37.34' y1='96.04' x2='51.17' y2='96.04' style='stroke-width: 1.12; stroke: #C0292D; stroke-linecap: butt;' />
-<circle cx='44.26' cy='96.04' r='2.04' style='stroke-width: 0.74; stroke: #C0292D; fill: #C0292D;' />
-<line x1='89.61' y1='96.04' x2='103.43' y2='96.04' style='stroke-width: 1.12; stroke: #463752; stroke-linecap: butt;' />
-<circle cx='96.52' cy='96.04' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
-<text x='58.62' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='23.53px' lengthAdjust='spacingAndGlyphs'>Acme</text>
-<text x='110.89' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='15.85px' lengthAdjust='spacingAndGlyphs'>Bolt</text>
+<line x1='31.62' y1='96.04' x2='45.44' y2='96.04' style='stroke-width: 1.12; stroke: #C0292D; stroke-linecap: butt;' />
+<circle cx='38.53' cy='96.04' r='2.04' style='stroke-width: 0.74; stroke: #C0292D; fill: #C0292D;' />
+<line x1='83.88' y1='96.04' x2='97.70' y2='96.04' style='stroke-width: 1.12; stroke: #463752; stroke-linecap: butt;' />
+<circle cx='90.79' cy='96.04' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<text x='52.90' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='23.53px' lengthAdjust='spacingAndGlyphs'>Acme</text>
+<text x='105.16' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='15.85px' lengthAdjust='spacingAndGlyphs'>Bolt</text>
 <text x='29.89' y='64.23' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='106.10px' lengthAdjust='spacingAndGlyphs'>Index, 2019 to 2026</text>
 <text x='29.89' y='42.28' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='97.07px' lengthAdjust='spacingAndGlyphs'>Brand score</text>
 </g>

@@ -136,6 +136,8 @@ theme_madras <- function(base_family = "Hanken Grotesk",
       legend.position = legend_position,
       legend.justification = "left",
       legend.location = "plot",
+      # No left margin, so the first key lines up with the title's left edge.
+      legend.margin = ggplot2::margin(base_size / 2, base_size / 2, base_size / 2, 0),
       legend.title = blank,
 
       panel.grid.major.x = grid_line("X", grid_major_width),

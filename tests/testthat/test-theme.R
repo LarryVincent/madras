@@ -80,6 +80,8 @@ test_that("the house legend is on top, flush left with the plot, and untitled", 
   expect_equal(th$legend.justification, "left")
   expect_equal(th$legend.location, "plot")
   expect_s3_class(th$legend.title, "ggplot2::element_blank")
+  # no left margin: the keys start at the title's left edge
+  expect_equal(as.numeric(th$legend.margin), c(5.75, 5.75, 5.75, 0))
 
   expect_equal(formals(theme_madras)$legend_position, "top")
   expect_equal(test_theme(legend_position = "right")$legend.position, "right")

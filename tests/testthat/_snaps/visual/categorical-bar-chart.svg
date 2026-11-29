@@ -52,14 +52,14 @@
 <text x='599.92' y='514.77' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='26.20px' lengthAdjust='spacingAndGlyphs'>West</text>
 <text x='690.11' y='526.22' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='28.52px' lengthAdjust='spacingAndGlyphs'>Region</text>
 <text transform='translate(36.08,121.86) rotate(-90)' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='24.02px' lengthAdjust='spacingAndGlyphs'>Share</text>
-<rect x='36.36' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #C0292D;' />
-<rect x='83.51' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #463752;' />
-<rect x='134.75' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A6880;' />
-<rect x='187.53' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #DBA940;' />
-<text x='58.62' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='18.41px' lengthAdjust='spacingAndGlyphs'>East</text>
-<text x='105.78' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='22.50px' lengthAdjust='spacingAndGlyphs'>North</text>
-<text x='157.01' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='24.05px' lengthAdjust='spacingAndGlyphs'>South</text>
-<text x='209.80' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='20.96px' lengthAdjust='spacingAndGlyphs'>West</text>
+<rect x='30.63' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #C0292D;' />
+<rect x='77.78' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #463752;' />
+<rect x='129.02' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A6880;' />
+<rect x='181.80' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #DBA940;' />
+<text x='52.90' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='18.41px' lengthAdjust='spacingAndGlyphs'>East</text>
+<text x='100.05' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='22.50px' lengthAdjust='spacingAndGlyphs'>North</text>
+<text x='151.28' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='24.05px' lengthAdjust='spacingAndGlyphs'>South</text>
+<text x='204.07' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='20.96px' lengthAdjust='spacingAndGlyphs'>West</text>
 <text x='29.89' y='64.23' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='124.10px' lengthAdjust='spacingAndGlyphs'>Percent of respondents</text>
 <text x='29.89' y='42.28' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='127.09px' lengthAdjust='spacingAndGlyphs'>Share by region</text>
 <text x='690.11' y='544.24' text-anchor='end' style='font-size: 9.00px; font-style: italic; fill: #28282B; font-family: sans;' textLength='87.57px' lengthAdjust='spacingAndGlyphs'>Source: example data</text>
