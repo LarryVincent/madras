@@ -21,20 +21,32 @@ test_that("discrete scales pass arguments on and reject unknown palettes", {
 })
 
 test_that("a categorical scale with too many groups fails clearly at draw time", {
-  df <- data.frame(x = letters[1:6], y = 1:6)
-  p <- ggplot(df, aes(x, y, fill = x)) + geom_col() + scale_fill_madras_d()
-  expect_error(ggplot_build(p), "has 5 colors, but 6 were requested")
+  groups <- function(n) {
+    df <- data.frame(x = letters[seq_len(n)], y = seq_len(n))
+    ggplot(df, aes(x, y, fill = x)) + geom_col() + scale_fill_madras_d()
+  }
+  expect_error(ggplot_build(groups(9)), "has 8 colors, but 9 were requested")
+  expect_no_error(ggplot_build(groups(8)))
 })
 
 test_that("continuous scales run through the palette's anchors", {
   p <- ggplot(bars, aes(x, y, fill = y)) + geom_col()
   fill <- resolved(p + scale_fill_madras_c())$fill
-  expect_equal(fill[c(1, 2)], unname(madras_colors[c("warm-white", "charcoal")]))
+  expect_equal(fill[c(1, 2)], unname(madras_colors[c("warm-white", "plum")]))
   rev_fill <- resolved(p + scale_fill_madras_c(reverse = TRUE))$fill
-  expect_equal(rev_fill[c(1, 2)], unname(madras_colors[c("charcoal", "warm-white")]))
+  expect_equal(rev_fill[c(1, 2)], unname(madras_colors[c("plum", "warm-white")]))
+  # the default is seq_purple, under either name
+  expect_equal(resolved(p + scale_fill_madras_c("seq_purple"))$fill, fill)
+
+  # a ramp is drawn through every one of its steps
+  for (name in c("seq_purple", "seq_red", "seq_cobalt", "quiet_sage")) {
+    steps <- data.frame(x = seq_along(madras_palettes[[name]]), y = 1)
+    ramp <- ggplot(steps, aes(x, y, fill = x)) + geom_tile() + scale_fill_madras_c(name)
+    expect_equal(layer_data(ramp)$fill, madras_palettes[[name]], info = name)
+  }
 
   q <- ggplot(bars, aes(x, y, colour = y)) + geom_point()
-  expect_equal(resolved(q + scale_colour_madras_c())$colour[2], madras_colors[["charcoal"]])
+  expect_equal(resolved(q + scale_colour_madras_c("seq_neutral"))$colour[2], madras_colors[["charcoal"]])
   expect_identical(scale_color_madras_c, scale_colour_madras_c)
   expect_error(scale_fill_madras_c("rainbow"), "must be one of")
   expect_error(scale_colour_madras_c(reverse = 1), "`TRUE` or `FALSE`")
@@ -61,6 +73,31 @@ test_that("diverging scales put the neutral color on the midpoint", {
 
   q <- ggplot(df, aes(x, y, colour = z)) + geom_point()
   expect_equal(layer_data(q + scale_colour_madras_div())$colour[3], madras_colors[["warm-white"]])
+})
+
+test_that("diverging_green and quiet center on their neutral color", {
+  df <- data.frame(x = 1:5, y = 1, z = c(-2, -1, 0, 1, 2))
+  p <- ggplot(df, aes(x, y, fill = z)) + geom_tile()
+  green <- layer_data(p + scale_fill_madras_div(palette = "diverging_green"))$fill
+  expect_equal(green, madras_pal("diverging_green")(5))
+  quiet <- layer_data(p + scale_fill_madras_div(palette = "quiet"))$fill
+  expect_equal(quiet, madras_pal("quiet")(5))
+
+  # lopsided data and a moved midpoint keep the neutral color on the midpoint
+  lopsided <- data.frame(x = 1:3, y = 1, z = c(-1, 0, 8))
+  short <- layer_data(
+    ggplot(lopsided, aes(x, y, fill = z)) + geom_tile() +
+      scale_fill_madras_div(palette = "diverging_green")
+  )$fill
+  expect_equal(short[2:3], c("#D9CFC7", "#3C6046"))
+  expect_false(short[1] %in% c("#463752", "#8A7A8A"))
+  shifted <- layer_data(p + scale_fill_madras_div(midpoint = 2, palette = "diverging_green"))$fill
+  expect_equal(shifted[5], "#D9CFC7")
+  flipped <- layer_data(p + scale_fill_madras_div(reverse = TRUE, palette = "quiet"))$fill
+  expect_equal(flipped, rev(madras_pal("quiet")(5)))
+
+  q <- ggplot(df, aes(x, y, colour = z)) + geom_point()
+  expect_equal(layer_data(q + scale_colour_madras_div(palette = "quiet"))$colour[3], "#FAF9F7")
   expect_identical(scale_color_madras_div, scale_colour_madras_div)
 })
 
@@ -68,6 +105,7 @@ test_that("diverging scales reject bad input", {
   expect_error(scale_fill_madras_div(midpoint = "0"), "single number")
   expect_error(scale_fill_madras_div(midpoint = c(0, 1)), "single number")
   expect_error(scale_colour_madras_div(reverse = "no"), "`TRUE` or `FALSE`")
+  expect_error(scale_fill_madras_div(palette = "seq_purple"), "must be one of")
 })
 
 test_that("the Likert scale colors an ordered factor, which theme palettes skip", {
@@ -89,15 +127,27 @@ test_that("the Likert scale keeps unused levels and works from 2 to 11 points", 
     sort(madras_pal("likert")(5)[-3])
   )
 
-  for (n in c(2, 11)) {
+  points <- function(n, ...) {
     df <- data.frame(x = 1, y = 1, a = factor(seq_len(n), ordered = TRUE))
-    q <- ggplot(df, aes(x, y, fill = a)) + geom_col() + scale_fill_madras_likert()
-    expect_equal(layer_data(q)$fill, madras_pal("likert")(n))
+    ggplot(df, aes(x, y, fill = a)) + geom_col() + scale_fill_madras_likert(...)
   }
-  for (n in c(1, 12)) {
-    df <- data.frame(x = 1, y = 1, a = factor(seq_len(n), ordered = TRUE))
-    q <- ggplot(df, aes(x, y, fill = a)) + geom_col() + scale_fill_madras_likert()
-    expect_error(ggplot_build(q), "works for 2 to 11 points")
+  for (palette in c("likert", "quiet")) {
+    for (n in 2:11) {
+      expect_equal(layer_data(points(n, palette = palette))$fill, madras_pal(palette)(n))
+    }
+    for (n in c(1, 12)) {
+      expect_error(ggplot_build(points(n, palette = palette)), "works for 2 to 11 points")
+    }
   }
   expect_error(scale_fill_madras_likert(reverse = "yes"), "`TRUE` or `FALSE`")
+})
+
+test_that("the quiet Likert scale centers an odd count on warm-white", {
+  p <- ggplot(likert, aes(share, item, fill = answer)) + geom_col()
+  fill <- layer_data(p + scale_fill_madras_likert(palette = "quiet"))
+  expect_setequal(fill$fill, madras_pal("quiet")(5))
+  expect_equal(fill$fill[fill$group == 3][1], madras_colors[["warm-white"]])
+  reversed <- layer_data(p + scale_fill_madras_likert(palette = "quiet", reverse = TRUE))
+  expect_equal(reversed$fill[reversed$group == 1][1], "#465351")
+  expect_error(scale_fill_madras_likert(palette = "diverging"), "must be one of")
 })

@@ -32,13 +32,14 @@ scale_color_madras_d <- scale_colour_madras_d
 
 #' Continuous madras scales
 #'
-#' Gradients through a palette's anchor colors, for heatmaps and other
-#' continuous fills. [theme_madras()] already makes the sequential palette the
-#' default; use these to reverse it, pick another palette, or pass scale
-#' arguments.
+#' Gradients through a palette's colors, for heatmaps and other continuous
+#' fills. [theme_madras()] already makes `"seq_purple"` the default; use these
+#' to reverse it, pick another ramp such as `"seq_cobalt"` or `"quiet_sage"`,
+#' or pass scale arguments.
 #'
-#' @param palette A palette name; see [madras_pal()]. For a scale centered on
-#'   a midpoint, use [scale_fill_madras_div()].
+#' @param palette A palette name; see [madras_pal()]. The default
+#'   `"sequential"` is an alias for `"seq_purple"`. For a scale centered on a
+#'   midpoint, use [scale_fill_madras_div()].
 #' @inheritParams scale_fill_madras_d
 #' @param ... Passed to [ggplot2::scale_fill_gradientn()] or
 #'   [ggplot2::scale_colour_gradientn()].
@@ -47,7 +48,7 @@ scale_color_madras_d <- scale_colour_madras_d
 #' library(ggplot2)
 #' ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
 #'   geom_raster() +
-#'   scale_fill_madras_c(reverse = TRUE) +
+#'   scale_fill_madras_c("seq_cobalt") +
 #'   theme_madras(base_family = "sans", grid = "")
 #' @export
 scale_fill_madras_c <- function(palette = "sequential", reverse = FALSE, ...) {
@@ -65,7 +66,7 @@ scale_colour_madras_c <- function(palette = "sequential", reverse = FALSE, ...) 
 scale_color_madras_c <- scale_colour_madras_c
 
 gradient_colors <- function(palette, reverse, call = rlang::caller_env()) {
-  palette <- rlang::arg_match(palette, names(madras_palettes), error_call = call)
+  palette <- resolve_palette(palette, call = call)
   check_flag(reverse, call = call)
   anchors <- palette_anchors(palette)
   if (reverse) rev(anchors) else anchors
@@ -73,12 +74,18 @@ gradient_colors <- function(palette, reverse, call = rlang::caller_env()) {
 
 #' Diverging madras scales
 #'
-#' A gradient with two poles, charcoal and red, around the warm-white
-#' background color. The neutral color always lands on `midpoint`, however
-#' lopsided the data.
+#' A gradient with two poles around a neutral color. The neutral color always
+#' lands on `midpoint`, however lopsided the data.
+#'
+#' | Palette | Poles | Use |
+#' | --- | --- | --- |
+#' | `"diverging"` | charcoal and red, around warm-white | the default |
+#' | `"diverging_green"` | plum and green | when the high end is good news |
+#' | `"quiet"` | muted purple and muted sage, around warm-white | no good or bad direction, such as "prefer A" against "prefer B" |
 #'
 #' @param midpoint The data value drawn in the neutral color.
 #' @param reverse `TRUE` swaps the poles.
+#' @param palette `"diverging"`, `"diverging_green"` or `"quiet"`.
 #' @param ... Passed to [ggplot2::scale_fill_gradientn()] or
 #'   [ggplot2::scale_colour_gradientn()].
 #' @return A ggplot2 scale.
@@ -88,38 +95,38 @@ gradient_colors <- function(palette, reverse, call = rlang::caller_env()) {
 #' df$change <- seq(-10, 30, length.out = nrow(df))
 #' ggplot(df, aes(x, y, fill = change)) +
 #'   geom_tile() +
-#'   scale_fill_madras_div() +
+#'   scale_fill_madras_div(palette = "diverging_green") +
 #'   theme_madras(base_family = "sans", grid = "")
 #' @export
-scale_fill_madras_div <- function(midpoint = 0, reverse = FALSE, ...) {
-  diverging_scale(ggplot2::scale_fill_gradientn, midpoint, reverse, ...)
+scale_fill_madras_div <- function(midpoint = 0, reverse = FALSE, palette = "diverging", ...) {
+  diverging_scale(ggplot2::scale_fill_gradientn, midpoint, reverse, palette, ...)
 }
 
 #' @rdname scale_fill_madras_div
 #' @export
-scale_colour_madras_div <- function(midpoint = 0, reverse = FALSE, ...) {
-  diverging_scale(ggplot2::scale_colour_gradientn, midpoint, reverse, ...)
+scale_colour_madras_div <- function(midpoint = 0, reverse = FALSE, palette = "diverging", ...) {
+  diverging_scale(ggplot2::scale_colour_gradientn, midpoint, reverse, palette, ...)
 }
 
 #' @rdname scale_fill_madras_div
 #' @export
 scale_color_madras_div <- scale_colour_madras_div
 
-# The diverging anchors are not symmetric (two dark steps, one red), so they
-# are positioned by hand: the neutral color at 0.5, the rest spread evenly on
-# each side of it.
-diverging_scale <- function(scale, midpoint, reverse, ..., call = rlang::caller_env()) {
+# Diverging palettes need not be symmetric (`diverging` has two dark steps and
+# one red), so the colors are positioned by hand: the neutral color at 0.5,
+# the rest spread evenly on each side of it.
+diverging_scale <- function(scale, midpoint, reverse, palette, ..., call = rlang::caller_env()) {
   if (!rlang::is_scalar_double(midpoint) && !rlang::is_scalar_integer(midpoint) || is.na(midpoint)) {
     cli::cli_abort("{.arg midpoint} must be a single number.", call = call)
   }
   check_flag(reverse, call = call)
-  names <- madras_palettes$diverging
-  center <- match("warm-white", names)
+  palette <- resolve_palette(palette, names(diverging_centers), call = call)
+  colors <- palette_anchors(palette)
+  center <- diverging_centers[[palette]]
   positions <- c(
     seq(0, 0.5, length.out = center),
-    seq(0.5, 1, length.out = length(names) - center + 1)[-1]
+    seq(0.5, 1, length.out = length(colors) - center + 1)[-1]
   )
-  colors <- brand_color(names)
   if (reverse) {
     colors <- rev(colors)
     positions <- rev(1 - positions)
@@ -141,11 +148,15 @@ diverging_scale <- function(scale, midpoint, reverse, ..., call = rlang::caller_
 #' Likert chart always needs this scale.
 #'
 #' A 5-point scale gets the five hand-picked colors. Other lengths from 2 to
-#' 11 are ramped through them; an odd count centers on sand, an even count has
-#' no neutral step.
+#' 11 are ramped through them; an odd count centers on the neutral color, an
+#' even count has no neutral step.
 #'
-#' @param reverse `TRUE` runs from green to rust, for data ordered from agree
-#'   to disagree.
+#' `palette = "quiet"` swaps in muted purple and muted sage around warm-white,
+#' for scales with no good or bad end, such as "prefer A" against "prefer B".
+#'
+#' @param reverse `TRUE` flips the colors, for data ordered from agree to
+#'   disagree.
+#' @param palette `"likert"` (rust to green, the default) or `"quiet"`.
 #' @param drop Drop unused factor levels? The default `FALSE` keeps every
 #'   level, so a response nobody chose still holds its place and the colors
 #'   stay put.
@@ -164,8 +175,9 @@ diverging_scale <- function(scale, midpoint, reverse, ..., call = rlang::caller_
 #'   scale_fill_madras_likert() +
 #'   theme_madras(base_family = "sans", grid = "X")
 #' @export
-scale_fill_madras_likert <- function(reverse = FALSE, drop = FALSE, ...) {
-  pal <- madras_pal("likert", reverse)
+scale_fill_madras_likert <- function(reverse = FALSE, drop = FALSE, palette = "likert", ...) {
+  palette <- rlang::arg_match(palette, c("likert", "quiet"))
+  pal <- madras_pal(palette, reverse)
   ggplot2::discrete_scale(
     "fill",
     palette = function(n) {

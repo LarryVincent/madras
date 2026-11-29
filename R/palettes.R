@@ -1,12 +1,52 @@
-# Each palette is a short list of anchor colors, by brand name.
+# Every palette, as hex codes. Colors that have a brand name are written by
+# name; the hand-tuned ramps are written out, because their in-between steps
+# are not brand colors.
 madras_palettes <- list(
-  categorical = c("red", "plum", "mauve", "honey", "charcoal"),
-  sequential  = c("warm-white", "mauve", "plum", "charcoal"),
-  diverging   = c("charcoal", "plum", "warm-white", "red"),
-  likert      = c("rust", "rust-light", "sand", "green-light", "green")
+  categorical = brand_color(c(
+    "plum", "honey", "cobalt", "leaf", "rust", "berry", "mauve", "charcoal"
+  )),
+  # The categorical colors with at least 3:1 contrast against charcoal (WCAG
+  # 1.4.11), highest contrast first. Cobalt (2.78) and berry (2.83) miss it.
+  categorical_dark = brand_color(c("honey", "leaf", "rust", "mauve")),
+
+  seq_purple  = c("#FAF9F7", "#EFEAEF", "#DAD1DC", "#BEB2C3", "#9C8FA6", "#72637C", "#463752"),
+  seq_neutral = c("#FAF9F7", "#EBE8ED", "#D5D0DB", "#B3ABBD", "#8A7F96", "#574A62", "#251E2B"),
+  seq_gray    = c("#FAF9F7", "#EFEEEE", "#DADADA", "#B8B6B7", "#8E8B8D", "#57535A", "#251E2B"),
+  seq_red     = c("#FAF9F7", "#F8E8E8", "#F0CBCC", "#E4A3A5", "#D6797C", "#CA5054", "#C0292D"),
+  seq_honey   = c("#FAF9F7", "#F9F3E8", "#F3E5CA", "#EBD4A6", "#E5C37F", "#E0B65E", "#DBA940"),
+  seq_green   = c("#FAF9F7", "#EAF0EB", "#CDDDD1", "#A5C4AD", "#7DAA8A", "#568767", "#3C6046"),
+  seq_rust    = c("#FAF9F7", "#F9EBE6", "#F2D2C6", "#E9B5A0", "#E19478", "#DA7B56", "#D4663A"),
+  # Generated, not hand-tuned: see dev/seq-cobalt.R.
+  seq_cobalt  = c("#FAF9F7", "#EBEEF0", "#D0D9E3", "#ABBDD2", "#84A0BF", "#5884AC", "#246A9B"),
+
+  diverging       = brand_color(c("charcoal", "plum", "warm-white", "red")),
+  diverging_green = c("#463752", "#8A7A8A", "#D9CFC7", "#609B71", "#3C6046"),
+  quiet           = c("#514653", "#A99AAF", "#FAF9F7", "#9AAFA9", "#465351"),
+  quiet_purple    = c("#251E2B", "#514653", "#7B6C80", "#A99AAF", "#D1C5D8"),
+  quiet_sage      = c("#2B251E", "#465351", "#807B6C", "#9AAFA9", "#C5D8D1"),
+
+  likert = brand_color(c("rust", "rust-light", "sand", "green-light", "green"))
 )
 
-palette_anchors <- function(palette) brand_color(madras_palettes[[palette]])
+# Names that stand for another palette, kept so older code still runs.
+palette_aliases <- c(sequential = "seq_purple")
+
+palette_names <- c(names(madras_palettes), names(palette_aliases))
+
+# Palettes that never ramp: unordered groups need clearly different colors.
+categorical_palettes <- c("categorical", "categorical_dark")
+
+# Diverging palettes, with the position of the neutral color. Not always the
+# middle: `diverging` has two dark steps and one red.
+diverging_centers <- c(diverging = 3, diverging_green = 3, quiet = 3)
+
+resolve_palette <- function(palette, values = palette_names, arg = rlang::caller_arg(palette),
+                            call = rlang::caller_env()) {
+  palette <- rlang::arg_match(palette, values, error_arg = arg, error_call = call)
+  if (palette %in% names(palette_aliases)) palette_aliases[[palette]] else palette
+}
+
+palette_anchors <- function(palette) madras_palettes[[palette]]
 
 #' madras palettes
 #'
@@ -14,29 +54,50 @@ palette_anchors <- function(palette) brand_color(madras_palettes[[palette]])
 #' palettes expect. Asking for the number of anchor colors returns the anchors
 #' themselves; any other `n` follows the palette's rule.
 #'
-#' | Palette | Anchors | Other lengths |
+#' | Palette | Colors | Other lengths |
 #' | --- | --- | --- |
-#' | `"categorical"` | red, plum, mauve, honey, charcoal | the first `n`, in order; more than five is an error |
-#' | `"sequential"` | warm-white, mauve, plum, charcoal | ramped |
+#' | `"categorical"` | plum, honey, cobalt, leaf, rust, berry, mauve, charcoal | the first `n`, in order; more than eight is an error |
+#' | `"categorical_dark"` | honey, leaf, rust, mauve | the first `n`; more than four is an error |
+#' | `"seq_purple"`, `"seq_neutral"`, `"seq_gray"`, `"seq_red"`, `"seq_honey"`, `"seq_green"`, `"seq_rust"`, `"seq_cobalt"` | seven steps from warm-white to the named color | ramped |
+#' | `"sequential"` | an alias for `"seq_purple"` | |
 #' | `"diverging"` | charcoal, plum, warm-white, red | ramped |
+#' | `"diverging_green"` | plum to green, five steps | ramped |
+#' | `"quiet"` | muted purple to muted sage around warm-white, five steps | ramped |
+#' | `"quiet_purple"`, `"quiet_sage"` | five steps, dark to light | ramped |
 #' | `"likert"` | rust, rust-light, sand, green-light, green | ramped; an odd `n` centers on sand |
 #'
-#' The categorical palette never ramps: unordered groups need colors that are
-#' clearly different, so a sixth group is an error, not an in-between shade.
+#' @section Categorical palettes:
+#' The categorical palettes never ramp: unordered groups need colors that are
+#' clearly different, so one group too many is an error, not an in-between
+#' shade. Red is not a categorical color. It is reserved for emphasis; see
+#' [madras_highlight()].
 #'
-#' @param palette One of `"categorical"`, `"sequential"`, `"diverging"` or
-#'   `"likert"`.
+#' `"categorical_dark"` is for charcoal backgrounds, and
+#' `theme_madras(dark = TRUE)` uses it. It keeps the categorical colors with
+#' at least 3:1 contrast against charcoal, highest contrast first. Only four
+#' qualify: plum and charcoal vanish on charcoal, and cobalt and berry fall
+#' just short.
+#'
+#' @section Sequential ramps:
+#' Seven of the `seq_*` ramps are hand-tuned. `"seq_cobalt"` is generated to
+#' match their step spacing.
+#'
+#' @section Quiet palettes:
+#' The `quiet` family is for scales with no good or bad direction, such as
+#' "prefer A" against "prefer B".
+#'
+#' @param palette A palette name from the table above.
 #' @param reverse `TRUE` flips the order of the colors.
 #' @return A function that takes `n` and returns `n` hex codes.
 #' @seealso [scale_fill_madras_d()] and friends for ready-made scales.
 #' @examples
 #' madras_pal("categorical")(3)
 #' madras_pal("likert")(7)
-#' madras_pal("sequential", reverse = TRUE)(4)
+#' madras_pal("seq_cobalt")(7)
+#' madras_pal("quiet", reverse = TRUE)(5)
 #' @export
-madras_pal <- function(palette = c("categorical", "sequential", "diverging", "likert"),
-                       reverse = FALSE) {
-  palette <- rlang::arg_match(palette)
+madras_pal <- function(palette = "categorical", reverse = FALSE) {
+  palette <- resolve_palette(palette)
   check_flag(reverse)
   anchors <- palette_anchors(palette)
 
@@ -46,10 +107,10 @@ madras_pal <- function(palette = c("categorical", "sequential", "diverging", "li
     }
     colors <- if (n == length(anchors)) {
       anchors
-    } else if (palette == "categorical") {
+    } else if (palette %in% categorical_palettes) {
       if (n > length(anchors)) {
         cli::cli_abort(c(
-          "The categorical palette has {length(anchors)} colors, but {n} were requested.",
+          "The {palette} palette has {length(anchors)} colors, but {n} were requested.",
           i = "Combine or highlight groups (see {.fn madras_highlight}), or use a ramped palette such as {.code madras_pal(\"sequential\")}."
         ))
       }
@@ -64,16 +125,19 @@ madras_pal <- function(palette = c("categorical", "sequential", "diverging", "li
 #' Highlight one category and mute the rest
 #'
 #' Builds a named vector for `ggplot2::scale_fill_manual(values = )`: the
-#' highlighted categories in one color, everything else in another.
+#' highlighted categories in one color, everything else in another. Red is
+#' reserved for this; it is not in the categorical palette.
 #'
 #' @param categories The categories on the chart, as a vector or factor.
 #'   Duplicates are dropped.
 #' @param highlight The category or categories to pick out.
 #' @param color,base Brand color names (see [madras_colors]) for the
-#'   highlighted and the muted categories.
+#'   highlighted and the muted categories. `base = "olive"` gives a quieter
+#'   context color than plum.
 #' @return A named character vector of hex codes, one per category.
 #' @examples
 #' madras_highlight(c("Acme", "Bolt", "Core"), "Acme")
+#' madras_highlight(c("Acme", "Bolt", "Core"), "Acme", base = "olive")
 #'
 #' library(ggplot2)
 #' df <- data.frame(brand = c("Acme", "Bolt", "Core"), share = c(42, 31, 27))

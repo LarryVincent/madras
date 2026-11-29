@@ -1,20 +1,23 @@
 #' madras brand colors
 #'
-#' The house palette, transcribed from Twill's `_brand.yml`. Charts and
-#' tables take every color from here, so no report hard-codes a hex value.
+#' The house palette: Twill's `_brand.yml` colors, plus the four added in
+#' madras 0.2.0. Charts and tables take every color from here, so no report
+#' hard-codes a hex value.
 #'
 #' | Name | Role |
 #' | --- | --- |
 #' | `charcoal` | violet-black: dark slides, strongest text |
 #' | `plum` | the workhorse data color |
 #' | `mauve` | secondary data color, quiet annotation |
-#' | `red` | the highlight: one thing per chart |
-#' | `honey` | third accent, used sparingly |
+#' | `red` | the highlight: one thing per chart. Reserved for emphasis, so not a categorical color |
+#' | `honey` | second categorical color |
+#' | `cobalt`, `leaf`, `berry` | categorical colors |
+#' | `olive` | context color for highlight charts: `madras_highlight(base = "olive")` |
 #' | `warm-white` | slide and plot background |
 #' | `ink` | body text and titles |
-#' | `rust`, `rust-light`, `sand`, `green-light`, `green` | the five Likert steps, disagree to agree |
+#' | `rust`, `rust-light`, `sand`, `green-light`, `green` | the five Likert steps, disagree to agree. Rust is also a categorical color |
 #'
-#' @format A named character vector of 12 hex codes.
+#' @format A named character vector of 16 hex codes.
 #' @seealso [madras_pal()] for the palettes built from these colors.
 #' @examples
 #' madras_colors
@@ -32,7 +35,11 @@ madras_colors <- c(
   `rust-light`  = "#E19478",
   sand          = "#EBD4A6",
   `green-light` = "#7DAA8A",
-  green         = "#3C6046"
+  green         = "#3C6046",
+  cobalt        = "#246A9B",
+  leaf          = "#609B71",
+  berry         = "#9E4B6C",
+  olive         = "#807B6C"
 )
 
 # Brand colors by name. Stops on an unknown name, so a typo can't silently
