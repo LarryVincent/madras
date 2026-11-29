@@ -11,6 +11,8 @@ theme_madras(
   axis = FALSE,
   dark = FALSE,
   legend_position = "top",
+  background = NULL,
+  fallback = TRUE,
   plot_title_size = 18,
   plot_title_face = "bold",
   plot_title_margin = 10,
@@ -28,7 +30,7 @@ theme_madras(
   label_size = base_size,
   grid_major_width = 0.2,
   grid_minor_width = 0.15,
-  plot_margin = ggplot2::margin(30, 30, 30, 30),
+  plot_margin = ggplot2::margin(0, 0, 0, 0),
   panel_spacing = grid::unit(2, "lines")
 )
 }
@@ -53,6 +55,15 @@ dark slides.}
 \code{"bottom"}, \code{"left"}, \code{"right"}, \code{"inside"} or \code{"none"}. The legend is
 set flush left with the plot edge, like the title, and has no title.}
 
+\item{background}{The background color. \code{NULL} (the default) is warm-white,
+or charcoal when \code{dark = TRUE}. \code{"transparent"} makes the plot, panel and
+legend backgrounds transparent. Any other color is used as given.
+Text stays ink, or warm-white when \code{dark = TRUE}.}
+
+\item{fallback}{What to do when \code{base_family} is not available. \code{TRUE}
+(the default) draws in \code{"sans"} instead; \code{FALSE} keeps \code{base_family}.
+Either way there is one warning per session.}
+
 \item{plot_title_size, plot_title_face, plot_title_margin}{Title size, face
 and the space below it, in points.}
 
@@ -73,7 +84,7 @@ space above it.}
 
 \item{grid_major_width, grid_minor_width}{Grid line widths.}
 
-\item{plot_margin}{Margin around the whole plot.}
+\item{plot_margin}{Margin around the whole plot. None by default.}
 
 \item{panel_spacing}{Space between facet panels.}
 }
@@ -93,8 +104,10 @@ Nothing global is changed, so a plot without the theme is unaffected.
 and the text color at \code{label_size}; bars are plum; points and lines are
 plum. An explicit argument such as \code{geom_col(fill = )} still wins.
 \item \strong{Palettes.} Discrete fills and colors use the categorical palette, and
-continuous ones the sequential palette, with no \verb{scale_*()} call. The
-categorical palette stops at five groups; see \code{\link[=madras_pal]{madras_pal()}}.
+continuous ones the \code{seq_purple} ramp, with no \verb{scale_*()} call. The
+categorical palette stops at eight groups. With \code{dark = TRUE} it is
+\code{categorical_dark}, the four colors that stay readable on charcoal; see
+\code{\link[=madras_pal]{madras_pal()}}.
 \item \strong{Ordered factors are the exception.} ggplot2 does not apply theme
 palettes to them, so Likert charts need \code{\link[=scale_fill_madras_likert]{scale_fill_madras_likert()}}.
 }
@@ -116,6 +129,29 @@ with \code{legend_position}; to bring a title back, add
 \code{theme(legend.title = element_text())}.
 }
 
+\section{Margins and background}{
+
+The plot has no outer margin, so a chart's edges line up with whatever it
+is placed beside on a slide or page. Text that reaches past the panel can
+then be cut off at the plot edge. The usual case is the last x-axis label
+when it sits on or near the end of the axis, as with \code{expand = c(0, 0)},
+wide labels such as \code{"100\%"}, or a narrow chart. Give that chart some room:
+\code{theme_madras(plot_margin = ggplot2::margin(r = 12))}.
+
+The background is warm-white, or charcoal with \code{dark = TRUE}.
+\code{background = "transparent"} removes it, so the chart sits on any slide
+color; the device must support transparency, as \code{ragg::agg_png()} does with
+\code{background = "transparent"} (in knitr, \code{dev.args = list(bg = "transparent")}).
+}
+
+\section{Missing fonts}{
+
+When \code{base_family} is not available in the session, the theme warns once
+per session, with install guidance, and falls back to \code{"sans"}. Without the
+fallback, grid warns about the missing family for every piece of text it
+draws. \code{fallback = FALSE} keeps the requested family regardless.
+}
+
 \examples{
 library(ggplot2)
 p <- ggplot(mpg, aes(class, fill = drv)) +
@@ -125,6 +161,7 @@ p <- ggplot(mpg, aes(class, fill = drv)) +
 # base_family = "sans" keeps the examples independent of installed fonts
 p + theme_madras(base_family = "sans")
 p + theme_madras(base_family = "sans", dark = TRUE, grid = "XY")
+p + theme_madras(base_family = "sans", background = "transparent")
 }
 \seealso{
 \code{\link[=use_madras]{use_madras()}} to make this the default for a document.

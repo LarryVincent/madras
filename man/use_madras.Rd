@@ -4,12 +4,21 @@
 \alias{use_madras}
 \title{Use madras for a document}
 \usage{
-use_madras(family = "Hanken Grotesk", dark = FALSE)
+use_madras(
+  family = "Hanken Grotesk",
+  dark = FALSE,
+  background = NULL,
+  fallback = TRUE
+)
 }
 \arguments{
 \item{family}{The font family for charts. Any installed family works.}
 
 \item{dark}{\code{TRUE} sets charts and table rules for dark slides.}
+
+\item{background, fallback}{Passed to \code{\link[=theme_madras]{theme_madras()}}: the chart background
+(\code{NULL}, \code{"transparent"} or a color), and whether a missing \code{family}
+falls back to \code{"sans"}.}
 }
 \value{
 Invisibly, a list with the previous \code{theme} and \code{options}, so the
@@ -30,7 +39,9 @@ options; geom defaults and palettes travel inside the theme.
 
 It warns when the session already has \verb{ggplot2.discrete.*} or
 \verb{ggplot2.continuous.*} options set, because ggplot2 lets those override a
-theme's palettes, and when \code{family} is not available.
+theme's palettes. When \code{family} is not available it warns once per session
+and, unless \code{fallback = FALSE}, draws charts in \code{"sans"}; see
+\code{\link[=theme_madras]{theme_madras()}}.
 }
 \examples{
 old <- use_madras(family = "sans")

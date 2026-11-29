@@ -65,6 +65,23 @@ test_that("reference charts match their snapshots", {
       test_theme(dark = TRUE)
   )
 
+  vdiffr::expect_doppelganger(
+    "dark categorical",
+    ggplot(survey, aes(region, share, fill = region)) +
+      geom_col() +
+      labs(title = "Share by region", x = "Region", y = "Share") +
+      test_theme(dark = TRUE)
+  )
+
+  vdiffr::expect_doppelganger(
+    "transparent background",
+    ggplot(survey, aes(region, share)) +
+      geom_col(aes(fill = region)) +
+      geom_label(aes(label = share), vjust = -0.4) +
+      labs(title = "Share by region", caption = "Source: example data", x = "Region", y = "Share") +
+      test_theme(background = "transparent")
+  )
+
   heat <- expand.grid(day = 1:7, hour = 1:6)
   heat$visits <- heat$day * heat$hour
   vdiffr::expect_doppelganger(

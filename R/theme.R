@@ -10,8 +10,10 @@
 #'   and the text color at `label_size`; bars are plum; points and lines are
 #'   plum. An explicit argument such as `geom_col(fill = )` still wins.
 #' * **Palettes.** Discrete fills and colors use the categorical palette, and
-#'   continuous ones the sequential palette, with no `scale_*()` call. The
-#'   categorical palette stops at five groups; see [madras_pal()].
+#'   continuous ones the `seq_purple` ramp, with no `scale_*()` call. The
+#'   categorical palette stops at eight groups. With `dark = TRUE` it is
+#'   `categorical_dark`, the four colors that stay readable on charcoal; see
+#'   [madras_pal()].
 #' * **Ordered factors are the exception.** ggplot2 does not apply theme
 #'   palettes to them, so Likert charts need [scale_fill_madras_likert()].
 #'
@@ -27,9 +29,36 @@
 #' with `legend_position`; to bring a title back, add
 #' `theme(legend.title = element_text())`.
 #'
+#' @section Margins and background:
+#' The plot has no outer margin, so a chart's edges line up with whatever it
+#' is placed beside on a slide or page. Text that reaches past the panel can
+#' then be cut off at the plot edge. The usual case is the last x-axis label
+#' when it sits on or near the end of the axis, as with `expand = c(0, 0)`,
+#' wide labels such as `"100%"`, or a narrow chart. Give that chart some room:
+#' `theme_madras(plot_margin = ggplot2::margin(r = 12))`.
+#'
+#' The background is warm-white, or charcoal with `dark = TRUE`.
+#' `background = "transparent"` removes it, so the chart sits on any slide
+#' color; the device must support transparency, as `ragg::agg_png()` does with
+#' `background = "transparent"` (in knitr, `dev.args = list(bg =
+#' "transparent")`).
+#'
+#' @section Missing fonts:
+#' When `base_family` is not available in the session, the theme warns once
+#' per session, with install guidance, and falls back to `"sans"`. Without the
+#' fallback, grid warns about the missing family for every piece of text it
+#' draws. `fallback = FALSE` keeps the requested family regardless.
+#'
 #' @param base_family The font family for all text, including geom labels.
 #'   The default is the free Hanken Grotesk; any installed family works, for
 #'   example `"Aktiv Grotesk"`. See [check_madras_fonts()].
+#' @param fallback What to do when `base_family` is not available. `TRUE`
+#'   (the default) draws in `"sans"` instead; `FALSE` keeps `base_family`.
+#'   Either way there is one warning per session.
+#' @param background The background color. `NULL` (the default) is warm-white,
+#'   or charcoal when `dark = TRUE`. `"transparent"` makes the plot, panel and
+#'   legend backgrounds transparent. Any other color is used as given.
+#'   Text stays ink, or warm-white when `dark = TRUE`.
 #' @param base_size Base font size in points; axis text is drawn at this size.
 #' @param grid Which grid lines to draw: `"X"` and `"Y"` for major lines, `"x"`
 #'   and `"y"` for minor lines, in any combination, or `""` for none. `TRUE`
@@ -53,7 +82,7 @@
 #' @param label_size Size in points of text drawn by `geom_text()` and
 #'   `geom_label()`.
 #' @param grid_major_width,grid_minor_width Grid line widths.
-#' @param plot_margin Margin around the whole plot.
+#' @param plot_margin Margin around the whole plot. None by default.
 #' @param panel_spacing Space between facet panels.
 #' @return A complete ggplot2 theme.
 #' @seealso [use_madras()] to make this the default for a document.
@@ -66,6 +95,7 @@
 #' # base_family = "sans" keeps the examples independent of installed fonts
 #' p + theme_madras(base_family = "sans")
 #' p + theme_madras(base_family = "sans", dark = TRUE, grid = "XY")
+#' p + theme_madras(base_family = "sans", background = "transparent")
 #' @export
 theme_madras <- function(base_family = "Hanken Grotesk",
                          base_size = 11.5,
@@ -73,6 +103,8 @@ theme_madras <- function(base_family = "Hanken Grotesk",
                          axis = FALSE,
                          dark = FALSE,
                          legend_position = "top",
+                         background = NULL,
+                         fallback = TRUE,
                          plot_title_size = 18,
                          plot_title_face = "bold",
                          plot_title_margin = 10,
@@ -90,9 +122,14 @@ theme_madras <- function(base_family = "Hanken Grotesk",
                          label_size = base_size,
                          grid_major_width = 0.2,
                          grid_minor_width = 0.15,
-                         plot_margin = ggplot2::margin(30, 30, 30, 30),
+                         plot_margin = ggplot2::margin(0, 0, 0, 0),
                          panel_spacing = grid::unit(2, "lines")) {
   check_flag(dark)
+  check_flag(fallback)
+  if (!rlang::is_string(base_family)) {
+    cli::cli_abort("{.arg base_family} must be a single font family name.")
+  }
+  base_family <- resolve_family(base_family, fallback)
   legend_position <- rlang::arg_match(
     legend_position, c("top", "bottom", "left", "right", "inside", "none")
   )
@@ -100,9 +137,16 @@ theme_madras <- function(base_family = "Hanken Grotesk",
   axis <- parse_letters(if (is.character(axis)) tolower(axis) else axis, "xy", if_true = "xy", arg = "axis")
 
   on <- surface(dark)
+  fill <- check_background(background)
+  transparent <- !is.null(fill) && grDevices::col2rgb(fill, alpha = TRUE)[4] == 0
+  if (is.null(fill)) fill <- on$background
+  # A transparent background has no color to mix greys from, so the greys
+  # assume the light or dark slide that `dark` says the chart is for.
+  paper <- if (transparent) on$background else fill
+  clear <- ggplot2::element_rect(fill = "transparent", colour = NA)
   # Grid lines: the text color mixed most of the way into the background.
-  grid_col <- mix_color(on$background, on$text, if (dark) 3 else 2)
-  axis_col <- mix_color(on$background, on$text, 5)
+  grid_col <- mix_color(paper, on$text, if (dark) 3 else 2)
+  axis_col <- mix_color(paper, on$text, 5)
   # Plum is too close to charcoal to read, so dark charts lead with mauve.
   data_col <- madras_colors[[if (dark) "mauve" else "plum"]]
 
@@ -121,15 +165,17 @@ theme_madras <- function(base_family = "Hanken Grotesk",
       blank
     }
   }
-  sequential <- scales::pal_gradient_n(palette_anchors("sequential"))
+  sequential <- scales::pal_gradient_n(palette_anchors("seq_purple"))
+  categorical <- madras_pal(if (dark) "categorical_dark" else "categorical")
 
   ggplot2::theme_minimal(
     base_size = base_size, base_family = base_family,
-    ink = on$text, paper = on$background
+    ink = on$text, paper = paper
   ) +
     ggplot2::theme(
-      plot.background = ggplot2::element_rect(fill = on$background, colour = NA),
-      legend.background = blank,
+      plot.background = ggplot2::element_rect(fill = fill, colour = NA),
+      panel.background = if (transparent) clear else blank,
+      legend.background = if (transparent) clear else blank,
       legend.key = blank,
       # The house legend: above the chart, flush left with the plot edge like
       # the title, and untitled.
@@ -181,17 +227,33 @@ theme_madras <- function(base_family = "Hanken Grotesk",
       # reaches them through the root element that theme_minimal() fills in.
       geom.text = ggplot2::element_geom(colour = on$text, fontsize = label_size),
       geom.label = ggplot2::element_geom(
-        colour = on$text, fill = on$background, fontsize = label_size
+        colour = on$text, fill = fill, fontsize = label_size
       ),
       geom.bar = ggplot2::element_geom(fill = data_col),
       geom.point = ggplot2::element_geom(colour = data_col),
       geom.line = ggplot2::element_geom(colour = data_col),
 
-      palette.fill.discrete = madras_pal("categorical"),
-      palette.colour.discrete = madras_pal("categorical"),
+      palette.fill.discrete = categorical,
+      palette.colour.discrete = categorical,
       palette.fill.continuous = sequential,
       palette.colour.continuous = sequential
     )
+}
+
+# `background` is NULL (the surface color for `dark`) or one color.
+check_background <- function(background, call = rlang::caller_env()) {
+  if (is.null(background)) {
+    return(NULL)
+  }
+  valid <- rlang::is_string(background) &&
+    !inherits(try(grDevices::col2rgb(background), silent = TRUE), "try-error")
+  if (!valid) {
+    cli::cli_abort(
+      "{.arg background} must be `NULL`, {.val transparent} or a single color such as {.val #FFFFFF}.",
+      call = call
+    )
+  }
+  background
 }
 
 # `grid` and `axis` are strings of letters; TRUE and FALSE are shorthands.
