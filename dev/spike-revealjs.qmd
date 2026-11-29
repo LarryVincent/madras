@@ -1,0 +1,10 @@
+---
+title: "madras spike: Quarto revealjs"
+format: revealjs
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dpi: 150
+---
+
+{{< include _spike-body.qmd >}}
