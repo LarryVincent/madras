@@ -2,6 +2,7 @@
 .Rhistory
 .DS_Store
 *.Rproj
+Rplots.pdf
 
 # Rendered spike output: commit the .qmd sources, not their renders
 dev/*.html
