@@ -4,7 +4,7 @@
 
 madras is the presentation layer behind a family of reporting tools. It gives every chart and table the same typography, palette and spacing, whether it ends up in a long-form HTML report, a slide deck, or a one-off analysis. Load it once at the top of a document and everything downstream inherits the look.
 
-> **Status: 0.1.0, first build, under review.** The theme, palettes, scales, font checks and tinytable theme below exist and are tested. The API may still change before Tweed and Twill switch over. The `dev/` folder holds the design spike the package is built on.
+> **Status: 0.2.0, under review.** The theme, palettes, scales, font checks and tinytable theme below exist and are tested. 0.2.0 revises the palettes and layout defaults after use on real charts; see `NEWS.md` for the breaking changes. The API may still change before Tweed and Twill switch over. The `dev/` folder holds the design spike the package is built on.
 
 ## Where it fits
 
@@ -55,19 +55,31 @@ The pieces also work on their own:
 
 | Function | Use |
 | --- | --- |
-| `theme_madras()` | The theme. Arguments for font, type scale, `grid`, `axis` and `dark` |
+| `theme_madras()` | The theme. Arguments for font, type scale, `grid`, `axis`, `dark` and `background` |
 | `madras_colors`, `madras_pal()` | Brand colors by name; palettes as functions of `n` |
 | `scale_fill_madras_d()`, `_c()`, `_div()` | Explicit scales, with `colour`/`color` versions, for when the theme default isn't what the chart needs |
-| `scale_fill_madras_likert()` | Agreement scales of 2 to 11 points |
-| `madras_highlight()` | One category in red, the rest in plum |
+| `scale_fill_madras_likert()` | Agreement scales of 2 to 11 points, rust to green or `palette = "quiet"` |
+| `madras_highlight()` | One category in red, the rest in plum or `base = "olive"` |
 | `theme_madras_tt()` | The table theme: `tt(df, theme = theme_madras_tt)` |
 | `check_madras_fonts()` | Which house fonts are installed, and how to get the rest |
 
-Three things to know:
+The palettes, all by name through `madras_pal()` and the scales:
+
+| Kind | Palettes |
+| --- | --- |
+| Categorical | `categorical` (eight colors), `categorical_dark` (the four that read on charcoal) |
+| Sequential | `seq_purple` (the default, also `sequential`), `seq_neutral`, `seq_gray`, `seq_red`, `seq_honey`, `seq_green`, `seq_rust`, `seq_cobalt` |
+| Diverging | `diverging` (charcoal to red), `diverging_green` (plum to green), `quiet` |
+| Quiet ramps | `quiet_purple`, `quiet_sage` |
+| Likert | `likert` |
+
+Five things to know:
 
 - **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_madras_likert()`.
-- **The categorical palette has five colors.** A sixth group is an error, not a recycled or invented color. Combine groups, use `madras_highlight()`, or pick a ramped palette.
-- **Fonts must be installed.** Run `check_madras_fonts()` once per machine. In Quarto, render figures with `ragg_png` so the fonts are used:
+- **The categorical palette has eight colors, four on dark.** One group too many is an error, not a recycled or invented color. Combine groups, use `madras_highlight()`, or pick a ramped palette.
+- **Red is for emphasis.** It is not a categorical color; `madras_highlight()` uses it.
+- **Charts have no outer margin**, so their edges align on a slide or page. If an axis label is cut off at the edge, add `plot_margin = margin(r = 12)`. `background = "transparent"` drops the background as well.
+- **Fonts must be installed.** Run `check_madras_fonts()` once per machine. A missing font gets one warning and charts fall back to the default sans. In Quarto, render figures with `ragg_png` so the fonts are used:
 
   ```yaml
   knitr:
@@ -81,7 +93,8 @@ Three things to know:
 | --- | --- |
 | 0 | Done: technical spike in `dev/`, confirming a ggplot2 theme alone can set geom and palette defaults |
 | 1 | Done in 0.1.0: `theme_madras()`, palettes and scales, Likert and highlight palettes, font checks, tinytable theme, `use_madras()`, visual snapshot tests |
-| 2 | Dark theme for slides, reading colors and fonts from a shared `_brand.yml`, label helpers, palette swatch viewer |
+| 2 | Done in 0.2.0: eight-color categorical palette and a dark-slide order, hand-tuned sequential ramps, quiet palettes, zero margins, transparent background, quiet fallback for missing fonts |
+| Later | Reading colors and fonts from a shared `_brand.yml`, label helpers, palette swatch viewer |
 | 3 | Quarto figure defaults and a gallery vignette |
 
 ## License
