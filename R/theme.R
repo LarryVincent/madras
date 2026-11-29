@@ -143,7 +143,6 @@ theme_madras <- function(base_family = "Hanken Grotesk",
   # A transparent background has no color to mix greys from, so the greys
   # assume the light or dark slide that `dark` says the chart is for.
   paper <- if (transparent) on$background else fill
-  clear <- ggplot2::element_rect(fill = "transparent", colour = NA)
   # Grid lines: the text color mixed most of the way into the background.
   grid_col <- mix_color(paper, on$text, if (dark) 3 else 2)
   axis_col <- mix_color(paper, on$text, 5)
@@ -174,8 +173,10 @@ theme_madras <- function(base_family = "Hanken Grotesk",
   ) +
     ggplot2::theme(
       plot.background = ggplot2::element_rect(fill = fill, colour = NA),
-      panel.background = if (transparent) clear else blank,
-      legend.background = if (transparent) clear else blank,
+      # Blank, so the panel and legend show whatever the plot background is,
+      # including nothing at all when it is transparent.
+      panel.background = blank,
+      legend.background = blank,
       legend.key = blank,
       # The house legend: above the chart, flush left with the plot edge like
       # the title, and untitled.

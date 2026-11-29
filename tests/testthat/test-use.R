@@ -110,7 +110,7 @@ test_that("use_madras() passes background on to the theme", {
   local_madras_state()
   use_madras(family = "sans", background = "transparent")
   expect_equal(theme_get()$plot.background@fill, "transparent")
-  expect_equal(theme_get()$panel.background@fill, "transparent")
+  expect_s3_class(theme_get()$panel.background, "ggplot2::element_blank")
   use_madras(family = "sans", background = "#FFFFFF", dark = TRUE)
   expect_equal(theme_get()$plot.background@fill, "#FFFFFF")
   expect_equal(theme_get()$text@colour, madras_colors[["warm-white"]])

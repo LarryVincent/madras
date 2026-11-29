@@ -125,8 +125,10 @@ test_that("background is the surface color by default", {
 test_that("background = 'transparent' clears the plot, panel and legend", {
   th <- test_theme(background = "transparent")
   expect_equal(th$plot.background@fill, "transparent")
-  expect_equal(th$panel.background@fill, "transparent")
-  expect_equal(th$legend.background@fill, "transparent")
+  # the panel and legend draw no background of their own
+  expect_s3_class(th$panel.background, "ggplot2::element_blank")
+  expect_s3_class(th$legend.background, "ggplot2::element_blank")
+  expect_s3_class(th$legend.key, "ggplot2::element_blank")
   expect_true(is.na(th$plot.background@colour))
   # text and grid keep the colors of the surface `dark` names
   expect_equal(th$text@colour, madras_colors[["ink"]])
