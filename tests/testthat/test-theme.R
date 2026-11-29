@@ -74,6 +74,20 @@ test_that("axis lines are off unless asked for", {
   expect_error(test_theme(axis = "z"), "`axis` must be")
 })
 
+test_that("the house legend is on top, flush left with the plot, and untitled", {
+  th <- test_theme()
+  expect_equal(th$legend.position, "top")
+  expect_equal(th$legend.justification, "left")
+  expect_equal(th$legend.location, "plot")
+  expect_s3_class(th$legend.title, "ggplot2::element_blank")
+
+  expect_equal(formals(theme_madras)$legend_position, "top")
+  expect_equal(test_theme(legend_position = "right")$legend.position, "right")
+  expect_equal(test_theme(legend_position = "none")$legend.position, "none")
+  expect_equal(test_theme(dark = TRUE)$legend.position, "top")
+  expect_error(test_theme(legend_position = "middle"), "must be one of")
+})
+
 test_that("dark swaps the surface and keeps data colors readable", {
   th <- test_theme(dark = TRUE)
   expect_equal(th$plot.background@fill, madras_colors[["charcoal"]])

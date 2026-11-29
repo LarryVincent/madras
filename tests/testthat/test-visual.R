@@ -29,8 +29,7 @@ test_that("reference charts match their snapshots", {
       geom_col(position = position_stack(reverse = TRUE)) +
       scale_fill_madras_likert() +
       labs(title = "Agreement by statement", x = NULL, y = NULL) +
-      test_theme(grid = "X") +
-      theme(legend.position = "top")
+      test_theme(grid = "X")
   )
 
   vdiffr::expect_doppelganger(

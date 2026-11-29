@@ -10,6 +10,7 @@ theme_madras(
   grid = "Y",
   axis = FALSE,
   dark = FALSE,
+  legend_position = "top",
   plot_title_size = 18,
   plot_title_face = "bold",
   plot_title_margin = 10,
@@ -47,6 +48,10 @@ means \code{"XY"} and \code{FALSE} means none.}
 
 \item{dark}{\code{TRUE} draws on charcoal with warm-white text, for charts on
 dark slides.}
+
+\item{legend_position}{Where the legend goes: \code{"top"} (the house default),
+\code{"bottom"}, \code{"left"}, \code{"right"}, \code{"inside"} or \code{"none"}. The legend is
+set flush left with the plot edge, like the title, and has no title.}
 
 \item{plot_title_size, plot_title_face, plot_title_margin}{Title size, face
 and the space below it, in points.}
@@ -101,6 +106,14 @@ The scale is hrbrthemes' \code{theme_ipsum()}: an 18 pt bold title flush with
 the plot edge, a 12 pt subtitle, 11.5 pt axis text, 9 pt axis titles set at
 the axis ends, and a 9 pt italic caption at the right. Every value is an
 argument.
+}
+
+\section{Legend}{
+
+The legend sits above the chart, flush left with the plot edge, and has no
+title: the chart's title or subtitle says what the colors mean. Move it
+with \code{legend_position}; to bring a title back, add
+\code{theme(legend.title = element_text())}.
 }
 
 \examples{

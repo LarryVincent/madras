@@ -21,6 +21,12 @@
 #' the axis ends, and a 9 pt italic caption at the right. Every value is an
 #' argument.
 #'
+#' @section Legend:
+#' The legend sits above the chart, flush left with the plot edge, and has no
+#' title: the chart's title or subtitle says what the colors mean. Move it
+#' with `legend_position`; to bring a title back, add
+#' `theme(legend.title = element_text())`.
+#'
 #' @param base_family The font family for all text, including geom labels.
 #'   The default is the free Hanken Grotesk; any installed family works, for
 #'   example `"Aktiv Grotesk"`. See [check_madras_fonts()].
@@ -32,6 +38,9 @@
 #'   `"xy"`.
 #' @param dark `TRUE` draws on charcoal with warm-white text, for charts on
 #'   dark slides.
+#' @param legend_position Where the legend goes: `"top"` (the house default),
+#'   `"bottom"`, `"left"`, `"right"`, `"inside"` or `"none"`. The legend is
+#'   set flush left with the plot edge, like the title, and has no title.
 #' @param plot_title_size,plot_title_face,plot_title_margin Title size, face
 #'   and the space below it, in points.
 #' @param subtitle_size,subtitle_face,subtitle_margin The same for the
@@ -63,6 +72,7 @@ theme_madras <- function(base_family = "Hanken Grotesk",
                          grid = "Y",
                          axis = FALSE,
                          dark = FALSE,
+                         legend_position = "top",
                          plot_title_size = 18,
                          plot_title_face = "bold",
                          plot_title_margin = 10,
@@ -83,6 +93,9 @@ theme_madras <- function(base_family = "Hanken Grotesk",
                          plot_margin = ggplot2::margin(30, 30, 30, 30),
                          panel_spacing = grid::unit(2, "lines")) {
   check_flag(dark)
+  legend_position <- rlang::arg_match(
+    legend_position, c("top", "bottom", "left", "right", "inside", "none")
+  )
   grid <- parse_letters(grid, "XYxy", if_true = "XY")
   axis <- parse_letters(if (is.character(axis)) tolower(axis) else axis, "xy", if_true = "xy", arg = "axis")
 
@@ -118,6 +131,12 @@ theme_madras <- function(base_family = "Hanken Grotesk",
       plot.background = ggplot2::element_rect(fill = on$background, colour = NA),
       legend.background = blank,
       legend.key = blank,
+      # The house legend: above the chart, flush left with the plot edge like
+      # the title, and untitled.
+      legend.position = legend_position,
+      legend.justification = "left",
+      legend.location = "plot",
+      legend.title = blank,
 
       panel.grid.major.x = grid_line("X", grid_major_width),
       panel.grid.major.y = grid_line("Y", grid_major_width),

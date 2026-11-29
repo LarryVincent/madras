@@ -6,8 +6,9 @@ First version. madras replaces the styling code that lived in `twill.R`,
 * `theme_madras()` is a complete ggplot2 theme built on `theme_minimal()`. It
   carries the type scale, the warm-white (or, with `dark = TRUE`, charcoal)
   background, per-geom defaults for text, labels, bars, points and lines, and
-  the default discrete and continuous palettes. It needs ggplot2 4.0.0 or
-  later and changes no global state.
+  the default discrete and continuous palettes. The legend sits above the
+  chart, flush left with the plot edge and untitled; `legend_position` moves
+  it. It needs ggplot2 4.0.0 or later and changes no global state.
 * `madras_colors` holds the brand colors. `madras_pal()` returns the
   categorical, sequential, diverging and Likert palettes as functions of `n`.
 * `scale_fill_madras_d()`, `scale_fill_madras_c()` and

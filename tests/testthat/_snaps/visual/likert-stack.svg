@@ -56,17 +56,16 @@
 <text x='410.84' y='543.72' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>50</text>
 <text x='537.78' y='543.72' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>75</text>
 <text x='664.72' y='543.72' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='19.19px' lengthAdjust='spacingAndGlyphs'>100</text>
-<text x='209.22' y='74.30' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='37.08px' lengthAdjust='spacingAndGlyphs'>answer</text>
-<rect x='252.77' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D4663A;' />
-<rect x='353.11' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E19478;' />
-<rect x='418.67' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #EBD4A6;' />
-<rect x='477.06' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7DAA8A;' />
-<rect x='530.35' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #3C6046;' />
-<text x='275.03' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='71.61px' lengthAdjust='spacingAndGlyphs'>Strongly disagree</text>
-<text x='375.38' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='36.82px' lengthAdjust='spacingAndGlyphs'>Disagree</text>
-<text x='440.94' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='29.66px' lengthAdjust='spacingAndGlyphs'>Neither</text>
-<text x='499.33' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='24.55px' lengthAdjust='spacingAndGlyphs'>Agree</text>
-<text x='552.62' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='59.84px' lengthAdjust='spacingAndGlyphs'>Strongly agree</text>
+<rect x='36.36' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D4663A;' />
+<rect x='136.70' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E19478;' />
+<rect x='202.26' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #EBD4A6;' />
+<rect x='260.66' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7DAA8A;' />
+<rect x='313.95' y='62.44' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #3C6046;' />
+<text x='58.62' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='71.61px' lengthAdjust='spacingAndGlyphs'>Strongly disagree</text>
+<text x='158.97' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='36.82px' lengthAdjust='spacingAndGlyphs'>Disagree</text>
+<text x='224.53' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='29.66px' lengthAdjust='spacingAndGlyphs'>Neither</text>
+<text x='282.92' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='24.55px' lengthAdjust='spacingAndGlyphs'>Agree</text>
+<text x='336.21' y='73.51' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='59.84px' lengthAdjust='spacingAndGlyphs'>Strongly agree</text>
 <text x='29.89' y='42.28' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='196.14px' lengthAdjust='spacingAndGlyphs'>Agreement by statement</text>
 </g>
 </svg>
