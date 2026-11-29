@@ -4,14 +4,15 @@
 \alias{madras_colors}
 \title{madras brand colors}
 \format{
-A named character vector of 12 hex codes.
+A named character vector of 16 hex codes.
 }
 \usage{
 madras_colors
 }
 \description{
-The house palette, transcribed from Twill's \verb{_brand.yml}. Charts and
-tables take every color from here, so no report hard-codes a hex value.
+The house palette: Twill's \verb{_brand.yml} colors, plus the four added in
+madras 0.2.0. Charts and tables take every color from here, so no report
+hard-codes a hex value.
 }
 \details{
 \tabular{ll}{
@@ -19,11 +20,13 @@ tables take every color from here, so no report hard-codes a hex value.
    \code{charcoal} \tab violet-black: dark slides, strongest text \cr
    \code{plum} \tab the workhorse data color \cr
    \code{mauve} \tab secondary data color, quiet annotation \cr
-   \code{red} \tab the highlight: one thing per chart \cr
-   \code{honey} \tab third accent, used sparingly \cr
+   \code{red} \tab the highlight: one thing per chart. Reserved for emphasis, so not a categorical color \cr
+   \code{honey} \tab second categorical color \cr
+   \code{cobalt}, \code{leaf}, \code{berry} \tab categorical colors \cr
+   \code{olive} \tab context color for highlight charts: \code{madras_highlight(base = "olive")} \cr
    \code{warm-white} \tab slide and plot background \cr
    \code{ink} \tab body text and titles \cr
-   \code{rust}, \code{rust-light}, \code{sand}, \code{green-light}, \code{green} \tab the five Likert steps, disagree to agree \cr
+   \code{rust}, \code{rust-light}, \code{sand}, \code{green-light}, \code{green} \tab the five Likert steps, disagree to agree. Rust is also a categorical color \cr
 }
 }
 \examples{

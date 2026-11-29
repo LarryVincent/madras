@@ -30,7 +30,8 @@ test_that("the type scale matches the brief", {
   expect_equal(el("plot.caption")@face, "italic")
   expect_equal(el("plot.caption")@hjust, 1)
   expect_equal(as.numeric(el("plot.caption")@margin)[1], 10)
-  expect_equal(as.numeric(th$plot.margin), rep(30, 4))
+  expect_equal(as.numeric(th$plot.margin), rep(0, 4))
+  expect_equal(as.numeric(test_theme(plot_margin = margin(30, 30, 30, 30))$plot.margin), rep(30, 4))
   expect_equal(as.numeric(th$panel.spacing), 2)
   expect_s3_class(el("axis.ticks"), "ggplot2::element_blank")
 })
@@ -101,6 +102,112 @@ test_that("dark swaps the surface and keeps data colors readable", {
   expect_error(test_theme(dark = "yes"), "`TRUE` or `FALSE`")
 })
 
+test_that("dark uses the categorical_dark palette", {
+  p <- ggplot(bars, aes(x, y, fill = group)) + geom_col() + test_theme(dark = TRUE)
+  expect_equal(resolved(p)$fill, unname(madras_colors[c("honey", "leaf", "rust")]))
+  q <- ggplot(bars, aes(x, y, colour = group)) + geom_point() + test_theme(dark = TRUE)
+  expect_equal(resolved(q)$colour, madras_pal("categorical_dark")(3))
+
+  five <- data.frame(x = letters[1:5], y = 1:5)
+  too_many <- ggplot(five, aes(x, y, fill = x)) + geom_col() + test_theme(dark = TRUE)
+  expect_error(ggplot_build(too_many), "categorical_dark palette has 4 colors, but 5 were requested")
+})
+
+test_that("background is the surface color by default", {
+  expect_null(formals(theme_madras)$background)
+  light <- test_theme()
+  expect_equal(light$plot.background@fill, madras_colors[["warm-white"]])
+  expect_s3_class(light$panel.background, "ggplot2::element_blank")
+  expect_s3_class(light$legend.background, "ggplot2::element_blank")
+  expect_equal(test_theme(dark = TRUE)$plot.background@fill, madras_colors[["charcoal"]])
+})
+
+test_that("background = 'transparent' clears the plot, panel and legend", {
+  th <- test_theme(background = "transparent")
+  expect_equal(th$plot.background@fill, "transparent")
+  # the panel and legend draw no background of their own
+  expect_s3_class(th$panel.background, "ggplot2::element_blank")
+  expect_s3_class(th$legend.background, "ggplot2::element_blank")
+  expect_s3_class(th$legend.key, "ggplot2::element_blank")
+  expect_true(is.na(th$plot.background@colour))
+  # text and grid keep the colors of the surface `dark` names
+  expect_equal(th$text@colour, madras_colors[["ink"]])
+  expect_equal(
+    calc_element("panel.grid.major.y", th)@colour,
+    calc_element("panel.grid.major.y", test_theme())@colour
+  )
+  dark <- test_theme(background = "transparent", dark = TRUE)
+  expect_equal(dark$plot.background@fill, "transparent")
+  expect_equal(dark$text@colour, madras_colors[["warm-white"]])
+
+  label <- ggplot(bars, aes(x, y, label = y)) + geom_label() + th
+  expect_equal(resolved(label)$fill, "transparent")
+})
+
+test_that("background takes any color as given, and rejects anything else", {
+  th <- test_theme(background = "#FFFFFF")
+  expect_equal(th$plot.background@fill, "#FFFFFF")
+  expect_s3_class(th$panel.background, "ggplot2::element_blank")
+  expect_equal(test_theme(background = "grey90")$plot.background@fill, "grey90")
+  label <- ggplot(bars, aes(x, y, label = y)) + geom_label() + th
+  expect_equal(resolved(label)$fill, "#FFFFFF")
+
+  expect_error(test_theme(background = "not-a-color"), "`background` must be")
+  expect_error(test_theme(background = c("#FFFFFF", "#000000")), "`background` must be")
+  expect_error(test_theme(background = TRUE), "`background` must be")
+})
+
+test_that("a missing font warns once and falls back to sans", {
+  withr::local_options(rlib_warning_verbosity = "verbose")
+  family <- "No Such Family 0f3a9c"
+  expect_warning(th <- theme_madras(base_family = family), "\"No Such Family 0f3a9c\" is not available")
+  expect_equal(th$text@family, "sans")
+  expect_snapshot(th <- theme_madras(base_family = family))
+
+  # the fallback draws with no font warnings from the graphics device
+  p <- ggplot(bars, aes(x, y, label = y)) + geom_col() + geom_text() + labs(title = "Title") + th
+  expect_equal(resolved(p, 2)$family, "sans")
+  file <- withr::local_tempfile(fileext = ".pdf")
+  grDevices::pdf(file)
+  withr::defer(grDevices::dev.off())
+  expect_no_warning(print(p))
+})
+
+test_that("the missing-font warning is shown once per session", {
+  rlang::reset_warning_verbosity("madras_missing_font_no such family 7b21de")
+  withr::local_options(rlib_warning_verbosity = NULL)
+  family <- "No Such Family 7b21de"
+  expect_warning(theme_madras(base_family = family), "is not available")
+  expect_no_warning(theme_madras(base_family = family))
+  expect_no_warning(th <- theme_madras(base_family = family))
+  expect_equal(th$text@family, "sans")
+})
+
+test_that("fallback = FALSE keeps the requested family", {
+  withr::local_options(rlib_warning_verbosity = "verbose")
+  family <- "No Such Family 0f3a9c"
+  expect_warning(
+    th <- theme_madras(base_family = family, fallback = FALSE),
+    "`fallback = FALSE` keeps it"
+  )
+  expect_equal(th$text@family, family)
+  p <- ggplot(bars, aes(x, y, label = y)) + geom_text() + th
+  expect_equal(resolved(p)$family, family)
+  expect_error(theme_madras(fallback = NA), "`TRUE` or `FALSE`")
+  expect_error(theme_madras(base_family = c("a", "b")), "single font family name")
+})
+
+test_that("an available or generic family is used without a warning", {
+  withr::local_options(rlib_warning_verbosity = "verbose")
+  local_mocked_bindings(available_families = function() "Aktiv Grotesk")
+  expect_no_warning(th <- theme_madras(base_family = "Aktiv Grotesk"))
+  expect_equal(th$text@family, "Aktiv Grotesk")
+  for (family in c("sans", "serif", "mono")) {
+    expect_no_warning(th <- theme_madras(base_family = family))
+    expect_equal(th$text@family, family)
+  }
+})
+
 test_that("geom defaults come from the theme", {
   p <- ggplot(bars, aes(x, y, label = y)) +
     geom_col() + geom_text() + geom_label() + geom_point() + geom_line(aes(group = 1)) +
@@ -136,12 +243,12 @@ test_that("default palettes come from the theme, with no scale call", {
   continuous <- ggplot(bars, aes(x, y, fill = y)) + geom_col() + test_theme()
   expect_equal(
     resolved(continuous)$fill[1:2],
-    unname(madras_colors[c("warm-white", "charcoal")])
+    unname(madras_colors[c("warm-white", "plum")])
   )
 
-  six <- data.frame(x = letters[1:6], y = 1:6)
-  too_many <- ggplot(six, aes(x, y, fill = x)) + geom_col() + test_theme()
-  expect_error(ggplot_build(too_many), "has 5 colors, but 6 were requested")
+  nine <- data.frame(x = letters[1:9], y = 1:9)
+  too_many <- ggplot(nine, aes(x, y, fill = x)) + geom_col() + test_theme()
+  expect_error(ggplot_build(too_many), "has 8 colors, but 9 were requested")
 })
 
 test_that("building a madras plot leaves a later unthemed plot unchanged", {

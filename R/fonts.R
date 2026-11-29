@@ -15,6 +15,33 @@ font_available <- function(family) {
   tolower(family) %in% tolower(available_families())
 }
 
+# Families every graphics device resolves by itself.
+generic_families <- c("", "sans", "serif", "mono", "symbol")
+
+# The family a theme should draw with. A family that is not available gets
+# one warning per session; left alone, grid would warn for every piece of
+# text it draws.
+resolve_family <- function(family, fallback = TRUE, call = rlang::caller_env()) {
+  if (family %in% generic_families || font_available(family)) {
+    return(family)
+  }
+  cli::cli_warn(
+    c(
+      "Font family {.val {family}} is not available.",
+      i = if (fallback) {
+        "Charts are drawn in the default sans font instead."
+      } else {
+        "{.code fallback = FALSE} keeps it, so the graphics device will warn and substitute a font."
+      },
+      i = font_guidance(family)
+    ),
+    .frequency = "once",
+    .frequency_id = paste0("madras_missing_font_", tolower(family)),
+    call = call
+  )
+  if (fallback) "sans" else family
+}
+
 font_guidance <- function(family) {
   url <- paste0("https://fonts.google.com/specimen/", gsub(" ", "+", family, fixed = TRUE))
   ifelse(

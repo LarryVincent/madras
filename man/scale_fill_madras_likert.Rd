@@ -4,15 +4,22 @@
 \alias{scale_fill_madras_likert}
 \title{Likert scale}
 \usage{
-scale_fill_madras_likert(reverse = FALSE, drop = FALSE, ...)
+scale_fill_madras_likert(
+  reverse = FALSE,
+  drop = FALSE,
+  palette = "likert",
+  ...
+)
 }
 \arguments{
-\item{reverse}{\code{TRUE} runs from green to rust, for data ordered from agree
-to disagree.}
+\item{reverse}{\code{TRUE} flips the colors, for data ordered from agree to
+disagree.}
 
 \item{drop}{Drop unused factor levels? The default \code{FALSE} keeps every
 level, so a response nobody chose still holds its place and the colors
 stay put.}
+
+\item{palette}{\code{"likert"} (rust to green, the default) or \code{"quiet"}.}
 
 \item{...}{Passed to \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.}
 }
@@ -26,8 +33,11 @@ Likert chart always needs this scale.
 }
 \details{
 A 5-point scale gets the five hand-picked colors. Other lengths from 2 to
-11 are ramped through them; an odd count centers on sand, an even count has
-no neutral step.
+11 are ramped through them; an odd count centers on the neutral color, an
+even count has no neutral step.
+
+\code{palette = "quiet"} swaps in muted purple and muted sage around warm-white,
+for scales with no good or bad end, such as "prefer A" against "prefer B".
 }
 \examples{
 library(ggplot2)

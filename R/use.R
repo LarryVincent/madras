@@ -13,10 +13,15 @@
 #'
 #' It warns when the session already has `ggplot2.discrete.*` or
 #' `ggplot2.continuous.*` options set, because ggplot2 lets those override a
-#' theme's palettes, and when `family` is not available.
+#' theme's palettes. When `family` is not available it warns once per session
+#' and, unless `fallback = FALSE`, draws charts in `"sans"`; see
+#' [theme_madras()].
 #'
 #' @param family The font family for charts. Any installed family works.
 #' @param dark `TRUE` sets charts and table rules for dark slides.
+#' @param background,fallback Passed to [theme_madras()]: the chart background
+#'   (`NULL`, `"transparent"` or a color), and whether a missing `family`
+#'   falls back to `"sans"`.
 #' @return Invisibly, a list with the previous `theme` and `options`, so the
 #'   call can be undone with `ggplot2::theme_set(old$theme)` and
 #'   `options(old$options)`.
@@ -31,19 +36,15 @@
 #' theme_set(old$theme)
 #' options(old$options)
 #' @export
-use_madras <- function(family = "Hanken Grotesk", dark = FALSE) {
+use_madras <- function(family = "Hanken Grotesk", dark = FALSE, background = NULL, fallback = TRUE) {
   if (!rlang::is_string(family)) {
     cli::cli_abort("{.arg family} must be a single font family name.")
   }
   check_flag(dark)
 
-  found <- register_madras_fonts(family)
-  if (!found && !family %in% c("", "sans", "serif", "mono")) {
-    cli::cli_warn(c(
-      "Font family {.val {family}} is not available, so charts will be drawn in a fallback font.",
-      i = font_guidance(family)
-    ))
-  }
+  # Rescan the side-loaded font folders; theme_madras() below then warns,
+  # once, if the family is still missing.
+  register_madras_fonts(family)
   warn_palette_options()
 
   table_theme <- if (dark) {
@@ -54,7 +55,7 @@ use_madras <- function(family = "Hanken Grotesk", dark = FALSE) {
   # ggplot2 repeats the palette-option warning while the theme is built; the
   # one above already said it, with the fix.
   theme <- withCallingHandlers(
-    theme_madras(base_family = family, dark = dark),
+    theme_madras(base_family = family, dark = dark, background = background, fallback = fallback),
     warning = function(w) {
       if (grepl("is incompatible with the", conditionMessage(w), fixed = TRUE)) {
         rlang::cnd_muffle(w)

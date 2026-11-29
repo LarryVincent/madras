@@ -4,14 +4,10 @@
 \alias{madras_pal}
 \title{madras palettes}
 \usage{
-madras_pal(
-  palette = c("categorical", "sequential", "diverging", "likert"),
-  reverse = FALSE
-)
+madras_pal(palette = "categorical", reverse = FALSE)
 }
 \arguments{
-\item{palette}{One of \code{"categorical"}, \code{"sequential"}, \code{"diverging"} or
-\code{"likert"}.}
+\item{palette}{A palette name from the table above.}
 
 \item{reverse}{\code{TRUE} flips the order of the colors.}
 }
@@ -25,21 +21,49 @@ themselves; any other \code{n} follows the palette's rule.
 }
 \details{
 \tabular{lll}{
-   Palette \tab Anchors \tab Other lengths \cr
-   \code{"categorical"} \tab red, plum, mauve, honey, charcoal \tab the first \code{n}, in order; more than five is an error \cr
-   \code{"sequential"} \tab warm-white, mauve, plum, charcoal \tab ramped \cr
+   Palette \tab Colors \tab Other lengths \cr
+   \code{"categorical"} \tab plum, honey, cobalt, leaf, rust, berry, mauve, charcoal \tab the first \code{n}, in order; more than eight is an error \cr
+   \code{"categorical_dark"} \tab honey, leaf, rust, mauve \tab the first \code{n}; more than four is an error \cr
+   \code{"seq_purple"}, \code{"seq_neutral"}, \code{"seq_gray"}, \code{"seq_red"}, \code{"seq_honey"}, \code{"seq_green"}, \code{"seq_rust"}, \code{"seq_cobalt"} \tab seven steps from warm-white to the named color \tab ramped \cr
+   \code{"sequential"} \tab an alias for \code{"seq_purple"} \tab  \cr
    \code{"diverging"} \tab charcoal, plum, warm-white, red \tab ramped \cr
+   \code{"diverging_green"} \tab plum to green, five steps \tab ramped \cr
+   \code{"quiet"} \tab muted purple to muted sage around warm-white, five steps \tab ramped \cr
+   \code{"quiet_purple"}, \code{"quiet_sage"} \tab five steps, dark to light \tab ramped \cr
    \code{"likert"} \tab rust, rust-light, sand, green-light, green \tab ramped; an odd \code{n} centers on sand \cr
 }
-
-
-The categorical palette never ramps: unordered groups need colors that are
-clearly different, so a sixth group is an error, not an in-between shade.
 }
+\section{Categorical palettes}{
+
+The categorical palettes never ramp: unordered groups need colors that are
+clearly different, so one group too many is an error, not an in-between
+shade. Red is not a categorical color. It is reserved for emphasis; see
+\code{\link[=madras_highlight]{madras_highlight()}}.
+
+\code{"categorical_dark"} is for charcoal backgrounds, and
+\code{theme_madras(dark = TRUE)} uses it. It keeps the categorical colors with
+at least 3:1 contrast against charcoal, highest contrast first. Only four
+qualify: plum and charcoal vanish on charcoal, and cobalt and berry fall
+just short.
+}
+
+\section{Sequential ramps}{
+
+Seven of the \verb{seq_*} ramps are hand-tuned. \code{"seq_cobalt"} is generated to
+match their step spacing.
+}
+
+\section{Quiet palettes}{
+
+The \code{quiet} family is for scales with no good or bad direction, such as
+"prefer A" against "prefer B".
+}
+
 \examples{
 madras_pal("categorical")(3)
 madras_pal("likert")(7)
-madras_pal("sequential", reverse = TRUE)(4)
+madras_pal("seq_cobalt")(7)
+madras_pal("quiet", reverse = TRUE)(5)
 }
 \seealso{
 \code{\link[=scale_fill_madras_d]{scale_fill_madras_d()}} and friends for ready-made scales.

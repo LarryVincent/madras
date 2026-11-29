@@ -13,8 +13,9 @@ scale_colour_madras_c(palette = "sequential", reverse = FALSE, ...)
 scale_color_madras_c(palette = "sequential", reverse = FALSE, ...)
 }
 \arguments{
-\item{palette}{A palette name; see \code{\link[=madras_pal]{madras_pal()}}. For a scale centered on
-a midpoint, use \code{\link[=scale_fill_madras_div]{scale_fill_madras_div()}}.}
+\item{palette}{A palette name; see \code{\link[=madras_pal]{madras_pal()}}. The default
+\code{"sequential"} is an alias for \code{"seq_purple"}. For a scale centered on a
+midpoint, use \code{\link[=scale_fill_madras_div]{scale_fill_madras_div()}}.}
 
 \item{reverse}{\code{TRUE} flips the order of the colors.}
 
@@ -25,15 +26,15 @@ a midpoint, use \code{\link[=scale_fill_madras_div]{scale_fill_madras_div()}}.}
 A ggplot2 scale.
 }
 \description{
-Gradients through a palette's anchor colors, for heatmaps and other
-continuous fills. \code{\link[=theme_madras]{theme_madras()}} already makes the sequential palette the
-default; use these to reverse it, pick another palette, or pass scale
-arguments.
+Gradients through a palette's colors, for heatmaps and other continuous
+fills. \code{\link[=theme_madras]{theme_madras()}} already makes \code{"seq_purple"} the default; use these
+to reverse it, pick another ramp such as \code{"seq_cobalt"} or \code{"quiet_sage"},
+or pass scale arguments.
 }
 \examples{
 library(ggplot2)
 ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
   geom_raster() +
-  scale_fill_madras_c(reverse = TRUE) +
+  scale_fill_madras_c("seq_cobalt") +
   theme_madras(base_family = "sans", grid = "")
 }

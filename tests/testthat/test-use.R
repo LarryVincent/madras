@@ -71,15 +71,52 @@ test_that("use_madras() warns about options that override theme palettes", {
   expect_snapshot(invisible(use_madras(family = "sans")))
 })
 
-test_that("use_madras() warns when the family is missing", {
+test_that("use_madras() warns once when the family is missing and falls back to sans", {
   local_madras_state()
+  withr::local_options(rlib_warning_verbosity = "verbose")
   local_mocked_bindings(available_families = function() "Newsreader")
   expect_warning(use_madras(), "\"Hanken Grotesk\" is not available")
+  expect_equal(theme_get()$text@family, "sans")
   expect_warning(use_madras("Aktiv Grotesk"), "install it on this machine")
   expect_no_warning(use_madras("Newsreader"))
+  expect_equal(theme_get()$text@family, "Newsreader")
   expect_no_warning(use_madras("sans"))
-  # the theme is still set, so the document renders in a fallback font
+
+  # one warning, not one from use_madras() and another from the theme
+  family <- "No Such Family 0f3a9c"
+  warnings <- character()
+  withCallingHandlers(
+    use_madras(family),
+    warning = function(w) {
+      warnings <<- c(warnings, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  expect_length(warnings, 1)
   expect_equal(theme_get()$text@family, "sans")
+  expect_snapshot(invisible(use_madras(family)))
+})
+
+test_that("use_madras(fallback = FALSE) keeps the requested family", {
+  local_madras_state()
+  withr::local_options(rlib_warning_verbosity = "verbose")
+  family <- "No Such Family 0f3a9c"
+  expect_warning(use_madras(family, fallback = FALSE), "`fallback = FALSE` keeps it")
+  expect_equal(theme_get()$text@family, family)
+  expect_error(use_madras(fallback = "no"), "`TRUE` or `FALSE`")
+})
+
+test_that("use_madras() passes background on to the theme", {
+  local_madras_state()
+  use_madras(family = "sans", background = "transparent")
+  expect_equal(theme_get()$plot.background@fill, "transparent")
+  expect_s3_class(theme_get()$panel.background, "ggplot2::element_blank")
+  use_madras(family = "sans", background = "#FFFFFF", dark = TRUE)
+  expect_equal(theme_get()$plot.background@fill, "#FFFFFF")
+  expect_equal(theme_get()$text@colour, madras_colors[["warm-white"]])
+  use_madras(family = "sans")
+  expect_equal(theme_get()$plot.background@fill, madras_colors[["warm-white"]])
+  expect_error(use_madras(family = "sans", background = "nope"), "`background` must be")
 })
 
 test_that("use_madras() rejects bad input", {

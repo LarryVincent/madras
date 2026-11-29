@@ -13,17 +13,20 @@ Duplicates are dropped.}
 \item{highlight}{The category or categories to pick out.}
 
 \item{color, base}{Brand color names (see \link{madras_colors}) for the
-highlighted and the muted categories.}
+highlighted and the muted categories. \code{base = "olive"} gives a quieter
+context color than plum.}
 }
 \value{
 A named character vector of hex codes, one per category.
 }
 \description{
 Builds a named vector for \code{ggplot2::scale_fill_manual(values = )}: the
-highlighted categories in one color, everything else in another.
+highlighted categories in one color, everything else in another. Red is
+reserved for this; it is not in the categorical palette.
 }
 \examples{
 madras_highlight(c("Acme", "Bolt", "Core"), "Acme")
+madras_highlight(c("Acme", "Bolt", "Core"), "Acme", base = "olive")
 
 library(ggplot2)
 df <- data.frame(brand = c("Acme", "Bolt", "Core"), share = c(42, 31, 27))
