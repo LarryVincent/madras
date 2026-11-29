@@ -2,7 +2,7 @@ Package: madras
 Title: House Styling for 'ggplot2' and 'tinytable'
 Version: 0.1.0
 Authors@R:
-    person("Larry", "Vincent", email = "larrymvincent@gmail.com", role = c("aut", "cre", "cph"))
+    person("Larry", "Vincent", email = "r@profvincent.com", role = c("aut", "cre", "cph"))
 Description: One presentation layer for charts and tables: a 'ggplot2'
     theme that carries its own typography, per-geom defaults and colour
     palettes, matching colour scales, and a 'tinytable' theme. Everything
