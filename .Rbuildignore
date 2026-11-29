@@ -1,1 +1,6 @@
 ^dev$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^LICENSE\.md$
+^madras-phase1-prompt\.md$
