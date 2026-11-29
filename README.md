@@ -4,7 +4,7 @@
 
 madras is the presentation layer behind a family of reporting tools. It gives every chart and table the same typography, palette and spacing, whether it ends up in a long-form HTML report, a slide deck, or a one-off analysis. Load it once at the top of a document and everything downstream inherits the look.
 
-> **Status: pre-alpha.** The package hasn't been built yet. The `dev/` folder holds design spikes. Function names below are planned and may change.
+> **Status: 0.1.0, first build, under review.** The theme, palettes, scales, font checks and tinytable theme below exist and are tested. The API may still change before Tweed and Twill switch over. The `dev/` folder holds the design spike the package is built on.
 
 ## Where it fits
 
@@ -23,8 +23,9 @@ Analysis packages such as tartan never set a color or a font. madras does, and o
 - **One theme, many arguments.** A single `theme_madras()` with arguments for font, size, grid and margins, not one function per variant.
 - **Palettes ship with the theme.** Categorical, sequential, diverging and Likert palettes are defined once, so no report hard-codes a hex value.
 - **Text on the chart matches the chart.** Labels drawn with `geom_text()` and `geom_label()` inherit the theme's font and type scale.
-- **Tables follow the same scale.** The tinytable theme tags tables for Tweed and Twill's stylesheet and handles number formatting; the visual table design stays in CSS.
-- **Free fonts by default.** A free Google sans and IBM Plex Mono work out of the box, and a licensed face such as Aktiv Grotesk can be swapped in. Fonts are handled through systemfonts and ragg.
+- **Tables follow the same scale.** The tinytable theme draws the rules, bold headers and alignment, and tags tables for Tweed and Twill's stylesheet; typeface and size stay in CSS.
+- **Free fonts by default.** The defaults are free Google fonts (Hanken Grotesk, Newsreader, IBM Plex Mono), and a licensed face such as Aktiv Grotesk can be swapped in. Fonts are found through systemfonts and drawn with ragg; madras bundles no font files.
+- **No global state.** Geom defaults and palettes travel inside the theme object. madras never calls `update_geom_defaults()` or sets `ggplot2.*` options, so nothing leaks from one document into the next.
 - **Light dependencies.** ggplot2, scales and tinytable, and little else.
 
 ## Install
@@ -34,10 +35,11 @@ Analysis packages such as tartan never set a color or a font. madras does, and o
 remotes::install_github("LarryVincent/madras")
 ```
 
-## Planned usage
+## Usage
 
 ```r
 library(madras)
+library(ggplot2)
 
 use_madras()      # ggplot theme, default palettes and tinytable theme, in one line
 
@@ -47,14 +49,38 @@ ggplot(df, aes(share, item, fill = segment)) +
 tinytable::tt(summary_tbl)   # styled to match
 ```
 
-Individual pieces will also be available on their own: `theme_madras()`, `scale_fill_madras_d()`, `madras_pal()`, `theme_madras_tt()`.
+`use_madras()` goes in each document's setup chunk. It sets the default ggplot2 theme and the default tinytable theme, and nothing else.
+
+The pieces also work on their own:
+
+| Function | Use |
+| --- | --- |
+| `theme_madras()` | The theme. Arguments for font, type scale, `grid`, `axis` and `dark` |
+| `madras_colors`, `madras_pal()` | Brand colors by name; palettes as functions of `n` |
+| `scale_fill_madras_d()`, `_c()`, `_div()` | Explicit scales, with `colour`/`color` versions, for when the theme default isn't what the chart needs |
+| `scale_fill_madras_likert()` | Agreement scales of 2 to 11 points |
+| `madras_highlight()` | One category in red, the rest in plum |
+| `theme_madras_tt()` | The table theme: `tt(df, theme = theme_madras_tt)` |
+| `check_madras_fonts()` | Which house fonts are installed, and how to get the rest |
+
+Three things to know:
+
+- **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_madras_likert()`.
+- **The categorical palette has five colors.** A sixth group is an error, not a recycled or invented color. Combine groups, use `madras_highlight()`, or pick a ramped palette.
+- **Fonts must be installed.** Run `check_madras_fonts()` once per machine. In Quarto, render figures with `ragg_png` so the fonts are used:
+
+  ```yaml
+  knitr:
+    opts_chunk:
+      dev: ragg_png
+  ```
 
 ## Roadmap
 
 | Phase | Scope |
 | --- | --- |
-| 0 | Technical spike in `dev/`: confirm how far a ggplot2 theme alone can set geom and palette defaults |
-| 1 | `theme_madras()`, palettes and scales, Likert and highlight palettes, font registration, tinytable theme, `use_madras()`, visual snapshot tests |
+| 0 | Done: technical spike in `dev/`, confirming a ggplot2 theme alone can set geom and palette defaults |
+| 1 | Done in 0.1.0: `theme_madras()`, palettes and scales, Likert and highlight palettes, font checks, tinytable theme, `use_madras()`, visual snapshot tests |
 | 2 | Dark theme for slides, reading colors and fonts from a shared `_brand.yml`, label helpers, palette swatch viewer |
 | 3 | Quarto figure defaults and a gallery vignette |
 

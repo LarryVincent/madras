@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.000000000000064' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.12; stroke: none; fill: #FAF9F7;' />
+</g>
+<defs>
+  <clipPath id='cpNTguNzZ8NjkwLjExfDEyMS44Nnw1MDEuNzA='>
+    <rect x='58.76' y='121.86' width='631.35' height='379.84' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTguNzZ8NjkwLjExfDEyMS44Nnw1MDEuNzA=)'>
+<polyline points='58.76,484.44 690.11,484.44 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='58.76,402.22 690.11,402.22 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='58.76,320.00 690.11,320.00 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='58.76,237.79 690.11,237.79 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='58.76,155.57 690.11,155.57 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<rect x='231.63' y='139.13' width='135.29' height='345.31' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #463752;' />
+<rect x='381.95' y='229.57' width='135.29' height='254.87' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A6880;' />
+<rect x='81.31' y='336.45' width='135.29' height='147.99' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #C0292D;' />
+<rect x='532.27' y='410.44' width='135.29' height='73.99' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #DBA940;' />
+<text x='299.28' y='134.38' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>42</text>
+<text x='449.60' y='224.82' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>31</text>
+<text x='148.96' y='331.70' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>18</text>
+<text x='599.92' y='405.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>9</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='53.61' y='488.40' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='53.61' y='406.18' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='53.61' y='323.96' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='53.61' y='241.75' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>30</text>
+<text x='53.61' y='159.53' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>40</text>
+<text x='148.96' y='514.77' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='23.02px' lengthAdjust='spacingAndGlyphs'>East</text>
+<text x='299.28' y='514.77' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='28.12px' lengthAdjust='spacingAndGlyphs'>North</text>
+<text x='449.60' y='514.77' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='30.06px' lengthAdjust='spacingAndGlyphs'>South</text>
+<text x='599.92' y='514.77' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='26.20px' lengthAdjust='spacingAndGlyphs'>West</text>
+<text x='690.11' y='526.22' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='28.52px' lengthAdjust='spacingAndGlyphs'>Region</text>
+<text transform='translate(36.08,121.86) rotate(-90)' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='24.02px' lengthAdjust='spacingAndGlyphs'>Share</text>
+<rect x='30.63' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #C0292D;' />
+<rect x='77.78' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #463752;' />
+<rect x='129.02' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A6880;' />
+<rect x='181.80' y='88.14' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #DBA940;' />
+<text x='52.90' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='18.41px' lengthAdjust='spacingAndGlyphs'>East</text>
+<text x='100.05' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='22.50px' lengthAdjust='spacingAndGlyphs'>North</text>
+<text x='151.28' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='24.05px' lengthAdjust='spacingAndGlyphs'>South</text>
+<text x='204.07' y='99.20' style='font-size: 9.20px; fill: #28282B; font-family: sans;' textLength='20.96px' lengthAdjust='spacingAndGlyphs'>West</text>
+<text x='29.89' y='64.23' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='124.10px' lengthAdjust='spacingAndGlyphs'>Percent of respondents</text>
+<text x='29.89' y='42.28' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='127.09px' lengthAdjust='spacingAndGlyphs'>Share by region</text>
+<text x='690.11' y='544.24' text-anchor='end' style='font-size: 9.00px; font-style: italic; fill: #28282B; font-family: sans;' textLength='87.57px' lengthAdjust='spacingAndGlyphs'>Source: example data</text>
+</g>
+</svg>
