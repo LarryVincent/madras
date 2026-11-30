@@ -27,7 +27,7 @@ themselves; any other \code{n} follows the palette's rule.
    \code{"seq_purple"}, \code{"seq_neutral"}, \code{"seq_gray"}, \code{"seq_red"}, \code{"seq_honey"}, \code{"seq_green"}, \code{"seq_rust"}, \code{"seq_cobalt"} \tab seven steps from warm_white to the named color \tab ramped \cr
    \code{"diverging"} \tab charcoal, plum, warm_white, red \tab ramped \cr
    \code{"diverging_green"} \tab plum to green, five steps \tab ramped \cr
-   \code{"quiet"} \tab muted purple to muted sage around warm_white, five steps \tab ramped \cr
+   \code{"quiet"} \tab muted purple to muted sage around a light gray, five steps \tab ramped \cr
    \code{"quiet_purple"}, \code{"quiet_sage"} \tab five steps, dark to light \tab ramped \cr
    \code{"likert"} \tab rust, rust_light, sand, green_light, green \tab ramped; an odd \code{n} centers on sand \cr
 }

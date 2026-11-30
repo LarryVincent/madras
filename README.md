@@ -4,7 +4,7 @@
 
 maison is the presentation layer behind a family of reporting tools. It gives every chart and table the same typography, palette and spacing, whether it ends up in a long-form HTML report, a slide deck, or a one-off analysis. Load it once at the top of a document and everything downstream inherits the look.
 
-> **Status: 0.2.0, under review.** The theme, palettes, scales, font checks and tinytable theme below exist and are tested. 0.2.0 revises the palettes and layout defaults after use on real charts; see `NEWS.md` for the breaking changes. The API may still change before Tweed and Twill switch over. The `dev/` folder holds the design spike the package is built on.
+> **Status: 0.3.0, the first CRAN release candidate.** The interface is frozen for this release. See `NEWS.md` for what changed since 0.2.0.
 
 ## Where it fits
 
@@ -31,6 +31,10 @@ Analysis packages such as loom never set a color or a font. maison does, and onl
 ## Install
 
 ```r
+# From CRAN (pending: this works once 0.3.0 is accepted)
+install.packages("maison")
+
+# The development version, from GitHub
 # install.packages("remotes")
 remotes::install_github("LarryVincent/maison")
 ```
@@ -76,11 +80,11 @@ The palettes, all by name through `maison_pal()` and the scales:
 
 Six things to know:
 
-- **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_maison_likert()`.
+- **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_maison_likert()`. With long statement labels, `theme_maison(legend_location = "panel")` starts the legend where the bars start.
 - **Horizontal bars need `grid = "X"`.** The default grid suits vertical bars and time series. When values run along the x axis, including with `coord_flip()`, use `theme_maison(grid = "X")`.
 - **The categorical palette has eight colors, six on dark.** One group too many is an error, not a recycled or invented color. Combine groups, use `maison_highlight()`, or pick a ramped palette.
 - **Red is for emphasis.** It is not a categorical color; `maison_highlight()` uses it.
-- **Charts have no outer margin**, so their edges align on a slide or page. If an axis label is cut off at the edge, add `plot_margin = margin(r = 12)`. `background = "transparent"` drops the background as well.
+- **Charts have no outer margin**, so their edges align on a slide or page. If an axis label is cut off at the edge, add `plot_margin = margin(r = 12)`; `set_maison(plot_margin = )` sets a margin for every chart. `background = "transparent"` drops the background as well.
 - **Fonts must be installed.** Run `check_maison_fonts()` once per machine. A missing font gets one warning and charts fall back to the default sans. In Quarto, render figures with `ragg_png` so the fonts are used:
 
   ```yaml
@@ -89,6 +93,10 @@ Six things to know:
       dev: ragg_png
   ```
 
+## Gallery
+
+`vignette("gallery", package = "maison")` has fifteen charts with the code that makes each one, all on simulated data: the concept-test boxplot with mean labels, an annotated time series, small multiples with inline statistics, zone bands, a dot timeline, bars with in-bar labels, stacked bars with a shaded period, a bubble scatter with repelled labels, a dumbbell, Likert stacks in both palettes, a highlight chart, a heatmap, a donut, a dark-slide chart and a transparent background.
+
 ## Roadmap
 
 | Phase | Scope |
@@ -96,8 +104,8 @@ Six things to know:
 | 0 | Done: technical spike in `dev/`, confirming a ggplot2 theme alone can set geom and palette defaults |
 | 1 | Done in 0.1.0: `theme_maison()`, palettes and scales, Likert and highlight palettes, font checks, tinytable theme, `set_maison()`, visual snapshot tests |
 | 2 | Done in 0.2.0: eight-color categorical palette and a dark-slide order, hand-tuned sequential ramps, quiet palettes, zero margins, transparent background, quiet fallback for missing fonts |
-| Later | Reading colors and fonts from a shared `_brand.yml`, label helpers, palette swatch viewer |
-| 3 | Quarto figure defaults and a gallery vignette |
+| 3 | Done in 0.3.0: the interface settled for CRAN, house defaults for reference lines, shaded periods, boxplots, intervals, ribbons, smooths and segments, `void`, `maison_label_color()`, and the gallery vignette |
+| Later | Reading colors and fonts from a shared `_brand.yml`, palette swatch viewer |
 
 ## License
 

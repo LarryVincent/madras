@@ -21,7 +21,7 @@
 #' @section House defaults by chart type:
 #' | Geoms | Default |
 #' | --- | --- |
-#' | `geom_hline()`, `geom_vline()`, `geom_abline()` | reference lines: thin, dashed, mid-grey, quieter than the data |
+#' | `geom_hline()`, `geom_vline()`, `geom_abline()` | reference lines: thin, dashed, mid-gray, quieter than the data |
 #' | `geom_rect()`, `annotate("rect")` | shaded periods: a light neutral fill with no outline. Put the layer before the data so it sits behind |
 #' | `geom_boxplot()` | a light plum fill with a hairline outline in the text color |
 #' | `geom_errorbar()`, `geom_linerange()`, `geom_pointrange()` | thin, in the text color |
@@ -108,6 +108,13 @@
 #' with `legend_position`; to bring a title back, add
 #' `theme(legend.title = element_text())`.
 #'
+#' When a chart has long labels on the y axis, as a Likert stack with one row
+#' per statement does, the plot edge is a long way left of the bars.
+#' `legend_location = "panel"` starts the legend at the panel's left edge.
+#' Bars start exactly there when the x scale has no expansion:
+#' `scale_x_continuous(expand = c(0, 0))`. A legend wider than the panel is
+#' centered on it. The title and subtitle stay flush with the plot edge.
+#'
 #' @section Margins and background:
 #' The plot has no outer margin, so a chart's edges line up with whatever it
 #' is placed beside on a slide or page. Text that reaches past the panel can
@@ -152,6 +159,9 @@
 #' @param legend_position Where the legend goes: `"top"` (the house default),
 #'   `"bottom"`, `"left"`, `"right"`, `"inside"` or `"none"`. The legend is
 #'   set flush left with the plot edge, like the title, and has no title.
+#' @param legend_location What a legend above or below the chart lines up
+#'   with: `"plot"` (the default) is the plot edge, where the title starts;
+#'   `"panel"` is the edge of the panel, where the bars start.
 #' @param plot_title_size,plot_title_face,plot_title_margin Title size, face
 #'   and the space below it, in points.
 #' @param subtitle_size,subtitle_face,subtitle_margin The same for the
@@ -164,7 +174,10 @@
 #' @param label_size Size in points of text drawn by `geom_text()` and
 #'   `geom_label()`.
 #' @param grid_major_width,grid_minor_width Grid line widths.
-#' @param plot_margin Margin around the whole plot. None by default.
+#' @param plot_margin Margin around the whole plot, from
+#'   [ggplot2::margin()]. None by default, so the chart's edges line up with
+#'   what is beside it; `ggplot2::margin(10, 10, 10, 10)` gives the usual
+#'   breathing room.
 #' @param panel_spacing Space between facet panels.
 #' @return A complete ggplot2 theme.
 #' @seealso [set_maison()] to make this the default for a document.
@@ -198,6 +211,7 @@ theme_maison <- function(base_family = "Hanken Grotesk",
                          dark = FALSE,
                          void = FALSE,
                          legend_position = "top",
+                         legend_location = "plot",
                          background = NULL,
                          fallback = TRUE,
                          plot_title_size = 18,
@@ -229,6 +243,7 @@ theme_maison <- function(base_family = "Hanken Grotesk",
   legend_position <- rlang::arg_match(
     legend_position, c("top", "bottom", "left", "right", "inside", "none")
   )
+  legend_location <- rlang::arg_match(legend_location, c("plot", "panel"))
   grid <- parse_letters(grid, "XYxy", if_true = "XY")
   axis <- parse_letters(if (is.character(axis)) tolower(axis) else axis, "xy", if_true = "xy", arg = "axis")
 
@@ -286,7 +301,7 @@ theme_maison <- function(base_family = "Hanken Grotesk",
       # the title, and untitled.
       legend.position = legend_position,
       legend.justification = "left",
-      legend.location = "plot",
+      legend.location = legend_location,
       # No left margin, so the first key lines up with the title's left edge.
       legend.margin = ggplot2::margin(base_size / 2, base_size / 2, base_size / 2, 0),
       legend.title = blank,

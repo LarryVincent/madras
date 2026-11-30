@@ -32,3 +32,27 @@ local_maison_state <- function(env = parent.frame()) {
     envir = env
   )
 }
+
+# The charts of the gallery vignette, by chunk label. The vignette is the
+# only copy of the recipes, so the snapshots are of what the reader sees.
+gallery_plots <- function() {
+  path <- c(
+    test_path("..", "..", "vignettes", "gallery.Rmd"),
+    system.file("doc", "gallery.Rmd", package = "maison")
+  )
+  path <- path[file.exists(path)]
+  if (length(path) == 0) {
+    testthat::skip("The gallery vignette source is not available.")
+  }
+  lines <- readLines(path[1], encoding = "UTF-8")
+  # Labelled R chunks only: the knitr options chunk has no label.
+  start <- grep("^```\\{r [a-z-]+", lines)
+  end <- vapply(start, function(i) i + which(lines[-seq_len(i)] == "```")[1], numeric(1))
+  env <- new.env(parent = globalenv())
+  # The vignette calls set.seed(); keep that out of the session's RNG state.
+  values <- withr::with_preserve_seed(
+    Map(function(s, e) eval(parse(text = lines[(s + 1):(e - 1)]), env), start, end)
+  )
+  names(values) <- sub("^```\\{r ([a-z-]+).*", "\\1", lines[start])
+  Filter(ggplot2::is_ggplot, values)
+}

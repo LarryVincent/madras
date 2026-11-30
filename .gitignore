@@ -7,3 +7,8 @@ Rplots.pdf
 # Rendered spike output: commit the .qmd sources, not their renders
 dev/*.html
 dev/*_files/
+
+# Built vignettes
+inst/doc
+/doc/
+/Meta/

@@ -6,7 +6,7 @@
 \alias{maison-package}
 \title{maison: House Styling for 'ggplot2' and 'tinytable'}
 \description{
-One presentation layer for charts and tables: a 'ggplot2' theme that carries its own typography, per-geom defaults and colour palettes, matching colour scales, and a 'tinytable' theme. Everything travels in the theme object, so no global geom defaults or 'ggplot2' options are changed.
+One presentation layer for charts and tables: a 'ggplot2' theme that carries its own typography, per-geom defaults and color palettes, matching color scales, and a 'tinytable' theme. Everything travels in the theme object, so no global geom defaults or 'ggplot2' options are changed.
 }
 \seealso{
 Useful links:

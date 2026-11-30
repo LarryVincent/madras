@@ -8,7 +8,8 @@ set_maison(
   base_family = "Hanken Grotesk",
   dark = FALSE,
   background = NULL,
-  fallback = TRUE
+  fallback = TRUE,
+  plot_margin = ggplot2::margin(0, 0, 0, 0)
 )
 }
 \arguments{
@@ -16,9 +17,10 @@ set_maison(
 
 \item{dark}{\code{TRUE} sets charts and table rules for dark slides.}
 
-\item{background, fallback}{Passed to \code{\link[=theme_maison]{theme_maison()}}: the chart background
-(\code{NULL}, \code{"transparent"} or a color), and whether a missing \code{base_family}
-falls back to \code{"sans"}.}
+\item{background, fallback, plot_margin}{Passed to \code{\link[=theme_maison]{theme_maison()}}: the
+chart background (\code{NULL}, \code{"transparent"} or a color), whether a missing
+\code{base_family} falls back to \code{"sans"}, and the margin around every chart
+(none by default).}
 }
 \value{
 Invisibly, a list with the previous \code{theme} and \code{options}, so the

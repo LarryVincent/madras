@@ -12,6 +12,7 @@ theme_maison(
   dark = FALSE,
   void = FALSE,
   legend_position = "top",
+  legend_location = "plot",
   background = NULL,
   fallback = TRUE,
   plot_title_size = 18,
@@ -60,6 +61,10 @@ the house type scale.}
 \code{"bottom"}, \code{"left"}, \code{"right"}, \code{"inside"} or \code{"none"}. The legend is
 set flush left with the plot edge, like the title, and has no title.}
 
+\item{legend_location}{What a legend above or below the chart lines up
+with: \code{"plot"} (the default) is the plot edge, where the title starts;
+\code{"panel"} is the edge of the panel, where the bars start.}
+
 \item{background}{The background color. \code{NULL} (the default) is warm_white,
 or charcoal when \code{dark = TRUE}. \code{"transparent"} makes the plot, panel and
 legend backgrounds transparent. Any other color is used as given.
@@ -89,7 +94,10 @@ space above it.}
 
 \item{grid_major_width, grid_minor_width}{Grid line widths.}
 
-\item{plot_margin}{Margin around the whole plot. None by default.}
+\item{plot_margin}{Margin around the whole plot, from
+\code{\link[ggplot2:margin]{ggplot2::margin()}}. None by default, so the chart's edges line up with
+what is beside it; \code{ggplot2::margin(10, 10, 10, 10)} gives the usual
+breathing room.}
 
 \item{panel_spacing}{Space between facet panels.}
 }
@@ -122,7 +130,7 @@ palettes to them, so Likert charts need \code{\link[=scale_fill_maison_likert]{s
 \section{House defaults by chart type}{
 \tabular{ll}{
    Geoms \tab Default \cr
-   \code{geom_hline()}, \code{geom_vline()}, \code{geom_abline()} \tab reference lines: thin, dashed, mid-grey, quieter than the data \cr
+   \code{geom_hline()}, \code{geom_vline()}, \code{geom_abline()} \tab reference lines: thin, dashed, mid-gray, quieter than the data \cr
    \code{geom_rect()}, \code{annotate("rect")} \tab shaded periods: a light neutral fill with no outline. Put the layer before the data so it sits behind \cr
    \code{geom_boxplot()} \tab a light plum fill with a hairline outline in the text color \cr
    \code{geom_errorbar()}, \code{geom_linerange()}, \code{geom_pointrange()} \tab thin, in the text color \cr
@@ -218,6 +226,13 @@ The legend sits above the chart, flush left with the plot edge, and has no
 title: the chart's title or subtitle says what the colors mean. Move it
 with \code{legend_position}; to bring a title back, add
 \code{theme(legend.title = element_text())}.
+
+When a chart has long labels on the y axis, as a Likert stack with one row
+per statement does, the plot edge is a long way left of the bars.
+\code{legend_location = "panel"} starts the legend at the panel's left edge.
+Bars start exactly there when the x scale has no expansion:
+\code{scale_x_continuous(expand = c(0, 0))}. A legend wider than the panel is
+centered on it. The title and subtitle stay flush with the plot edge.
 }
 
 \section{Margins and background}{

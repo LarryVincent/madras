@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.12; stroke: none; fill: #FAF9F7;' />
+</g>
+<defs>
+  <clipPath id='cpMTcuOTV8NzIwLjAwfDUxLjc4fDU2MC41NA=='>
+    <rect x='17.95' y='51.78' width='702.05' height='508.76' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTcuOTV8NzIwLjAwfDUxLjc4fDU2MC41NA==)'>
+<polyline points='17.95,491.25 720.00,491.25 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='17.95,409.45 720.00,409.45 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='17.95,327.65 720.00,327.65 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='17.95,245.85 720.00,245.85 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='17.95,164.05 720.00,164.05 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='17.95,82.25 720.00,82.25 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='49.86,449.56 91.82,464.49 134.24,496.95 177.13,489.31 220.02,464.44 261.98,295.22 304.41,274.50 347.30,202.60 390.19,178.46 432.61,199.49 475.03,263.51 517.93,78.73 560.82,78.83 602.77,125.74 645.20,72.98 688.09,86.51 ' style='stroke-width: 1.12; stroke: #463752; stroke-linecap: butt;' />
+<circle cx='49.86' cy='449.56' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='91.82' cy='464.49' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='134.24' cy='496.95' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='177.13' cy='489.31' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='220.02' cy='464.44' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='261.98' cy='295.22' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='304.41' cy='274.50' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='347.30' cy='202.60' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='390.19' cy='178.46' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='432.61' cy='199.49' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='475.03' cy='263.51' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='517.93' cy='78.73' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='560.82' cy='78.83' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='602.77' cy='125.74' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='645.20' cy='72.98' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='688.09' cy='86.51' r='3.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='220.02' cy='464.44' r='7.11' style='stroke-width: 1.42; stroke: #C0292D;' />
+<circle cx='475.03' cy='263.51' r='7.11' style='stroke-width: 1.42; stroke: #C0292D;' />
+<text x='220.02' y='481.78' text-anchor='middle' style='font-size: 9.00px; fill: #C0292D; font-family: sans;' textLength='29.53px' lengthAdjust='spacingAndGlyphs'>Launch</text>
+<text x='475.03' y='280.85' text-anchor='middle' style='font-size: 9.00px; fill: #C0292D; font-family: sans;' textLength='29.53px' lengthAdjust='spacingAndGlyphs'>Launch</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='12.79' y='495.21' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>18</text>
+<text x='12.79' y='413.41' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>19</text>
+<text x='12.79' y='331.61' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='12.79' y='249.81' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>21</text>
+<text x='12.79' y='168.01' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>22</text>
+<text x='12.79' y='86.21' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>23</text>
+<text x='49.86' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2022</text>
+<text x='220.02' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2023</text>
+<text x='390.19' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2024</text>
+<text x='560.82' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text x='0.00' y='34.35' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='174.11px' lengthAdjust='spacingAndGlyphs'>Market share by quarter, percent</text>
+<text x='0.00' y='12.39' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='264.21px' lengthAdjust='spacingAndGlyphs'>Share steps up after each launch</text>
+</g>
+</svg>

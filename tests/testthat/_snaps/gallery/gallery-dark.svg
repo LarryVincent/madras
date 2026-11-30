@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.12; stroke: none; fill: #251E2B;' />
+</g>
+<defs>
+  <clipPath id='cpNDYuMDZ8NzIwLjAwfDUxLjc4fDU2MC41NA=='>
+    <rect x='46.06' y='51.78' width='673.94' height='508.76' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDYuMDZ8NzIwLjAwfDUxLjc4fDU2MC41NA==)'>
+<polyline points='46.06,560.54 46.06,51.78 ' style='stroke-width: 0.43; stroke: #544E58; stroke-linecap: butt;' />
+<polyline points='253.11,560.54 253.11,51.78 ' style='stroke-width: 0.43; stroke: #544E58; stroke-linecap: butt;' />
+<polyline points='460.15,560.54 460.15,51.78 ' style='stroke-width: 0.43; stroke: #544E58; stroke-linecap: butt;' />
+<polyline points='667.20,560.54 667.20,51.78 ' style='stroke-width: 0.43; stroke: #544E58; stroke-linecap: butt;' />
+<rect x='46.06' y='64.09' width='641.85' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #DBA940;' />
+<rect x='46.06' y='146.15' width='496.92' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #A99AAF;' />
+<rect x='46.06' y='228.21' width='351.98' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #609B71;' />
+<rect x='46.06' y='310.26' width='248.46' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D4663A;' />
+<rect x='46.06' y='392.32' width='207.05' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #5884AC;' />
+<rect x='46.06' y='474.38' width='124.23' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A6880;' />
+<text x='683.30' y='104.97' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='23.02px' lengthAdjust='spacingAndGlyphs'>31%</text>
+<text x='538.37' y='187.03' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='23.02px' lengthAdjust='spacingAndGlyphs'>24%</text>
+<text x='393.44' y='269.09' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='23.02px' lengthAdjust='spacingAndGlyphs'>17%</text>
+<text x='289.91' y='351.15' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='23.02px' lengthAdjust='spacingAndGlyphs'>12%</text>
+<text x='248.50' y='433.21' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='23.02px' lengthAdjust='spacingAndGlyphs'>10%</text>
+<text x='166.96' y='515.26' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='16.62px' lengthAdjust='spacingAndGlyphs'>6%</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='40.90' y='515.26' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='37.72px' lengthAdjust='spacingAndGlyphs'>Display</text>
+<text x='40.90' y='433.21' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='30.04px' lengthAdjust='spacingAndGlyphs'>Direct</text>
+<text x='40.90' y='351.15' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='40.90px' lengthAdjust='spacingAndGlyphs'>Referral</text>
+<text x='40.90' y='269.09' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='28.76px' lengthAdjust='spacingAndGlyphs'>Email</text>
+<text x='40.90' y='187.03' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='31.33px' lengthAdjust='spacingAndGlyphs'>Social</text>
+<text x='40.90' y='104.97' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='36.45px' lengthAdjust='spacingAndGlyphs'>Search</text>
+<text x='46.06' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='253.11' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='460.15' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='667.20' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>30</text>
+<text x='0.00' y='34.35' style='font-size: 12.00px; fill: #FAF9F7; font-family: sans;' textLength='136.76px' lengthAdjust='spacingAndGlyphs'>Share of visits by channel</text>
+<text x='0.00' y='12.39' style='font-size: 18.00px; font-weight: bold; fill: #FAF9F7; font-family: sans;' textLength='249.15px' lengthAdjust='spacingAndGlyphs'>Search brings in the most visits</text>
+</g>
+</svg>

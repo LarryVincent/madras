@@ -1,4 +1,6 @@
-# maison 0.2.0.9000
+# maison 0.3.0
+
+The first version prepared for CRAN.
 
 ## Breaking changes
 
@@ -20,8 +22,11 @@
   `#A99AAF`, leaf, rust, light blue `#5884AC`, mauve. The second color of a
   dark chart was leaf and is now lilac, so dark charts with two or more
   groups change color. Every color keeps at least 3:1 contrast on charcoal.
+* The neutral step of the `quiet` palette is light gray `#DADADA`, where it
+  was warm_white and vanished on the background. This changes
+  `scale_fill_maison_likert("quiet")` and `scale_*_maison_div("quiet")`.
 * `geom_segment()`, `geom_curve()` and an unmapped `geom_tile()` are plum
-  under the theme, where they were the text color and grey.
+  under the theme, where they were the text color and gray.
 
 ## New
 
@@ -34,18 +39,25 @@
   mapped fills.
 * `theme_maison(void = TRUE)` removes axes, axis text and grid lines for
   donuts and other axis-free charts, and keeps the type scale.
-* `maison_label_color()` returns ink or warm-white for each fill, whichever
+* `maison_label_color()` returns ink or warm_white for each fill, whichever
   reads better, for labels inside bars.
 * `maison_colors` gains `indigo` `#264884` and `petrol` `#2D7F9A`, extras for
   one-off use. They are in no palette.
 * `?theme_maison` documents `grid = "X"` for horizontal bars, and recipes
   for ggrepel and patchwork.
+* `theme_maison()` gains `legend_location`. `"panel"` starts a top or bottom
+  legend where the bars start, for charts with long y-axis labels such as
+  Likert stacks. The default, `"plot"`, is unchanged.
+* `set_maison()` gains `plot_margin`, passed to `theme_maison()`, to give
+  every chart in a document an outer margin. The default is still none.
+* A gallery vignette, `vignette("gallery", package = "maison")`: fifteen
+  chart recipes on simulated data, each with a snapshot test.
 
 ## Renamed package
 
 * Renamed from madras to maison. Every exported function and object that
   carried the old name now carries the new one: `theme_maison()`,
-  `theme_maison_tt()`, `use_maison()`, `maison_colors`, `maison_pal()`,
+  `theme_maison_tt()`, `set_maison()`, `maison_colors`, `maison_pal()`,
   `maison_highlight()`, `scale_*_maison_*()`, `find_maison_fonts()` and
   `check_maison_fonts()`. The old names are gone, not aliased.
 

@@ -440,3 +440,12 @@ test_that("a patchwork annotation takes the theme passed with &", {
   expect_equal(annotation$plot.background@fill, maison_colors[["warm_white"]])
   expect_equal(combined$patches$plots[[1]]$theme$plot.background@fill, maison_colors[["warm_white"]])
 })
+
+test_that("legend_location lines the legend up with the plot or the panel", {
+  expect_equal(formals(theme_maison)$legend_location, "plot")
+  th <- test_theme(legend_location = "panel")
+  expect_equal(th$legend.location, "panel")
+  expect_equal(th$legend.justification, "left")
+  expect_equal(th$plot.title.position, "plot")
+  expect_error(test_theme(legend_location = "axis"), "must be one of")
+})

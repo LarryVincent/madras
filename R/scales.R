@@ -80,7 +80,7 @@ gradient_colors <- function(palette, reverse, call = rlang::caller_env()) {
 #' | --- | --- | --- |
 #' | `"diverging"` | charcoal and red, around warm_white | the default |
 #' | `"diverging_green"` | plum and green | when the high end is good news |
-#' | `"quiet"` | muted purple and muted sage, around warm_white | no good or bad direction, such as "prefer A" against "prefer B" |
+#' | `"quiet"` | muted purple and muted sage, around a light gray | no good or bad direction, such as "prefer A" against "prefer B" |
 #'
 #' @param palette `"diverging"`, `"diverging_green"` or `"quiet"`.
 #' @param midpoint The data value drawn in the neutral color.
@@ -150,7 +150,7 @@ diverging_scale <- function(scale, midpoint, reverse, palette, ..., call = rlang
 #' 11 are ramped through them; an odd count centers on the neutral color, an
 #' even count has no neutral step.
 #'
-#' `palette = "quiet"` swaps in muted purple and muted sage around warm_white,
+#' `palette = "quiet"` swaps in muted purple and muted sage around a light gray,
 #' for scales with no good or bad end, such as "prefer A" against "prefer B".
 #'
 #' @param palette `"likert"` (rust to green, the default) or `"quiet"`.
@@ -172,7 +172,8 @@ diverging_scale <- function(scale, midpoint, reverse, palette, ..., call = rlang
 #' ggplot(df, aes(share, item, fill = answer)) +
 #'   geom_col(position = position_stack(reverse = TRUE)) +
 #'   scale_fill_maison_likert() +
-#'   theme_maison(base_family = "sans", grid = "X")
+#'   scale_x_continuous(expand = c(0, 0)) +
+#'   theme_maison(base_family = "sans", grid = "X", legend_location = "panel")
 #' @export
 scale_fill_maison_likert <- function(palette = "likert", reverse = FALSE, drop = FALSE, ...) {
   palette <- rlang::arg_match(palette, c("likert", "quiet"))

@@ -4,3 +4,7 @@
 ^\.github$
 ^LICENSE\.md$
 ^(madras|maison)-phase[0-9]-prompt\.md$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
+^doc$
+^Meta$

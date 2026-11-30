@@ -49,7 +49,7 @@ lands on \code{midpoint}, however lopsided the data.
    Palette \tab Poles \tab Use \cr
    \code{"diverging"} \tab charcoal and red, around warm_white \tab the default \cr
    \code{"diverging_green"} \tab plum and green \tab when the high end is good news \cr
-   \code{"quiet"} \tab muted purple and muted sage, around warm_white \tab no good or bad direction, such as "prefer A" against "prefer B" \cr
+   \code{"quiet"} \tab muted purple and muted sage, around a light gray \tab no good or bad direction, such as "prefer A" against "prefer B" \cr
 }
 }
 \examples{

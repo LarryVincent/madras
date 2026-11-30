@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.12; stroke: none; fill: #FAF9F7;' />
+</g>
+<defs>
+  <clipPath id='cpMTcuOTV8NzA4LjA0fDUxLjc4fDU2MC41NA=='>
+    <rect x='17.95' y='51.78' width='690.10' height='508.76' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTcuOTV8NzA4LjA0fDUxLjc4fDU2MC41NA==)'>
+<rect x='17.95' y='369.76' width='690.10' height='190.79' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E19478; fill-opacity: 0.30;' />
+<rect x='17.95' y='242.57' width='690.10' height='127.19' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #EBD4A6; fill-opacity: 0.30;' />
+<rect x='17.95' y='51.78' width='690.10' height='190.79' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7DAA8A; fill-opacity: 0.30;' />
+<text x='27.67' y='395.03' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='23.01px' lengthAdjust='spacingAndGlyphs'>Weak</text>
+<text x='27.67' y='267.84' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='15.50px' lengthAdjust='spacingAndGlyphs'>Fair</text>
+<text x='27.67' y='77.05' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='26.52px' lengthAdjust='spacingAndGlyphs'>Strong</text>
+<polyline points='17.95,369.74 38.04,379.90 56.83,345.15 76.91,337.50 96.35,350.53 116.44,350.51 135.88,367.68 155.97,318.17 176.05,324.65 195.49,302.11 215.58,271.62 235.02,305.41 255.11,272.61 275.20,333.63 293.34,244.42 313.43,291.56 332.87,238.14 352.95,248.16 372.39,255.87 392.48,261.39 412.57,229.01 432.01,239.33 452.09,203.46 471.53,212.39 491.62,221.06 511.71,195.38 529.85,162.95 549.94,168.90 569.38,173.40 589.46,174.30 608.90,118.20 628.99,144.12 649.08,137.11 668.52,145.96 688.61,156.93 708.04,116.26 ' style='stroke-width: 1.92; stroke: #463752; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='12.79' y='564.50' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='12.79' y='437.31' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='12.79' y='310.12' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>40</text>
+<text x='12.79' y='182.93' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>60</text>
+<text x='12.79' y='55.74' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>80</text>
+<text x='17.95' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2024</text>
+<text x='255.11' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text x='491.62' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='25.59px' lengthAdjust='spacingAndGlyphs'>2026</text>
+<text x='0.00' y='34.35' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='100.74px' lengthAdjust='spacingAndGlyphs'>Brand health score</text>
+<text x='0.00' y='12.39' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='278.15px' lengthAdjust='spacingAndGlyphs'>From weak to strong in three years</text>
+</g>
+</svg>

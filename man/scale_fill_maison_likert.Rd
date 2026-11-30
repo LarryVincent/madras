@@ -36,7 +36,7 @@ A 5-point scale gets the five hand-picked colors. Other lengths from 2 to
 11 are ramped through them; an odd count centers on the neutral color, an
 even count has no neutral step.
 
-\code{palette = "quiet"} swaps in muted purple and muted sage around warm_white,
+\code{palette = "quiet"} swaps in muted purple and muted sage around a light gray,
 for scales with no good or bad end, such as "prefer A" against "prefer B".
 }
 \examples{
@@ -50,5 +50,6 @@ df <- data.frame(
 ggplot(df, aes(share, item, fill = answer)) +
   geom_col(position = position_stack(reverse = TRUE)) +
   scale_fill_maison_likert() +
-  theme_maison(base_family = "sans", grid = "X")
+  scale_x_continuous(expand = c(0, 0)) +
+  theme_maison(base_family = "sans", grid = "X", legend_location = "panel")
 }

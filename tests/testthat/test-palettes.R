@@ -79,7 +79,7 @@ test_that("the diverging, quiet and likert palettes return their colors", {
     maison_pal("diverging_green")(5),
     c("#463752", "#8A7A8A", "#D9CFC7", "#609B71", "#3C6046")
   )
-  expect_equal(maison_pal("quiet")(5), c("#514653", "#A99AAF", "#FAF9F7", "#9AAFA9", "#465351"))
+  expect_equal(maison_pal("quiet")(5), c("#514653", "#A99AAF", "#DADADA", "#9AAFA9", "#465351"))
   expect_equal(
     maison_pal("quiet_purple")(5),
     c("#251E2B", "#514653", "#7B6C80", "#A99AAF", "#D1C5D8")
@@ -112,12 +112,12 @@ test_that("an odd likert count centers on sand; an even one has no sand", {
   expect_equal(maison_pal("likert")(2), unname(maison_colors[c("rust", "green")]))
 })
 
-test_that("an odd quiet count centers on warm_white", {
-  white <- maison_colors[["warm_white"]]
+test_that("an odd quiet count centers on the light gray", {
+  gray <- "#DADADA"
   for (n in c(3, 5, 7, 9, 11)) {
-    expect_equal(maison_pal("quiet")(n)[(n + 1) / 2], white)
+    expect_equal(maison_pal("quiet")(n)[(n + 1) / 2], gray)
   }
-  expect_false(white %in% maison_pal("quiet")(4))
+  expect_false(gray %in% maison_pal("quiet")(4))
   expect_equal(maison_pal("quiet")(2), c("#514653", "#465351"))
 })
 
