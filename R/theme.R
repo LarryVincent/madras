@@ -21,7 +21,7 @@
 #' @section House defaults by chart type:
 #' | Geoms | Default |
 #' | --- | --- |
-#' | `geom_hline()`, `geom_vline()`, `geom_abline()` | reference lines: thin, dashed, mid-grey, quieter than the data |
+#' | `geom_hline()`, `geom_vline()`, `geom_abline()` | reference lines: thin, dashed, mid-gray, quieter than the data |
 #' | `geom_rect()`, `annotate("rect")` | shaded periods: a light neutral fill with no outline. Put the layer before the data so it sits behind |
 #' | `geom_boxplot()` | a light plum fill with a hairline outline in the text color |
 #' | `geom_errorbar()`, `geom_linerange()`, `geom_pointrange()` | thin, in the text color |

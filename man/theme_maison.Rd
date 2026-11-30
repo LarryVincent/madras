@@ -122,7 +122,7 @@ palettes to them, so Likert charts need \code{\link[=scale_fill_maison_likert]{s
 \section{House defaults by chart type}{
 \tabular{ll}{
    Geoms \tab Default \cr
-   \code{geom_hline()}, \code{geom_vline()}, \code{geom_abline()} \tab reference lines: thin, dashed, mid-grey, quieter than the data \cr
+   \code{geom_hline()}, \code{geom_vline()}, \code{geom_abline()} \tab reference lines: thin, dashed, mid-gray, quieter than the data \cr
    \code{geom_rect()}, \code{annotate("rect")} \tab shaded periods: a light neutral fill with no outline. Put the layer before the data so it sits behind \cr
    \code{geom_boxplot()} \tab a light plum fill with a hairline outline in the text color \cr
    \code{geom_errorbar()}, \code{geom_linerange()}, \code{geom_pointrange()} \tab thin, in the text color \cr

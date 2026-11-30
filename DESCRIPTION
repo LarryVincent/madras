@@ -1,11 +1,11 @@
 Package: maison
 Title: House Styling for 'ggplot2' and 'tinytable'
-Version: 0.2.0.9000
+Version: 0.3.0
 Authors@R:
     person("Larry", "Vincent", email = "r@profvincent.com", role = c("aut", "cre", "cph"))
 Description: One presentation layer for charts and tables: a 'ggplot2'
-    theme that carries its own typography, per-geom defaults and colour
-    palettes, matching colour scales, and a 'tinytable' theme. Everything
+    theme that carries its own typography, per-geom defaults and color
+    palettes, matching color scales, and a 'tinytable' theme. Everything
     travels in the theme object, so no global geom defaults or 'ggplot2'
     options are changed.
 License: MIT + file LICENSE
@@ -25,12 +25,17 @@ Imports:
     tinytable (>= 0.19.0)
 Suggests:
     ggrepel,
+    knitr,
     patchwork,
     ragg,
+    rmarkdown,
+    spelling,
     testthat (>= 3.0.0),
     vdiffr,
     withr
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Encoding: UTF-8
+Language: en-US
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
