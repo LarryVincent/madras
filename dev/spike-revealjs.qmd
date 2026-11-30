@@ -1,5 +1,5 @@
 ---
-title: "madras spike: Quarto revealjs"
+title: "maison spike: Quarto revealjs"
 format: revealjs
 knitr:
   opts_chunk:

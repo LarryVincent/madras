@@ -1,18 +1,18 @@
-# use_madras() warns about options that override theme palettes
+# use_maison() warns about options that override theme palettes
 
     Code
-      invisible(use_madras(family = "sans"))
+      invisible(use_maison(family = "sans"))
     Condition
       Warning:
-      The options `ggplot2.continuous.colour` and `ggplot2.discrete.fill` are set and will override the madras palettes.
+      The options `ggplot2.continuous.colour` and `ggplot2.discrete.fill` are set and will override the maison palettes.
       i Remove them with `options(ggplot2.continuous.colour = NULL, ggplot2.discrete.fill = NULL)`.
 
-# use_madras() warns once when the family is missing and falls back to sans
+# use_maison() warns once when the family is missing and falls back to sans
 
     Code
-      invisible(use_madras(family))
+      invisible(use_maison(family))
     Condition
-      Warning in `theme_madras()`:
+      Warning in `theme_maison()`:
       Font family "No Such Family 0f3a9c" is not available.
       i Charts are drawn in the default sans font instead.
       i No Such Family 0f3a9c: install it on this machine, then restart R.

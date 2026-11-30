@@ -5,7 +5,7 @@ resolved <- function(plot, layer = 1, cols = c("colour", "fill", "family", "size
 }
 
 # "sans" keeps tests independent of the fonts installed on the machine.
-test_theme <- function(...) theme_madras(base_family = "sans", ...)
+test_theme <- function(...) theme_maison(base_family = "sans", ...)
 
 bars <- data.frame(
   x = c("a", "b", "c"),
@@ -20,8 +20,8 @@ likert <- data.frame(
   share = c(4, 10, 16, 42, 28, 9, 18, 25, 33, 15, 6, 9, 20, 35, 30)
 )
 
-# Undo use_madras() when the calling test ends.
-local_madras_state <- function(env = parent.frame()) {
+# Undo use_maison() when the calling test ends.
+local_maison_state <- function(env = parent.frame()) {
   old_theme <- ggplot2::theme_get()
   old_option <- getOption("tinytable_tt_theme")
   withr::defer(

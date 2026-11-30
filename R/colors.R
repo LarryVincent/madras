@@ -1,7 +1,7 @@
-#' madras brand colors
+#' maison brand colors
 #'
 #' The house palette: Twill's `_brand.yml` colors, plus the four added in
-#' madras 0.2.0. Charts and tables take every color from here, so no report
+#' maison 0.2.0. Charts and tables take every color from here, so no report
 #' hard-codes a hex value.
 #'
 #' | Name | Role |
@@ -12,18 +12,18 @@
 #' | `red` | the highlight: one thing per chart. Reserved for emphasis, so not a categorical color |
 #' | `honey` | second categorical color |
 #' | `cobalt`, `leaf`, `berry` | categorical colors |
-#' | `olive` | context color for highlight charts: `madras_highlight(base = "olive")` |
+#' | `olive` | context color for highlight charts: `maison_highlight(base = "olive")` |
 #' | `warm-white` | slide and plot background |
 #' | `ink` | body text and titles |
 #' | `rust`, `rust-light`, `sand`, `green-light`, `green` | the five Likert steps, disagree to agree. Rust is also a categorical color |
 #'
 #' @format A named character vector of 16 hex codes.
-#' @seealso [madras_pal()] for the palettes built from these colors.
+#' @seealso [maison_pal()] for the palettes built from these colors.
 #' @examples
-#' madras_colors
-#' madras_colors[["plum"]]
+#' maison_colors
+#' maison_colors[["plum"]]
 #' @export
-madras_colors <- c(
+maison_colors <- c(
   charcoal      = "#251E2B",
   plum          = "#463752",
   mauve         = "#7A6880",
@@ -48,17 +48,17 @@ brand_color <- function(name, arg = rlang::caller_arg(name), call = rlang::calle
   if (!is.character(name) || anyNA(name)) {
     cli::cli_abort("{.arg {arg}} must be a character vector of brand color names.", call = call)
   }
-  unknown <- setdiff(name, names(madras_colors))
+  unknown <- setdiff(name, names(maison_colors))
   if (length(unknown) > 0) {
     cli::cli_abort(
       c(
         "{cli::qty(length(unknown))}Unknown brand color{?s} in {.arg {arg}}: {.val {unknown}}.",
-        i = "Choose from {.val {names(madras_colors)}}."
+        i = "Choose from {.val {names(maison_colors)}}."
       ),
       call = call
     )
   }
-  unname(madras_colors[name])
+  unname(maison_colors[name])
 }
 
 # Step `step` of a 10-step ramp from `from` to `to`. Twill's rule for the
@@ -71,9 +71,9 @@ mix_color <- function(from, to, step) {
 # The two surfaces a chart or table can sit on.
 surface <- function(dark = FALSE) {
   if (dark) {
-    list(background = madras_colors[["charcoal"]], text = madras_colors[["warm-white"]])
+    list(background = maison_colors[["charcoal"]], text = maison_colors[["warm-white"]])
   } else {
-    list(background = madras_colors[["warm-white"]], text = madras_colors[["ink"]])
+    list(background = maison_colors[["warm-white"]], text = maison_colors[["ink"]])
   }
 }
 

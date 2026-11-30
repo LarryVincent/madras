@@ -1,7 +1,7 @@
 # Every palette, as hex codes. Colors that have a brand name are written by
 # name; the hand-tuned ramps are written out, because their in-between steps
 # are not brand colors.
-madras_palettes <- list(
+maison_palettes <- list(
   categorical = brand_color(c(
     "plum", "honey", "cobalt", "leaf", "rust", "berry", "mauve", "charcoal"
   )),
@@ -31,7 +31,7 @@ madras_palettes <- list(
 # Names that stand for another palette, kept so older code still runs.
 palette_aliases <- c(sequential = "seq_purple")
 
-palette_names <- c(names(madras_palettes), names(palette_aliases))
+palette_names <- c(names(maison_palettes), names(palette_aliases))
 
 # Palettes that never ramp: unordered groups need clearly different colors.
 categorical_palettes <- c("categorical", "categorical_dark")
@@ -46,9 +46,9 @@ resolve_palette <- function(palette, values = palette_names, arg = rlang::caller
   if (palette %in% names(palette_aliases)) palette_aliases[[palette]] else palette
 }
 
-palette_anchors <- function(palette) madras_palettes[[palette]]
+palette_anchors <- function(palette) maison_palettes[[palette]]
 
-#' madras palettes
+#' maison palettes
 #'
 #' Returns a palette as a `function(n)`, the form ggplot2 scales and theme
 #' palettes expect. Asking for the number of anchor colors returns the anchors
@@ -70,10 +70,10 @@ palette_anchors <- function(palette) madras_palettes[[palette]]
 #' The categorical palettes never ramp: unordered groups need colors that are
 #' clearly different, so one group too many is an error, not an in-between
 #' shade. Red is not a categorical color. It is reserved for emphasis; see
-#' [madras_highlight()].
+#' [maison_highlight()].
 #'
 #' `"categorical_dark"` is for charcoal backgrounds, and
-#' `theme_madras(dark = TRUE)` uses it. It keeps the categorical colors with
+#' `theme_maison(dark = TRUE)` uses it. It keeps the categorical colors with
 #' at least 3:1 contrast against charcoal, highest contrast first. Only four
 #' qualify: plum and charcoal vanish on charcoal, and cobalt and berry fall
 #' just short.
@@ -89,14 +89,14 @@ palette_anchors <- function(palette) madras_palettes[[palette]]
 #' @param palette A palette name from the table above.
 #' @param reverse `TRUE` flips the order of the colors.
 #' @return A function that takes `n` and returns `n` hex codes.
-#' @seealso [scale_fill_madras_d()] and friends for ready-made scales.
+#' @seealso [scale_fill_maison_d()] and friends for ready-made scales.
 #' @examples
-#' madras_pal("categorical")(3)
-#' madras_pal("likert")(7)
-#' madras_pal("seq_cobalt")(7)
-#' madras_pal("quiet", reverse = TRUE)(5)
+#' maison_pal("categorical")(3)
+#' maison_pal("likert")(7)
+#' maison_pal("seq_cobalt")(7)
+#' maison_pal("quiet", reverse = TRUE)(5)
 #' @export
-madras_pal <- function(palette = "categorical", reverse = FALSE) {
+maison_pal <- function(palette = "categorical", reverse = FALSE) {
   palette <- resolve_palette(palette)
   check_flag(reverse)
   anchors <- palette_anchors(palette)
@@ -111,7 +111,7 @@ madras_pal <- function(palette = "categorical", reverse = FALSE) {
       if (n > length(anchors)) {
         cli::cli_abort(c(
           "The {palette} palette has {length(anchors)} colors, but {n} were requested.",
-          i = "Combine or highlight groups (see {.fn madras_highlight}), or use a ramped palette such as {.code madras_pal(\"sequential\")}."
+          i = "Combine or highlight groups (see {.fn maison_highlight}), or use a ramped palette such as {.code maison_pal(\"sequential\")}."
         ))
       }
       anchors[seq_len(n)]
@@ -131,22 +131,22 @@ madras_pal <- function(palette = "categorical", reverse = FALSE) {
 #' @param categories The categories on the chart, as a vector or factor.
 #'   Duplicates are dropped.
 #' @param highlight The category or categories to pick out.
-#' @param color,base Brand color names (see [madras_colors]) for the
+#' @param color,base Brand color names (see [maison_colors]) for the
 #'   highlighted and the muted categories. `base = "olive"` gives a quieter
 #'   context color than plum.
 #' @return A named character vector of hex codes, one per category.
 #' @examples
-#' madras_highlight(c("Acme", "Bolt", "Core"), "Acme")
-#' madras_highlight(c("Acme", "Bolt", "Core"), "Acme", base = "olive")
+#' maison_highlight(c("Acme", "Bolt", "Core"), "Acme")
+#' maison_highlight(c("Acme", "Bolt", "Core"), "Acme", base = "olive")
 #'
 #' library(ggplot2)
 #' df <- data.frame(brand = c("Acme", "Bolt", "Core"), share = c(42, 31, 27))
 #' ggplot(df, aes(brand, share, fill = brand)) +
 #'   geom_col(show.legend = FALSE) +
-#'   scale_fill_manual(values = madras_highlight(df$brand, "Acme")) +
-#'   theme_madras(base_family = "sans")
+#'   scale_fill_manual(values = maison_highlight(df$brand, "Acme")) +
+#'   theme_maison(base_family = "sans")
 #' @export
-madras_highlight <- function(categories, highlight, color = "red", base = "plum") {
+maison_highlight <- function(categories, highlight, color = "red", base = "plum") {
   categories <- unique(as.character(categories))
   highlight <- as.character(highlight)
   missing <- setdiff(highlight, categories)

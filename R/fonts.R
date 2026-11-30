@@ -1,5 +1,5 @@
 # The house families, by role. Free Google fonts, from Twill's _brand.yml.
-madras_fonts <- c(
+maison_fonts <- c(
   sans = "Hanken Grotesk",
   serif = "Newsreader",
   mono = "IBM Plex Mono"
@@ -36,7 +36,7 @@ resolve_family <- function(family, fallback = TRUE, call = rlang::caller_env()) 
       i = font_guidance(family)
     ),
     .frequency = "once",
-    .frequency_id = paste0("madras_missing_font_", tolower(family)),
+    .frequency_id = paste0("maison_missing_font_", tolower(family)),
     call = call
   )
   if (fallback) "sans" else family
@@ -45,7 +45,7 @@ resolve_family <- function(family, fallback = TRUE, call = rlang::caller_env()) 
 font_guidance <- function(family) {
   url <- paste0("https://fonts.google.com/specimen/", gsub(" ", "+", family, fixed = TRUE))
   ifelse(
-    family %in% madras_fonts,
+    family %in% maison_fonts,
     sprintf(
       "%s: install it from %s, or run `systemfonts::get_from_google_fonts(\"%s\")`.",
       family, url, family
@@ -54,42 +54,42 @@ font_guidance <- function(family) {
   )
 }
 
-#' Fonts for madras
+#' Fonts for maison
 #'
-#' madras uses three free Google families: Hanken Grotesk (sans, the default
+#' maison uses three free Google families: Hanken Grotesk (sans, the default
 #' for charts), Newsreader (serif) and IBM Plex Mono (monospace). It draws
 #' text through systemfonts, which devices such as ragg use, and never bundles
 #' font files.
 #'
-#' `register_madras_fonts()` makes the families available to the current R
-#' session and returns which of them it found. `check_madras_fonts()` reports
+#' `register_maison_fonts()` makes the families available to the current R
+#' session and returns which of them it found. `check_maison_fonts()` reports
 #' on them and says how to install any that are missing.
 #'
 #' @details
 #' A font installed on the machine needs no registration: systemfonts finds it
 #' by family name. That is also why a licensed face such as Aktiv Grotesk
-#' works whenever it is installed. What `register_madras_fonts()` adds is a
+#' works whenever it is installed. What `register_maison_fonts()` adds is a
 #' fresh scan of the two folders systemfonts side-loads fonts from, `./fonts`
 #' in the project and `~/fonts` for the user, so fonts placed there are
 #' picked up without installing them system-wide.
 #' `systemfonts::get_from_google_fonts()` downloads to `~/fonts` by default.
 #'
 #' Fonts are resolved per R session, and `quarto render` starts a new session
-#' for each document, so call [use_madras()] (which calls
-#' `register_madras_fonts()`) in each document's setup chunk. To see the fonts
+#' for each document, so call [use_maison()] (which calls
+#' `register_maison_fonts()`) in each document's setup chunk. To see the fonts
 #' in rendered figures, use a systemfonts-aware device such as
 #' `ragg::agg_png()` (`dev: ragg_png` in knitr).
 #'
-#' @param families Font families to look for. The default is the three madras
+#' @param families Font families to look for. The default is the three maison
 #'   families.
-#' @return `register_madras_fonts()` returns, invisibly, a named logical
-#'   vector: `TRUE` for each family that is available. `check_madras_fonts()`
+#' @return `register_maison_fonts()` returns, invisibly, a named logical
+#'   vector: `TRUE` for each family that is available. `check_maison_fonts()`
 #'   returns, invisibly, the names of the missing families.
 #' @examples
-#' check_madras_fonts()
-#' check_madras_fonts("Aktiv Grotesk")
+#' check_maison_fonts()
+#' check_maison_fonts("Aktiv Grotesk")
 #' @export
-register_madras_fonts <- function(families = madras_fonts) {
+register_maison_fonts <- function(families = maison_fonts) {
   check_families(families)
   systemfonts::scan_local_fonts()
   found <- font_available(families)
@@ -97,10 +97,10 @@ register_madras_fonts <- function(families = madras_fonts) {
   invisible(found)
 }
 
-#' @rdname register_madras_fonts
+#' @rdname register_maison_fonts
 #' @export
-check_madras_fonts <- function(families = madras_fonts) {
-  found <- register_madras_fonts(families)
+check_maison_fonts <- function(families = maison_fonts) {
+  found <- register_maison_fonts(families)
   missing <- names(found)[!found]
   if (any(found)) {
     cli::cli_inform(c(v = "Available: {.val {names(found)[found]}}."))

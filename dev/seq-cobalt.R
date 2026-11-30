@@ -1,4 +1,4 @@
-# How seq_cobalt was generated (madras 0.2.0). A design record; not shipped.
+# How seq_cobalt was generated (maison 0.2.0). A design record; not shipped.
 #
 # The hand-tuned ramps are not even steps: in CIELAB lightness they start with
 # small steps near warm-white and lengthen toward the full color. seq_cobalt

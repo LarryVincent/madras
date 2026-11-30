@@ -1,9 +1,9 @@
-# Spike findings: can a theme alone carry madras's defaults?
+# Spike findings: can a theme alone carry maison's defaults?
 
 2026-11-28 · ggplot2 4.0.4, ragg 1.5.2, systemfonts 1.3.4, Quarto 1.10.19, R 4.6.0 (macOS).
 Reproduce with `Rscript dev/spike.R` (34 checks, all pass) and `quarto render dev/spike-html.qmd` / `dev/spike-revealjs.qmd` (each stops on a failed assertion).
 
-**Yes. One complete theme object is enough; madras needs no global state.**
+**Yes. One complete theme object is enough; maison needs no global state.**
 
 | # | Question | Verdict | Notes |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Reproduce with `Rscript dev/spike.R` (34 checks, all pass) and `quarto render de
 | 4 | Fallbacks | **Not needed** | `update_geom_defaults()` and `options(ggplot2.*)` work but leak and outrank themes. |
 
 ```r
-theme_spike <- function(base_family = "Madras Spike", base_size = 11) {
+theme_spike <- function(base_family = "Maison Spike", base_size = 11) {
   theme_minimal(base_family = base_family, base_size = base_size) +  # family reaches geoms from here
     theme(
       geom.text  = element_geom(colour = "#AA0000", fontsize = 14),  # fontsize is in pt
@@ -34,12 +34,12 @@ knitr:                      # Quarto front matter used for question 3
 ## Caveats that shape the design
 
 - **Per-geom elements are keyed by Geom class** (`GeomText` → `geom.text`) and follow class inheritance. Explicit arguments such as `geom_text(colour = )` still win; `annotate("text")` follows the theme.
-- **A vector palette has a hard length.** Six levels on a four-colour palette warns and draws `NA`. A `function(n)` palette has no limit, so madras should ship palettes as functions.
-- **Ordered factors ignore the theme palette** and get viridis; there is no `palette.*.ordinal` element. Likert scales will need an explicit `scale_fill_madras_*()`.
-- **A user's `options(ggplot2.discrete.fill)` silently beats the theme**; `ggplot2.continuous.fill` beats it with a warning. `use_madras()` could check for these.
-- **Fonts are registered per R session.** Each document (or `use_madras()`) must call `register_font()` itself; `quarto render` starts a new R process per document.
+- **A vector palette has a hard length.** Six levels on a four-colour palette warns and draws `NA`. A `function(n)` palette has no limit, so maison should ship palettes as functions.
+- **Ordered factors ignore the theme palette** and get viridis; there is no `palette.*.ordinal` element. Likert scales will need an explicit `scale_fill_maison_*()`.
+- **A user's `options(ggplot2.discrete.fill)` silently beats the theme**; `ggplot2.continuous.fill` beats it with a warning. `use_maison()` could check for these.
+- **Fonts are registered per R session.** Each document (or `use_maison()`) must call `register_font()` itself; `quarto render` starts a new R process per document.
 
-## Fallbacks and their side effects (what madras should avoid)
+## Fallbacks and their side effects (what maison should avoid)
 
 ```r
 update_geom_defaults("text", list(colour = "#AA0000", family = fam, size = 14 / .pt))

@@ -1,6 +1,6 @@
-Package: madras
+Package: maison
 Title: House Styling for 'ggplot2' and 'tinytable'
-Version: 0.2.0
+Version: 0.2.0.9000
 Authors@R:
     person("Larry", "Vincent", email = "r@profvincent.com", role = c("aut", "cre", "cph"))
 Description: One presentation layer for charts and tables: a 'ggplot2'
@@ -9,8 +9,8 @@ Description: One presentation layer for charts and tables: a 'ggplot2'
     travels in the theme object, so no global geom defaults or 'ggplot2'
     options are changed.
 License: MIT + file LICENSE
-URL: https://github.com/LarryVincent/madras
-BugReports: https://github.com/LarryVincent/madras/issues
+URL: https://github.com/LarryVincent/maison
+BugReports: https://github.com/LarryVincent/maison/issues
 Depends:
     R (>= 4.1)
 Imports:

@@ -1,9 +1,9 @@
-#' The madras tinytable theme
+#' The maison tinytable theme
 #'
 #' The house table: hairline rules between rows, a heavier rule under the last
 #' row, bold column headers, and the first column left-aligned with the rest
-#' right-aligned. Use it for one table with `tt(df, theme = theme_madras_tt)`,
-#' or for every table in a document with [use_madras()].
+#' right-aligned. Use it for one table with `tt(df, theme = theme_maison_tt)`,
+#' or for every table in a document with [use_maison()].
 #'
 #' @details
 #' The theme draws only what a stylesheet cannot know: where the rules go, the
@@ -27,9 +27,9 @@
 #' @return The styled tinytable.
 #' @examples
 #' library(tinytable)
-#' tt(head(mtcars[1:4]), theme = theme_madras_tt)
+#' tt(head(mtcars[1:4]), theme = theme_maison_tt)
 #' @export
-theme_madras_tt <- function(x, dark = FALSE, ...) {
+theme_maison_tt <- function(x, dark = FALSE, ...) {
   if (!inherits(x, "tinytable")) {
     cli::cli_abort("{.arg x} must be a table made by {.fn tinytable::tt}, not {.obj_type_friendly {x}}.")
   }

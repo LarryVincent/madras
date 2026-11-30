@@ -1,12 +1,12 @@
-#' Use madras for a document
+#' Use maison for a document
 #'
 #' One call in a document's setup chunk: checks the fonts, makes
-#' [theme_madras()] the default ggplot2 theme and [theme_madras_tt()] the
+#' [theme_maison()] the default ggplot2 theme and [theme_maison_tt()] the
 #' default tinytable theme. Every chart and table after it picks up the house
 #' style with no further calls.
 #'
 #' @details
-#' `use_madras()` sets exactly two pieces of session state: the default
+#' `use_maison()` sets exactly two pieces of session state: the default
 #' ggplot2 theme, with [ggplot2::theme_set()], and the `tinytable_tt_theme`
 #' option. It never calls `update_geom_defaults()` or sets `ggplot2.*`
 #' options; geom defaults and palettes travel inside the theme.
@@ -15,18 +15,18 @@
 #' `ggplot2.continuous.*` options set, because ggplot2 lets those override a
 #' theme's palettes. When `family` is not available it warns once per session
 #' and, unless `fallback = FALSE`, draws charts in `"sans"`; see
-#' [theme_madras()].
+#' [theme_maison()].
 #'
 #' @param family The font family for charts. Any installed family works.
 #' @param dark `TRUE` sets charts and table rules for dark slides.
-#' @param background,fallback Passed to [theme_madras()]: the chart background
+#' @param background,fallback Passed to [theme_maison()]: the chart background
 #'   (`NULL`, `"transparent"` or a color), and whether a missing `family`
 #'   falls back to `"sans"`.
 #' @return Invisibly, a list with the previous `theme` and `options`, so the
 #'   call can be undone with `ggplot2::theme_set(old$theme)` and
 #'   `options(old$options)`.
 #' @examples
-#' old <- use_madras(family = "sans")
+#' old <- use_maison(family = "sans")
 #'
 #' library(ggplot2)
 #' ggplot(mpg, aes(class, fill = drv)) + geom_bar()
@@ -36,26 +36,26 @@
 #' theme_set(old$theme)
 #' options(old$options)
 #' @export
-use_madras <- function(family = "Hanken Grotesk", dark = FALSE, background = NULL, fallback = TRUE) {
+use_maison <- function(family = "Hanken Grotesk", dark = FALSE, background = NULL, fallback = TRUE) {
   if (!rlang::is_string(family)) {
     cli::cli_abort("{.arg family} must be a single font family name.")
   }
   check_flag(dark)
 
-  # Rescan the side-loaded font folders; theme_madras() below then warns,
+  # Rescan the side-loaded font folders; theme_maison() below then warns,
   # once, if the family is still missing.
-  register_madras_fonts(family)
+  register_maison_fonts(family)
   warn_palette_options()
 
   table_theme <- if (dark) {
-    function(x, ...) theme_madras_tt(x, dark = TRUE, ...)
+    function(x, ...) theme_maison_tt(x, dark = TRUE, ...)
   } else {
-    theme_madras_tt
+    theme_maison_tt
   }
   # ggplot2 repeats the palette-option warning while the theme is built; the
   # one above already said it, with the fix.
   theme <- withCallingHandlers(
-    theme_madras(base_family = family, dark = dark, background = background, fallback = fallback),
+    theme_maison(base_family = family, dark = dark, background = background, fallback = fallback),
     warning = function(w) {
       if (grepl("is incompatible with the", conditionMessage(w), fixed = TRUE)) {
         rlang::cnd_muffle(w)
@@ -73,7 +73,7 @@ warn_palette_options <- function() {
   set <- grep("^ggplot2\\.(discrete|continuous)\\.", names(options()), value = TRUE)
   if (length(set) > 0) {
     cli::cli_warn(c(
-      "{cli::qty(length(set))}The option{?s} {.code {set}} {?is/are} set and will override the madras palettes.",
+      "{cli::qty(length(set))}The option{?s} {.code {set}} {?is/are} set and will override the maison palettes.",
       i = "Remove {cli::qty(length(set))}{?it/them} with {.code options({paste0(set, ' = NULL', collapse = ', ')})}."
     ))
   }

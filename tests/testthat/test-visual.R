@@ -27,7 +27,7 @@ test_that("reference charts match their snapshots", {
     "likert stack",
     ggplot(likert, aes(share, item, fill = answer)) +
       geom_col(position = position_stack(reverse = TRUE)) +
-      scale_fill_madras_likert() +
+      scale_fill_maison_likert() +
       labs(title = "Agreement by statement", x = NULL, y = NULL) +
       test_theme(grid = "X")
   )
@@ -36,7 +36,7 @@ test_that("reference charts match their snapshots", {
     "highlight chart",
     ggplot(survey, aes(share, region, fill = region)) +
       geom_col(show.legend = FALSE) +
-      scale_fill_manual(values = madras_highlight(survey$region, "North")) +
+      scale_fill_manual(values = maison_highlight(survey$region, "North")) +
       labs(title = "North leads", x = "Share", y = NULL) +
       test_theme(grid = "X")
   )
