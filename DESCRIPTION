@@ -24,6 +24,8 @@ Imports:
     systemfonts (>= 1.3.4),
     tinytable (>= 0.19.0)
 Suggests:
+    ggrepel,
+    patchwork,
     ragg,
     testthat (>= 3.0.0),
     vdiffr,

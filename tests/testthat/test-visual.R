@@ -92,3 +92,126 @@ test_that("reference charts match their snapshots", {
       test_theme(grid = "")
   )
 })
+
+# One snapshot per chart type with a house default, drawn with no styling
+# arguments beyond the ones a theme cannot set.
+test_that("chart-type defaults match their snapshots", {
+  skip_if_not_installed("vdiffr")
+
+  # Simulated, and fixed: no random numbers, so the snapshots are stable.
+  months <- data.frame(month = 1:24)
+  months$index <- 50 + 8 * sin(months$month / 4) + months$month / 3
+  groups <- data.frame(
+    group = rep(c("Concept A", "Concept B", "Concept C"), each = 9),
+    score = c(2, 3, 4, 4, 5, 5, 6, 7, 12, 3, 4, 5, 6, 6, 7, 8, 8, 9, 1, 2, 2, 3, 3, 4, 4, 5, 5)
+  )
+  estimates <- data.frame(
+    group = c("Concept A", "Concept B", "Concept C"),
+    mean = c(5.3, 6.2, 3.2), low = c(4.1, 5.4, 2.5), high = c(6.5, 7.0, 3.9),
+    before = c(3.8, 5.9, 2.9)
+  )
+
+  reference <- ggplot(months, aes(month, index)) +
+    annotate("rect", xmin = 8, xmax = 13, ymin = -Inf, ymax = Inf) +
+    annotate("text", x = 8.3, y = 66, label = "Campaign", hjust = 0, size = 9 / .pt) +
+    geom_line() +
+    geom_hline(yintercept = 55) +
+    geom_vline(xintercept = 18) +
+    geom_abline(intercept = 48, slope = 0.5) +
+    labs(title = "Index by month", x = "Month", y = "Index")
+  vdiffr::expect_doppelganger("reference lines and shaded period", reference + test_theme())
+  vdiffr::expect_doppelganger("dark reference lines and shaded period", reference + test_theme(dark = TRUE))
+
+  vdiffr::expect_doppelganger(
+    "boxplot",
+    ggplot(groups, aes(score, group)) +
+      geom_boxplot(outliers = FALSE) +
+      labs(title = "Score by concept", x = "Score", y = NULL) +
+      test_theme(grid = "X")
+  )
+
+  vdiffr::expect_doppelganger(
+    "error bars and point ranges",
+    ggplot(estimates, aes(group, mean)) +
+      geom_col() +
+      geom_errorbar(aes(ymin = low, ymax = high), width = 0) +
+      geom_pointrange(aes(y = before, ymin = before - 1, ymax = before + 1),
+        position = position_nudge(x = 0.3)
+      ) +
+      geom_linerange(aes(ymin = low - 1, ymax = low), position = position_nudge(x = -0.3)) +
+      labs(title = "Mean score", x = NULL, y = "Score") +
+      test_theme()
+  )
+
+  vdiffr::expect_doppelganger(
+    "ribbon and area",
+    ggplot(months, aes(month, index)) +
+      geom_area(aes(y = index / 4)) +
+      geom_ribbon(aes(ymin = index - 4, ymax = index + 4)) +
+      geom_line() +
+      labs(title = "Index with a band", x = "Month", y = "Index") +
+      test_theme()
+  )
+
+  vdiffr::expect_doppelganger(
+    "density",
+    ggplot(groups, aes(score)) +
+      geom_density() +
+      labs(title = "Distribution of scores", x = "Score", y = NULL) +
+      test_theme()
+  )
+
+  vdiffr::expect_doppelganger(
+    "smooth",
+    ggplot(months, aes(month, index)) +
+      geom_point() +
+      geom_smooth(method = "lm", formula = y ~ x) +
+      labs(title = "Index with a trend", x = "Month", y = "Index") +
+      test_theme()
+  )
+
+  vdiffr::expect_doppelganger(
+    "dumbbell",
+    ggplot(estimates, aes(y = group)) +
+      geom_segment(aes(x = before, xend = mean)) +
+      geom_point(aes(x = before), shape = 21, fill = maison_colors[["warm-white"]]) +
+      geom_point(aes(x = mean)) +
+      labs(title = "Before and after", x = "Score", y = NULL) +
+      test_theme(grid = "X")
+  )
+
+  shares <- data.frame(
+    answer = c("Very likely", "Likely", "Unsure", "Unlikely"),
+    share = c(42, 31, 18, 9)
+  )
+  vdiffr::expect_doppelganger(
+    "donut with void",
+    ggplot(shares, aes(2, share, fill = answer)) +
+      geom_col(width = 1) +
+      coord_polar(theta = "y") +
+      xlim(0.5, 2.5) +
+      labs(title = "Likelihood to buy", caption = "Source: example data") +
+      test_theme(void = TRUE)
+  )
+
+  vdiffr::expect_doppelganger(
+    "in-bar labels",
+    ggplot(shares, aes(share, answer, fill = answer)) +
+      geom_col(show.legend = FALSE) +
+      geom_text(
+        aes(label = share, colour = after_scale(maison_label_color(fill))),
+        hjust = 1.4
+      ) +
+      labs(title = "Likelihood to buy", x = "Share", y = NULL) +
+      test_theme(grid = "X")
+  )
+
+  six <- data.frame(group = paste("Group", 1:6), share = c(30, 24, 18, 13, 9, 6))
+  vdiffr::expect_doppelganger(
+    "dark categorical six",
+    ggplot(six, aes(group, share, fill = group)) +
+      geom_col() +
+      labs(title = "Share by group", x = NULL, y = "Share") +
+      test_theme(dark = TRUE)
+  )
+})

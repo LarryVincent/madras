@@ -1,9 +1,41 @@
 # maison 0.2.0.9000
 
+## Breaking changes
+
+* `register_maison_fonts()` is now `find_maison_fonts()`. It reports which
+  fonts the session can use and never registered anything, so the old name
+  misled. There is no alias.
+* `categorical_dark` has six colors, not four, in a new order: honey, lilac
+  `#A99AAF`, leaf, rust, light blue `#5884AC`, mauve. The second color of a
+  dark chart was leaf and is now lilac, so dark charts with two or more
+  groups change color. Every color keeps at least 3:1 contrast on charcoal.
+* `geom_segment()`, `geom_curve()` and an unmapped `geom_tile()` are plum
+  under the theme, where they were the text color and grey.
+
+## New
+
+* House defaults for more chart types, all carried by the theme: reference
+  lines (`geom_hline()`, `geom_vline()`, `geom_abline()`), shaded periods
+  (`geom_rect()`, `annotate("rect")`), boxplots, error bars, line ranges and
+  point ranges, ribbons, areas and densities, smooths, and segments. See
+  "House defaults by chart type" in `?theme_maison`, which also lists what a
+  theme cannot set: boxplot outliers, error bar caps and the translucency of
+  mapped fills.
+* `theme_maison(void = TRUE)` removes axes, axis text and grid lines for
+  donuts and other axis-free charts, and keeps the type scale.
+* `maison_label_color()` returns ink or warm-white for each fill, whichever
+  reads better, for labels inside bars.
+* `maison_colors` gains `indigo` `#264884` and `petrol` `#2D7F9A`, extras for
+  one-off use. They are in no palette.
+* `?theme_maison` documents `grid = "X"` for horizontal bars, and recipes
+  for ggrepel and patchwork.
+
+## Renamed package
+
 * Renamed from madras to maison. Every exported function and object that
   carried the old name now carries the new one: `theme_maison()`,
   `theme_maison_tt()`, `use_maison()`, `maison_colors`, `maison_pal()`,
-  `maison_highlight()`, `scale_*_maison_*()`, `register_maison_fonts()` and
+  `maison_highlight()`, `scale_*_maison_*()`, `find_maison_fonts()` and
   `check_maison_fonts()`. The old names are gone, not aliased.
 
 # maison 0.2.0

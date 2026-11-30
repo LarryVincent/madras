@@ -104,13 +104,13 @@ test_that("dark swaps the surface and keeps data colors readable", {
 
 test_that("dark uses the categorical_dark palette", {
   p <- ggplot(bars, aes(x, y, fill = group)) + geom_col() + test_theme(dark = TRUE)
-  expect_equal(resolved(p)$fill, unname(maison_colors[c("honey", "leaf", "rust")]))
+  expect_equal(resolved(p)$fill, c("#DBA940", "#A99AAF", "#609B71"))
   q <- ggplot(bars, aes(x, y, colour = group)) + geom_point() + test_theme(dark = TRUE)
   expect_equal(resolved(q)$colour, maison_pal("categorical_dark")(3))
 
-  five <- data.frame(x = letters[1:5], y = 1:5)
-  too_many <- ggplot(five, aes(x, y, fill = x)) + geom_col() + test_theme(dark = TRUE)
-  expect_error(ggplot_build(too_many), "categorical_dark palette has 4 colors, but 5 were requested")
+  seven <- data.frame(x = letters[1:7], y = 1:7)
+  too_many <- ggplot(seven, aes(x, y, fill = x)) + geom_col() + test_theme(dark = TRUE)
+  expect_error(ggplot_build(too_many), "categorical_dark palette has 6 colors, but 7 were requested")
 })
 
 test_that("background is the surface color by default", {
@@ -276,4 +276,167 @@ test_that("building a maison plot leaves a later unthemed plot unchanged", {
 
   expect_identical(plain(), before)
   expect_false(maison_colors[["plum"]] %in% before$bar$fill)
+})
+
+# One row of the aesthetics a layer draws with, by default.
+drawn <- function(layer, theme = test_theme(), data = intervals, mapping = aes(x, y)) {
+  cols <- c("colour", "fill", "linewidth", "linetype", "alpha")
+  resolved(ggplot(data, mapping) + layer + theme, cols = cols)
+}
+intervals <- data.frame(x = c("a", "b"), y = c(3, 5), lo = c(2, 4), hi = c(4, 6))
+
+test_that("reference lines are thin, dashed and quieter than the data", {
+  ink <- maison_colors[["ink"]]
+  paper <- maison_colors[["warm-white"]]
+  for (layer in list(geom_hline(yintercept = 1), geom_vline(xintercept = 1), geom_abline())) {
+    line <- drawn(layer)
+    expect_equal(line$linetype, "dashed")
+    expect_equal(line$linewidth, 0.3)
+    # a grey between the paper and the text color, and lighter than plum
+    expect_gt(contrast_ratio(line$colour, paper), 3)
+    expect_lt(contrast_ratio(line$colour, paper), contrast_ratio(maison_colors[["plum"]], paper))
+    expect_lt(contrast_ratio(line$colour, paper), contrast_ratio(ink, paper))
+  }
+  explicit <- drawn(geom_hline(yintercept = 1, colour = "red", linetype = "solid"))
+  expect_equal(explicit$colour, "red")
+  expect_equal(explicit$linetype, "solid")
+})
+
+test_that("shaded periods are a light neutral fill with no outline", {
+  paper <- maison_colors[["warm-white"]]
+  for (layer in list(
+    annotate("rect", xmin = 1, xmax = 2, ymin = -Inf, ymax = Inf),
+    geom_rect(aes(xmin = 1, xmax = 2, ymin = lo, ymax = hi))
+  )) {
+    rect <- drawn(layer)
+    expect_true(all(is.na(rect$colour)))
+    expect_lt(contrast_ratio(unique(rect$fill), paper), 1.5)
+    expect_gt(contrast_ratio(unique(rect$fill), paper), 1.05)
+  }
+  # bars and tiles inherit from GeomRect in ggplot2, and stay data-colored
+  expect_equal(drawn(geom_col())$fill, maison_colors[["plum"]])
+  expect_equal(drawn(geom_tile())$fill, maison_colors[["plum"]])
+})
+
+test_that("boxplots have a light fill and a hairline outline", {
+  box <- drawn(geom_boxplot(), data = data.frame(x = "a", y = c(1:9, 30)))
+  expect_equal(box$colour, maison_colors[["ink"]])
+  expect_equal(box$linewidth, 0.25)
+  expect_gt(contrast_ratio(box$fill, maison_colors[["plum"]]), 5)
+  expect_lt(contrast_ratio(box$fill, maison_colors[["warm-white"]]), 1.6)
+})
+
+test_that("intervals are thin and in the text color", {
+  for (layer in list(
+    geom_errorbar(aes(ymin = lo, ymax = hi)),
+    geom_linerange(aes(ymin = lo, ymax = hi)),
+    geom_pointrange(aes(ymin = lo, ymax = hi))
+  )) {
+    interval <- drawn(layer)
+    expect_equal(interval$colour, maison_colors[["ink"]])
+    expect_equal(interval$linewidth, 0.3)
+  }
+})
+
+test_that("ribbons, areas and densities have a translucent fill and no outline", {
+  series <- data.frame(x = 1:5, y = c(2, 4, 3, 5, 4))
+  translucent_plum <- scales::alpha(maison_colors[["plum"]], 0.35)
+  for (layer in list(
+    geom_ribbon(aes(ymin = y - 1, ymax = y + 1)),
+    geom_area(),
+    geom_density(aes(x = y), inherit.aes = FALSE)
+  )) {
+    shape <- drawn(layer, data = series)
+    expect_equal(shape$fill, translucent_plum)
+    expect_true(is.na(shape$colour))
+  }
+  # mapped fills come from the palette, opaque: translucency is then `alpha`
+  mapped <- drawn(geom_area(aes(fill = "a")), data = series)
+  expect_equal(mapped$fill, maison_colors[["plum"]])
+})
+
+test_that("smooths are a text-colored line over a light band", {
+  series <- data.frame(x = 1:10, y = c(2, 4, 3, 5, 4, 6, 5, 7, 8, 7))
+  smooth <- drawn(geom_smooth(method = "lm", formula = y ~ x), data = series)
+  expect_equal(smooth$colour, maison_colors[["ink"]])
+  expect_equal(smooth$alpha, 0.4)
+  expect_lt(contrast_ratio(smooth$fill, maison_colors[["warm-white"]]), 4)
+})
+
+test_that("segments match lines, so dumbbells match line charts", {
+  segment <- drawn(geom_segment(aes(xend = x, yend = hi)))
+  line <- drawn(geom_line(aes(group = 1)))
+  expect_equal(segment$colour, maison_colors[["plum"]])
+  expect_equal(segment[c("colour", "linewidth", "linetype")], line[c("colour", "linewidth", "linetype")])
+})
+
+test_that("the chart-type defaults follow dark", {
+  dark <- test_theme(dark = TRUE)
+  white <- maison_colors[["warm-white"]]
+  charcoal <- maison_colors[["charcoal"]]
+  mauve <- maison_colors[["mauve"]]
+  expect_equal(drawn(geom_errorbar(aes(ymin = lo, ymax = hi)), dark)$colour, white)
+  expect_equal(drawn(geom_boxplot(), dark)$colour, white)
+  expect_equal(drawn(geom_segment(aes(xend = x, yend = hi)), dark)$colour, mauve)
+  expect_equal(drawn(geom_area(aes(group = 1)), dark)$fill, scales::alpha(mauve, 0.5))
+  reference <- drawn(geom_hline(yintercept = 1), dark)$colour
+  expect_gt(contrast_ratio(reference, charcoal), 3)
+  expect_lt(contrast_ratio(reference, charcoal), contrast_ratio(white, charcoal))
+  shade <- unique(drawn(annotate("rect", xmin = 1, xmax = 2, ymin = 0, ymax = 1), dark)$fill)
+  expect_lt(contrast_ratio(shade, charcoal), 1.5)
+})
+
+test_that("void removes axes and grid lines and keeps the type scale", {
+  blank <- function(th, name) inherits(calc_element(name, th), "ggplot2::element_blank")
+  gone <- c(
+    "axis.text.x", "axis.text.y", "axis.title.x", "axis.title.y", "axis.title.y.right",
+    "axis.line.x", "axis.line.y", "axis.ticks.x", "axis.ticks.y",
+    "panel.grid.major.x", "panel.grid.major.y", "panel.grid.minor.x", "panel.grid.minor.y"
+  )
+  expect_false(formals(theme_maison)$void)
+  # whatever grid and axis ask for
+  for (th in list(test_theme(void = TRUE), test_theme(void = TRUE, grid = "XYxy", axis = TRUE))) {
+    for (name in gone) expect_true(blank(th, name), info = name)
+  }
+  th <- test_theme(void = TRUE, dark = TRUE)
+  expect_equal(calc_element("plot.title", th)@size, 18)
+  expect_equal(calc_element("plot.caption", th)@face, "italic")
+  expect_equal(calc_element("strip.text", th)@size, 12)
+  expect_equal(th$legend.position, "top")
+  expect_equal(th$plot.background@fill, maison_colors[["charcoal"]])
+  expect_false(blank(test_theme(), "axis.text.x"))
+  expect_error(test_theme(void = "yes"), "`TRUE` or `FALSE`")
+})
+
+test_that("maison_label_color() works on scaled fills inside aes()", {
+  p <- ggplot(bars, aes(x, y, fill = group, label = y)) +
+    geom_col() +
+    geom_text(aes(colour = after_scale(maison_label_color(fill)))) +
+    test_theme()
+  # plum, honey, cobalt
+  expect_equal(
+    layer_data(p, 2)$colour,
+    unname(maison_colors[c("warm-white", "ink", "warm-white")])
+  )
+})
+
+test_that("ggrepel layers take the documented house values", {
+  skip_if_not_installed("ggrepel")
+  p <- ggplot(bars, aes(x, y, label = group)) +
+    ggrepel::geom_text_repel(family = "sans", colour = maison_colors[["ink"]], size = 11.5 / .pt) +
+    test_theme()
+  text <- resolved(p)
+  expect_equal(text$colour, maison_colors[["ink"]])
+  expect_equal(text$size, 11.5 / .pt)
+  expect_equal(text$family, "sans")
+})
+
+test_that("a patchwork annotation takes the theme passed with &", {
+  skip_if_not_installed("patchwork")
+  p <- ggplot(bars, aes(x, y)) + geom_col()
+  combined <- (p | p) + patchwork::plot_annotation(title = "Both") & test_theme()
+  annotation <- combined$patches$annotation$theme
+  expect_equal(calc_element("plot.title", annotation)@size, 18)
+  expect_equal(annotation$plot.background@fill, maison_colors[["warm-white"]])
+  expect_equal(combined$patches$plots[[1]]$theme$plot.background@fill, maison_colors[["warm-white"]])
 })

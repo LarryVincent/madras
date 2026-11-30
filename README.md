@@ -55,11 +55,12 @@ The pieces also work on their own:
 
 | Function | Use |
 | --- | --- |
-| `theme_maison()` | The theme. Arguments for font, type scale, `grid`, `axis`, `dark` and `background` |
+| `theme_maison()` | The theme. Arguments for font, type scale, `grid`, `axis`, `dark`, `void` and `background` |
 | `maison_colors`, `maison_pal()` | Brand colors by name; palettes as functions of `n` |
 | `scale_fill_maison_d()`, `_c()`, `_div()` | Explicit scales, with `colour`/`color` versions, for when the theme default isn't what the chart needs |
 | `scale_fill_maison_likert()` | Agreement scales of 2 to 11 points, rust to green or `palette = "quiet"` |
 | `maison_highlight()` | One category in red, the rest in plum or `base = "olive"` |
+| `maison_label_color()` | Ink or warm-white for a label, whichever reads better on its fill |
 | `theme_maison_tt()` | The table theme: `tt(df, theme = theme_maison_tt)` |
 | `check_maison_fonts()` | Which house fonts are installed, and how to get the rest |
 
@@ -67,16 +68,17 @@ The palettes, all by name through `maison_pal()` and the scales:
 
 | Kind | Palettes |
 | --- | --- |
-| Categorical | `categorical` (eight colors), `categorical_dark` (the four that read on charcoal) |
+| Categorical | `categorical` (eight colors), `categorical_dark` (six that read on charcoal) |
 | Sequential | `seq_purple` (the default, also `sequential`), `seq_neutral`, `seq_gray`, `seq_red`, `seq_honey`, `seq_green`, `seq_rust`, `seq_cobalt` |
 | Diverging | `diverging` (charcoal to red), `diverging_green` (plum to green), `quiet` |
 | Quiet ramps | `quiet_purple`, `quiet_sage` |
 | Likert | `likert` |
 
-Five things to know:
+Six things to know:
 
 - **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_maison_likert()`.
-- **The categorical palette has eight colors, four on dark.** One group too many is an error, not a recycled or invented color. Combine groups, use `maison_highlight()`, or pick a ramped palette.
+- **Horizontal bars need `grid = "X"`.** The default grid suits vertical bars and time series. When values run along the x axis, including with `coord_flip()`, use `theme_maison(grid = "X")`.
+- **The categorical palette has eight colors, six on dark.** One group too many is an error, not a recycled or invented color. Combine groups, use `maison_highlight()`, or pick a ramped palette.
 - **Red is for emphasis.** It is not a categorical color; `maison_highlight()` uses it.
 - **Charts have no outer margin**, so their edges align on a slide or page. If an axis label is cut off at the edge, add `plot_margin = margin(r = 12)`. `background = "transparent"` drops the background as well.
 - **Fonts must be installed.** Run `check_maison_fonts()` once per machine. A missing font gets one warning and charts fall back to the default sans. In Quarto, render figures with `ragg_png` so the fonts are used:
