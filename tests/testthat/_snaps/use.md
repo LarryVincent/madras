@@ -1,7 +1,7 @@
 # use_maison() warns about options that override theme palettes
 
     Code
-      invisible(use_maison(family = "sans"))
+      invisible(use_maison(base_family = "sans"))
     Condition
       Warning:
       The options `ggplot2.continuous.colour` and `ggplot2.discrete.fill` are set and will override the maison palettes.
