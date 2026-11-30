@@ -36,8 +36,8 @@ knitr:                      # Quarto front matter used for question 3
 - **Per-geom elements are keyed by Geom class** (`GeomText` → `geom.text`) and follow class inheritance. Explicit arguments such as `geom_text(colour = )` still win; `annotate("text")` follows the theme.
 - **A vector palette has a hard length.** Six levels on a four-colour palette warns and draws `NA`. A `function(n)` palette has no limit, so maison should ship palettes as functions.
 - **Ordered factors ignore the theme palette** and get viridis; there is no `palette.*.ordinal` element. Likert scales will need an explicit `scale_fill_maison_*()`.
-- **A user's `options(ggplot2.discrete.fill)` silently beats the theme**; `ggplot2.continuous.fill` beats it with a warning. `use_maison()` could check for these.
-- **Fonts are registered per R session.** Each document (or `use_maison()`) must call `register_font()` itself; `quarto render` starts a new R process per document.
+- **A user's `options(ggplot2.discrete.fill)` silently beats the theme**; `ggplot2.continuous.fill` beats it with a warning. `set_maison()` could check for these.
+- **Fonts are registered per R session.** Each document (or `set_maison()`) must call `register_font()` itself; `quarto render` starts a new R process per document.
 
 ## Fallbacks and their side effects (what maison should avoid)
 

@@ -4,8 +4,8 @@ test_that("discrete scales apply the chosen palette", {
   p <- ggplot(bars, aes(x, y, fill = group)) + geom_col()
   expect_equal(resolved(p + scale_fill_maison_d())$fill, maison_pal("categorical")(3))
   expect_equal(
-    resolved(p + scale_fill_maison_d("sequential", reverse = TRUE))$fill,
-    maison_pal("sequential", reverse = TRUE)(3)
+    resolved(p + scale_fill_maison_d("seq_purple", reverse = TRUE))$fill,
+    maison_pal("seq_purple", reverse = TRUE)(3)
   )
   q <- ggplot(bars, aes(x, y, colour = group)) + geom_point()
   expect_equal(resolved(q + scale_colour_maison_d())$colour, maison_pal("categorical")(3))
@@ -32,9 +32,9 @@ test_that("a categorical scale with too many groups fails clearly at draw time",
 test_that("continuous scales run through the palette's anchors", {
   p <- ggplot(bars, aes(x, y, fill = y)) + geom_col()
   fill <- resolved(p + scale_fill_maison_c())$fill
-  expect_equal(fill[c(1, 2)], unname(maison_colors[c("warm-white", "plum")]))
+  expect_equal(fill[c(1, 2)], unname(maison_colors[c("warm_white", "plum")]))
   rev_fill <- resolved(p + scale_fill_maison_c(reverse = TRUE))$fill
-  expect_equal(rev_fill[c(1, 2)], unname(maison_colors[c("plum", "warm-white")]))
+  expect_equal(rev_fill[c(1, 2)], unname(maison_colors[c("plum", "warm_white")]))
   # the default is seq_purple, under either name
   expect_equal(resolved(p + scale_fill_maison_c("seq_purple"))$fill, fill)
 
@@ -56,23 +56,23 @@ test_that("diverging scales put the neutral color on the midpoint", {
   df <- data.frame(x = 1:4, y = 1, z = c(-30, -15, 0, 30))
   p <- ggplot(df, aes(x, y, fill = z)) + geom_tile()
   fill <- layer_data(p + scale_fill_maison_div())$fill
-  expect_equal(fill, unname(maison_colors[c("charcoal", "plum", "warm-white", "red")]))
+  expect_equal(fill, unname(maison_colors[c("charcoal", "plum", "warm_white", "red")]))
 
   # lopsided data: the neutral color stays on the midpoint, and the short arm
   # stops partway to its pole
   lopsided <- data.frame(x = 1:3, y = 1, z = c(-10, 0, 30))
   short <- layer_data(ggplot(lopsided, aes(x, y, fill = z)) + geom_tile() + scale_fill_maison_div())$fill
-  expect_equal(short[2:3], unname(maison_colors[c("warm-white", "red")]))
+  expect_equal(short[2:3], unname(maison_colors[c("warm_white", "red")]))
   expect_false(short[1] %in% maison_colors[c("charcoal", "plum")])
 
   shifted <- layer_data(p + scale_fill_maison_div(midpoint = 30))$fill
-  expect_equal(shifted[4], maison_colors[["warm-white"]])
+  expect_equal(shifted[4], maison_colors[["warm_white"]])
 
   flipped <- layer_data(p + scale_fill_maison_div(reverse = TRUE))$fill
-  expect_equal(flipped[c(1, 3, 4)], unname(maison_colors[c("red", "warm-white", "charcoal")]))
+  expect_equal(flipped[c(1, 3, 4)], unname(maison_colors[c("red", "warm_white", "charcoal")]))
 
   q <- ggplot(df, aes(x, y, colour = z)) + geom_point()
-  expect_equal(layer_data(q + scale_colour_maison_div())$colour[3], maison_colors[["warm-white"]])
+  expect_equal(layer_data(q + scale_colour_maison_div())$colour[3], maison_colors[["warm_white"]])
 })
 
 test_that("diverging_green and quiet center on their neutral color", {
@@ -142,12 +142,22 @@ test_that("the Likert scale keeps unused levels and works from 2 to 11 points", 
   expect_error(scale_fill_maison_likert(reverse = "yes"), "`TRUE` or `FALSE`")
 })
 
-test_that("the quiet Likert scale centers an odd count on warm-white", {
+test_that("the quiet Likert scale centers an odd count on warm_white", {
   p <- ggplot(likert, aes(share, item, fill = answer)) + geom_col()
   fill <- layer_data(p + scale_fill_maison_likert(palette = "quiet"))
   expect_setequal(fill$fill, maison_pal("quiet")(5))
-  expect_equal(fill$fill[fill$group == 3][1], maison_colors[["warm-white"]])
+  expect_equal(fill$fill[fill$group == 3][1], maison_colors[["warm_white"]])
   reversed <- layer_data(p + scale_fill_maison_likert(palette = "quiet", reverse = TRUE))
   expect_equal(reversed$fill[reversed$group == 1][1], "#465351")
   expect_error(scale_fill_maison_likert(palette = "diverging"), "must be one of")
+})
+
+test_that("palette is the first argument of every scale", {
+  scales <- list(
+    scale_fill_maison_d, scale_colour_maison_d, scale_fill_maison_c, scale_colour_maison_c,
+    scale_fill_maison_div, scale_colour_maison_div, scale_fill_maison_likert
+  )
+  for (scale in scales) expect_equal(names(formals(scale))[1], "palette")
+  expect_no_error(scale_fill_maison_likert("quiet"))
+  expect_no_error(scale_fill_maison_div("diverging_green"))
 })

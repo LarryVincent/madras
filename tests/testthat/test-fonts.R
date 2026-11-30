@@ -1,17 +1,17 @@
-test_that("register_maison_fonts() reports which families are available", {
+test_that("find_maison_fonts() reports which families are available", {
   local_mocked_bindings(available_families = function() c("Hanken Grotesk", "ibm plex mono"))
-  found <- register_maison_fonts()
+  found <- find_maison_fonts()
   expect_equal(
     found,
     c("Hanken Grotesk" = TRUE, "Newsreader" = FALSE, "IBM Plex Mono" = TRUE)
   )
-  expect_invisible(register_maison_fonts())
-  expect_equal(register_maison_fonts("Aktiv Grotesk"), c("Aktiv Grotesk" = FALSE))
+  expect_invisible(find_maison_fonts())
+  expect_equal(find_maison_fonts("Aktiv Grotesk"), c("Aktiv Grotesk" = FALSE))
 })
 
 test_that("an installed licensed family counts as available", {
   local_mocked_bindings(available_families = function() "Aktiv Grotesk")
-  expect_equal(register_maison_fonts("Aktiv Grotesk"), c("Aktiv Grotesk" = TRUE))
+  expect_equal(find_maison_fonts("Aktiv Grotesk"), c("Aktiv Grotesk" = TRUE))
 })
 
 test_that("check_maison_fonts() returns the missing families and says how to install them", {
@@ -29,7 +29,7 @@ test_that("check_maison_fonts() is quiet about guidance when nothing is missing"
 })
 
 test_that("font functions reject bad input", {
-  expect_error(register_maison_fonts(1), "character vector of font family names")
+  expect_error(find_maison_fonts(1), "character vector of font family names")
   expect_error(check_maison_fonts(character()), "character vector of font family names")
   expect_error(check_maison_fonts(NA_character_), "character vector of font family names")
 })

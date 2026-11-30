@@ -28,7 +28,7 @@ test_that("theme_maison_tt() works as tt(theme = )", {
 test_that("rules are hairlines, with a heavier rule under the last row", {
   page <- html(tt(head(mtcars[1:3], 4), theme = theme_maison_tt))
   ink <- maison_colors[["ink"]]
-  hairline <- mix_color(maison_colors[["warm-white"]], ink, 3)
+  hairline <- mix_color(maison_colors[["warm_white"]], ink, 3)
   expect_setequal(rules(page), c(paste(ink, "0.05"), paste(hairline, "0.05"), paste(ink, "0.15")))
 })
 
@@ -47,9 +47,9 @@ test_that("the first column is left-aligned and the rest right-aligned", {
   expect_no_match(save_tt(restyled, "typst"), "align: right", fixed = TRUE)
 })
 
-test_that("dark draws the rules in warm-white", {
+test_that("dark draws the rules in warm_white", {
   page <- html(tt(head(mtcars[1:3], 4), theme = function(x, ...) theme_maison_tt(x, dark = TRUE)))
-  expect_true(paste(maison_colors[["warm-white"]], "0.15") %in% rules(page))
+  expect_true(paste(maison_colors[["warm_white"]], "0.15") %in% rules(page))
   expect_false(any(grepl(maison_colors[["ink"]], rules(page), fixed = TRUE)))
 })
 

@@ -20,7 +20,7 @@ likert <- data.frame(
   share = c(4, 10, 16, 42, 28, 9, 18, 25, 33, 15, 6, 9, 20, 35, 30)
 )
 
-# Undo use_maison() when the calling test ends.
+# Undo set_maison() when the calling test ends.
 local_maison_state <- function(env = parent.frame()) {
   old_theme <- ggplot2::theme_get()
   old_option <- getOption("tinytable_tt_theme")

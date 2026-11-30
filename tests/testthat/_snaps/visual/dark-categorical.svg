@@ -31,10 +31,10 @@
 <polyline points='28.87,318.41 720.00,318.41 ' style='stroke-width: 0.43; stroke: #544E58; stroke-linecap: butt;' />
 <polyline points='28.87,213.79 720.00,213.79 ' style='stroke-width: 0.43; stroke: #544E58; stroke-linecap: butt;' />
 <polyline points='28.87,109.17 720.00,109.17 ' style='stroke-width: 0.43; stroke: #544E58; stroke-linecap: butt;' />
-<rect x='218.11' y='88.25' width='148.10' height='439.40' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #609B71;' />
-<rect x='382.67' y='203.33' width='148.10' height='324.32' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D4663A;' />
+<rect x='218.11' y='88.25' width='148.10' height='439.40' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #A99AAF;' />
+<rect x='382.67' y='203.33' width='148.10' height='324.32' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #609B71;' />
 <rect x='53.56' y='339.33' width='148.10' height='188.31' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #DBA940;' />
-<rect x='547.22' y='433.49' width='148.10' height='94.16' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A6880;' />
+<rect x='547.22' y='433.49' width='148.10' height='94.16' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D4663A;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='23.72' y='531.60' text-anchor='end' style='font-size: 11.50px; fill: #FAF9F7; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>0</text>
@@ -49,9 +49,9 @@
 <text x='720.00' y='574.13' text-anchor='end' style='font-size: 9.00px; fill: #FAF9F7; font-family: sans;' textLength='28.52px' lengthAdjust='spacingAndGlyphs'>Region</text>
 <text transform='translate(6.19,66.28) rotate(-90)' text-anchor='end' style='font-size: 9.00px; fill: #FAF9F7; font-family: sans;' textLength='24.02px' lengthAdjust='spacingAndGlyphs'>Share</text>
 <rect x='0.74' y='32.56' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #DBA940;' />
-<rect x='47.89' y='32.56' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #609B71;' />
-<rect x='99.13' y='32.56' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D4663A;' />
-<rect x='151.91' y='32.56' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A6880;' />
+<rect x='47.89' y='32.56' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #A99AAF;' />
+<rect x='99.13' y='32.56' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #609B71;' />
+<rect x='151.91' y='32.56' width='15.80' height='15.80' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D4663A;' />
 <text x='23.01' y='43.62' style='font-size: 9.20px; fill: #FAF9F7; font-family: sans;' textLength='18.41px' lengthAdjust='spacingAndGlyphs'>East</text>
 <text x='70.16' y='43.62' style='font-size: 9.20px; fill: #FAF9F7; font-family: sans;' textLength='22.50px' lengthAdjust='spacingAndGlyphs'>North</text>
 <text x='121.40' y='43.62' style='font-size: 9.20px; fill: #FAF9F7; font-family: sans;' textLength='24.05px' lengthAdjust='spacingAndGlyphs'>South</text>

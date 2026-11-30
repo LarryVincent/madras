@@ -7,15 +7,94 @@
 #'
 #' @section What travels with the theme:
 #' * **Geom defaults.** `geom_text()` and `geom_label()` use the base family
-#'   and the text color at `label_size`; bars are plum; points and lines are
-#'   plum. An explicit argument such as `geom_col(fill = )` still wins.
+#'   and the text color at `label_size`; bars, points, lines and segments are
+#'   plum. The chart types below have house defaults too. An explicit
+#'   argument such as `geom_col(fill = )` still wins.
 #' * **Palettes.** Discrete fills and colors use the categorical palette, and
 #'   continuous ones the `seq_purple` ramp, with no `scale_*()` call. The
 #'   categorical palette stops at eight groups. With `dark = TRUE` it is
-#'   `categorical_dark`, the four colors that stay readable on charcoal; see
+#'   `categorical_dark`, the six colors that stay readable on charcoal; see
 #'   [maison_pal()].
 #' * **Ordered factors are the exception.** ggplot2 does not apply theme
 #'   palettes to them, so Likert charts need [scale_fill_maison_likert()].
+#'
+#' @section House defaults by chart type:
+#' | Geoms | Default |
+#' | --- | --- |
+#' | `geom_hline()`, `geom_vline()`, `geom_abline()` | reference lines: thin, dashed, mid-grey, quieter than the data |
+#' | `geom_rect()`, `annotate("rect")` | shaded periods: a light neutral fill with no outline. Put the layer before the data so it sits behind |
+#' | `geom_boxplot()` | a light plum fill with a hairline outline in the text color |
+#' | `geom_errorbar()`, `geom_linerange()`, `geom_pointrange()` | thin, in the text color |
+#' | `geom_ribbon()`, `geom_area()`, `geom_density()` | a translucent plum fill with no outline |
+#' | `geom_smooth()` | a line in the text color over a light band |
+#' | `geom_segment()`, `geom_curve()` | plum, like `geom_line()`, so dumbbells match line charts |
+#' | `geom_tile()` | plum, like bars, when `fill` is not mapped |
+#'
+#' With `dark = TRUE`, plum becomes mauve and the text color is warm_white.
+#'
+#' Four things a theme cannot set, so they stay arguments:
+#' * **Boxplot outliers** are a layer parameter: `geom_boxplot(outliers =
+#'   FALSE)` hides them.
+#' * **Error bar caps** come from the `width` aesthetic: `geom_errorbar(width
+#'   = 0)` removes them.
+#' * **Translucency of mapped fills.** A theme has no `alpha`, so the
+#'   translucent fill applies only when `fill` is not mapped. With
+#'   `aes(fill = )`, add `alpha = 0.35` to the layer.
+#' * **`annotate("segment")`** is the same geom as `geom_segment()`, so it
+#'   takes the plum line default. For a reference segment, pass `linetype =
+#'   "dashed"` and a quiet color such as `maison_colors[["mauve"]]`.
+#'
+#' A label for a shaded period is an ordinary `annotate("text")`; make it
+#' small and quiet with `size = 9 / .pt` and `colour =
+#' maison_colors[["mauve"]]`.
+#'
+#' @section Horizontal bars:
+#' **A horizontal chart needs `grid = "X"`.** The default, `grid = "Y"`, draws
+#' horizontal grid lines, which suit vertical bars and lines over time. When
+#' the values run along the x axis, as with `geom_col(aes(value, category))`
+#' or `coord_flip()`, the default lines fall between the bars and say nothing:
+#' use `theme_maison(grid = "X")`. With `coord_flip()` the letters name the
+#' axes as drawn, so it is still `"X"`.
+#'
+#' @section Axis-free charts:
+#' `void = TRUE` is for donuts, maps and other charts with no axes. It removes
+#' the axis text, axis titles, axis lines and grid lines, whatever `grid` and
+#' `axis` say, and keeps the title, subtitle, caption, legend and facet strips
+#' on the house type scale.
+#'
+#' @section ggrepel:
+#' `ggrepel::geom_text_repel()` and `ggrepel::geom_label_repel()` do not read
+#' theme defaults (as of ggrepel 0.9.8): they draw black text in the device's
+#' default font at their own size. Pass the house values to the layer:
+#'
+#' ```r
+#' ggrepel::geom_text_repel(
+#'   family = "Hanken Grotesk",
+#'   colour = maison_colors[["ink"]],
+#'   size = 11.5 / ggplot2::.pt
+#' )
+#' ```
+#'
+#' For `geom_label_repel()` add `fill = maison_colors[["warm_white"]]`. On a
+#' dark chart swap ink for warm_white and warm_white for charcoal.
+#'
+#' @section patchwork:
+#' A patchwork's own title, subtitle and caption, set with
+#' `patchwork::plot_annotation()`, take their style from the session's default
+#' theme, not from the themes of the plots inside. After [set_maison()] they
+#' match with no further code. Otherwise pass the theme to the annotation,
+#' and to every panel with `&`:
+#'
+#' ```r
+#' (p1 | p2) +
+#'   patchwork::plot_annotation(title = "One title for both") &
+#'   theme_maison()
+#' ```
+#'
+#' The zero plot margin means side-by-side panels touch. patchwork has no gap
+#' setting of its own, so give each panel some room with
+#' `& theme(plot.margin = ggplot2::margin(r = 12))`, or put
+#' `patchwork::plot_spacer()` between them.
 #'
 #' @section Type scale:
 #' The scale is hrbrthemes' `theme_ipsum()`: an 18 pt bold title flush with
@@ -37,7 +116,7 @@
 #' wide labels such as `"100%"`, or a narrow chart. Give that chart some room:
 #' `theme_maison(plot_margin = ggplot2::margin(r = 12))`.
 #'
-#' The background is warm-white, or charcoal with `dark = TRUE`.
+#' The background is warm_white, or charcoal with `dark = TRUE`.
 #' `background = "transparent"` removes it, so the chart sits on any slide
 #' color; the device must support transparency, as `ragg::agg_png()` does with
 #' `background = "transparent"` (in knitr, `dev.args = list(bg =
@@ -55,18 +134,21 @@
 #' @param fallback What to do when `base_family` is not available. `TRUE`
 #'   (the default) draws in `"sans"` instead; `FALSE` keeps `base_family`.
 #'   Either way there is one warning per session.
-#' @param background The background color. `NULL` (the default) is warm-white,
+#' @param background The background color. `NULL` (the default) is warm_white,
 #'   or charcoal when `dark = TRUE`. `"transparent"` makes the plot, panel and
 #'   legend backgrounds transparent. Any other color is used as given.
-#'   Text stays ink, or warm-white when `dark = TRUE`.
+#'   Text stays ink, or warm_white when `dark = TRUE`.
 #' @param base_size Base font size in points; axis text is drawn at this size.
 #' @param grid Which grid lines to draw: `"X"` and `"Y"` for major lines, `"x"`
 #'   and `"y"` for minor lines, in any combination, or `""` for none. `TRUE`
 #'   means `"XY"` and `FALSE` means none.
 #' @param axis Which axis lines to draw: `TRUE`, `FALSE`, or `"x"`, `"y"` or
 #'   `"xy"`.
-#' @param dark `TRUE` draws on charcoal with warm-white text, for charts on
+#' @param dark `TRUE` draws on charcoal with warm_white text, for charts on
 #'   dark slides.
+#' @param void `TRUE` removes the axes, axis text, axis titles and grid lines,
+#'   for donuts and other axis-free charts. Titles, legend and caption keep
+#'   the house type scale.
 #' @param legend_position Where the legend goes: `"top"` (the house default),
 #'   `"bottom"`, `"left"`, `"right"`, `"inside"` or `"none"`. The legend is
 #'   set flush left with the plot edge, like the title, and has no title.
@@ -85,7 +167,7 @@
 #' @param plot_margin Margin around the whole plot. None by default.
 #' @param panel_spacing Space between facet panels.
 #' @return A complete ggplot2 theme.
-#' @seealso [use_maison()] to make this the default for a document.
+#' @seealso [set_maison()] to make this the default for a document.
 #' @examples
 #' library(ggplot2)
 #' p <- ggplot(mpg, aes(class, fill = drv)) +
@@ -96,12 +178,25 @@
 #' p + theme_maison(base_family = "sans")
 #' p + theme_maison(base_family = "sans", dark = TRUE, grid = "XY")
 #' p + theme_maison(base_family = "sans", background = "transparent")
+#'
+#' # horizontal bars need grid = "X"
+#' ggplot(mpg, aes(y = class)) +
+#'   geom_bar() +
+#'   theme_maison(base_family = "sans", grid = "X")
+#'
+#' # an axis-free chart: a donut
+#' ggplot(mpg, aes(x = 2, fill = drv)) +
+#'   geom_bar(width = 1) +
+#'   coord_polar(theta = "y") +
+#'   xlim(0.5, 2.5) +
+#'   theme_maison(base_family = "sans", void = TRUE)
 #' @export
 theme_maison <- function(base_family = "Hanken Grotesk",
                          base_size = 11.5,
                          grid = "Y",
                          axis = FALSE,
                          dark = FALSE,
+                         void = FALSE,
                          legend_position = "top",
                          background = NULL,
                          fallback = TRUE,
@@ -125,6 +220,7 @@ theme_maison <- function(base_family = "Hanken Grotesk",
                          plot_margin = ggplot2::margin(0, 0, 0, 0),
                          panel_spacing = grid::unit(2, "lines")) {
   check_flag(dark)
+  check_flag(void)
   check_flag(fallback)
   if (!rlang::is_string(base_family)) {
     cli::cli_abort("{.arg base_family} must be a single font family name.")
@@ -148,6 +244,10 @@ theme_maison <- function(base_family = "Hanken Grotesk",
   axis_col <- mix_color(paper, on$text, 5)
   # Plum is too close to charcoal to read, so dark charts lead with mauve.
   data_col <- maison_colors[[if (dark) "mauve" else "plum"]]
+  # Reference lines are mid-grey and shaded periods a light neutral: both
+  # must stay quieter than the data.
+  reference_col <- mix_color(paper, on$text, 6)
+  shade_col <- mix_color(paper, on$text, 2)
 
   blank <- ggplot2::element_blank()
   grid_line <- function(letter, width) {
@@ -164,7 +264,11 @@ theme_maison <- function(base_family = "Hanken Grotesk",
       blank
     }
   }
-  sequential <- scales::pal_gradient_n(palette_anchors("seq_purple"))
+  reference_line <- ggplot2::element_geom(
+    colour = reference_col, linewidth = 0.3, linetype = "dashed"
+  )
+  interval <- ggplot2::element_geom(colour = on$text, linewidth = 0.3)
+  seq_purple <- scales::pal_gradient_n(palette_anchors("seq_purple"))
   categorical <- maison_pal(if (dark) "categorical_dark" else "categorical")
 
   ggplot2::theme_minimal(
@@ -233,12 +337,49 @@ theme_maison <- function(base_family = "Hanken Grotesk",
       geom.bar = ggplot2::element_geom(fill = data_col),
       geom.point = ggplot2::element_geom(colour = data_col),
       geom.line = ggplot2::element_geom(colour = data_col),
+      # Dumbbells match lines. annotate("segment") is the same geom, so it
+      # cannot have the reference-line defaults as well.
+      geom.segment = ggplot2::element_geom(colour = data_col),
+      # GeomTile inherits from GeomRect; without this an unmapped tile would
+      # take the shaded-period fill.
+      geom.tile = ggplot2::element_geom(fill = data_col),
+
+      geom.hline = reference_line,
+      geom.vline = reference_line,
+      geom.abline = reference_line,
+      geom.rect = ggplot2::element_geom(fill = shade_col, colour = NA),
+      geom.boxplot = ggplot2::element_geom(
+        fill = mix_color(paper, data_col, 3), colour = on$text, borderwidth = 0.25
+      ),
+      geom.errorbar = interval,
+      geom.linerange = interval,
+      geom.pointrange = interval,
+      # geom_area() and geom_density() inherit from the ribbon. A theme has
+      # no alpha, so the translucency is in the fill color itself. Mauve on
+      # charcoal needs more of it to stay visible.
+      geom.ribbon = ggplot2::element_geom(
+        fill = scales::alpha(data_col, if (dark) 0.5 else 0.35), colour = NA
+      ),
+      geom.smooth = ggplot2::element_geom(
+        colour = on$text, fill = mix_color(paper, on$text, 5)
+      ),
 
       palette.fill.discrete = categorical,
       palette.colour.discrete = categorical,
-      palette.fill.continuous = sequential,
-      palette.colour.continuous = sequential
-    )
+      palette.fill.continuous = seq_purple,
+      palette.colour.continuous = seq_purple
+    ) +
+    if (void) {
+      ggplot2::theme(
+        panel.grid = blank,
+        panel.grid.major.x = blank, panel.grid.major.y = blank,
+        panel.grid.minor.x = blank, panel.grid.minor.y = blank,
+        axis.line = blank, axis.line.x = blank, axis.line.y = blank,
+        axis.text = blank, axis.text.x = blank, axis.text.y = blank,
+        axis.title = blank, axis.title.x = blank, axis.title.y = blank,
+        axis.title.y.right = blank
+      )
+    }
 }
 
 # `background` is NULL (the surface color for `dark`) or one color.

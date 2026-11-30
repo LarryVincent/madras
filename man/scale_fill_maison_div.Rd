@@ -7,32 +7,32 @@
 \title{Diverging maison scales}
 \usage{
 scale_fill_maison_div(
+  palette = "diverging",
   midpoint = 0,
   reverse = FALSE,
-  palette = "diverging",
   ...
 )
 
 scale_colour_maison_div(
+  palette = "diverging",
   midpoint = 0,
   reverse = FALSE,
-  palette = "diverging",
   ...
 )
 
 scale_color_maison_div(
+  palette = "diverging",
   midpoint = 0,
   reverse = FALSE,
-  palette = "diverging",
   ...
 )
 }
 \arguments{
+\item{palette}{\code{"diverging"}, \code{"diverging_green"} or \code{"quiet"}.}
+
 \item{midpoint}{The data value drawn in the neutral color.}
 
 \item{reverse}{\code{TRUE} swaps the poles.}
-
-\item{palette}{\code{"diverging"}, \code{"diverging_green"} or \code{"quiet"}.}
 
 \item{...}{Passed to \code{\link[ggplot2:scale_fill_gradientn]{ggplot2::scale_fill_gradientn()}} or
 \code{\link[ggplot2:scale_colour_gradientn]{ggplot2::scale_colour_gradientn()}}.}
@@ -47,9 +47,9 @@ lands on \code{midpoint}, however lopsided the data.
 \details{
 \tabular{lll}{
    Palette \tab Poles \tab Use \cr
-   \code{"diverging"} \tab charcoal and red, around warm-white \tab the default \cr
+   \code{"diverging"} \tab charcoal and red, around warm_white \tab the default \cr
    \code{"diverging_green"} \tab plum and green \tab when the high end is good news \cr
-   \code{"quiet"} \tab muted purple and muted sage, around warm-white \tab no good or bad direction, such as "prefer A" against "prefer B" \cr
+   \code{"quiet"} \tab muted purple and muted sage, around warm_white \tab no good or bad direction, such as "prefer A" against "prefer B" \cr
 }
 }
 \examples{
@@ -58,6 +58,6 @@ df <- expand.grid(x = 1:6, y = 1:4)
 df$change <- seq(-10, 30, length.out = nrow(df))
 ggplot(df, aes(x, y, fill = change)) +
   geom_tile() +
-  scale_fill_maison_div(palette = "diverging_green") +
+  scale_fill_maison_div("diverging_green") +
   theme_maison(base_family = "sans", grid = "")
 }

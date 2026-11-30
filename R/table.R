@@ -3,7 +3,7 @@
 #' The house table: hairline rules between rows, a heavier rule under the last
 #' row, bold column headers, and the first column left-aligned with the rest
 #' right-aligned. Use it for one table with `tt(df, theme = theme_maison_tt)`,
-#' or for every table in a document with [use_maison()].
+#' or for every table in a document with [set_maison()].
 #'
 #' @details
 #' The theme draws only what a stylesheet cannot know: where the rules go, the
@@ -20,7 +20,7 @@
 #' `tinytable::style_tt(tab, j = 2, align = "l")`.
 #'
 #' @param x A table made by [tinytable::tt()].
-#' @param dark `TRUE` draws the rules in warm-white, for tables on dark
+#' @param dark `TRUE` draws the rules in warm_white, for tables on dark
 #'   slides.
 #' @param ... Ignored. Present because tinytable calls a theme as
 #'   `theme(x, ...)`.

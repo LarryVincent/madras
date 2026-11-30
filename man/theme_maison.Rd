@@ -10,6 +10,7 @@ theme_maison(
   grid = "Y",
   axis = FALSE,
   dark = FALSE,
+  void = FALSE,
   legend_position = "top",
   background = NULL,
   fallback = TRUE,
@@ -48,17 +49,21 @@ means \code{"XY"} and \code{FALSE} means none.}
 \item{axis}{Which axis lines to draw: \code{TRUE}, \code{FALSE}, or \code{"x"}, \code{"y"} or
 \code{"xy"}.}
 
-\item{dark}{\code{TRUE} draws on charcoal with warm-white text, for charts on
+\item{dark}{\code{TRUE} draws on charcoal with warm_white text, for charts on
 dark slides.}
+
+\item{void}{\code{TRUE} removes the axes, axis text, axis titles and grid lines,
+for donuts and other axis-free charts. Titles, legend and caption keep
+the house type scale.}
 
 \item{legend_position}{Where the legend goes: \code{"top"} (the house default),
 \code{"bottom"}, \code{"left"}, \code{"right"}, \code{"inside"} or \code{"none"}. The legend is
 set flush left with the plot edge, like the title, and has no title.}
 
-\item{background}{The background color. \code{NULL} (the default) is warm-white,
+\item{background}{The background color. \code{NULL} (the default) is warm_white,
 or charcoal when \code{dark = TRUE}. \code{"transparent"} makes the plot, panel and
 legend backgrounds transparent. Any other color is used as given.
-Text stays ink, or warm-white when \code{dark = TRUE}.}
+Text stays ink, or warm_white when \code{dark = TRUE}.}
 
 \item{fallback}{What to do when \code{base_family} is not available. \code{TRUE}
 (the default) draws in \code{"sans"} instead; \code{FALSE} keeps \code{base_family}.
@@ -101,16 +106,102 @@ Nothing global is changed, so a plot without the theme is unaffected.
 
 \itemize{
 \item \strong{Geom defaults.} \code{geom_text()} and \code{geom_label()} use the base family
-and the text color at \code{label_size}; bars are plum; points and lines are
-plum. An explicit argument such as \code{geom_col(fill = )} still wins.
+and the text color at \code{label_size}; bars, points, lines and segments are
+plum. The chart types below have house defaults too. An explicit
+argument such as \code{geom_col(fill = )} still wins.
 \item \strong{Palettes.} Discrete fills and colors use the categorical palette, and
 continuous ones the \code{seq_purple} ramp, with no \verb{scale_*()} call. The
 categorical palette stops at eight groups. With \code{dark = TRUE} it is
-\code{categorical_dark}, the four colors that stay readable on charcoal; see
+\code{categorical_dark}, the six colors that stay readable on charcoal; see
 \code{\link[=maison_pal]{maison_pal()}}.
 \item \strong{Ordered factors are the exception.} ggplot2 does not apply theme
 palettes to them, so Likert charts need \code{\link[=scale_fill_maison_likert]{scale_fill_maison_likert()}}.
 }
+}
+
+\section{House defaults by chart type}{
+\tabular{ll}{
+   Geoms \tab Default \cr
+   \code{geom_hline()}, \code{geom_vline()}, \code{geom_abline()} \tab reference lines: thin, dashed, mid-grey, quieter than the data \cr
+   \code{geom_rect()}, \code{annotate("rect")} \tab shaded periods: a light neutral fill with no outline. Put the layer before the data so it sits behind \cr
+   \code{geom_boxplot()} \tab a light plum fill with a hairline outline in the text color \cr
+   \code{geom_errorbar()}, \code{geom_linerange()}, \code{geom_pointrange()} \tab thin, in the text color \cr
+   \code{geom_ribbon()}, \code{geom_area()}, \code{geom_density()} \tab a translucent plum fill with no outline \cr
+   \code{geom_smooth()} \tab a line in the text color over a light band \cr
+   \code{geom_segment()}, \code{geom_curve()} \tab plum, like \code{geom_line()}, so dumbbells match line charts \cr
+   \code{geom_tile()} \tab plum, like bars, when \code{fill} is not mapped \cr
+}
+
+
+With \code{dark = TRUE}, plum becomes mauve and the text color is warm_white.
+
+Four things a theme cannot set, so they stay arguments:
+\itemize{
+\item \strong{Boxplot outliers} are a layer parameter: \code{geom_boxplot(outliers = FALSE)} hides them.
+\item \strong{Error bar caps} come from the \code{width} aesthetic: \code{geom_errorbar(width = 0)} removes them.
+\item \strong{Translucency of mapped fills.} A theme has no \code{alpha}, so the
+translucent fill applies only when \code{fill} is not mapped. With
+\code{aes(fill = )}, add \code{alpha = 0.35} to the layer.
+\item \strong{\code{annotate("segment")}} is the same geom as \code{geom_segment()}, so it
+takes the plum line default. For a reference segment, pass \code{linetype = "dashed"} and a quiet color such as \code{maison_colors[["mauve"]]}.
+}
+
+A label for a shaded period is an ordinary \code{annotate("text")}; make it
+small and quiet with \code{size = 9 / .pt} and \code{colour = maison_colors[["mauve"]]}.
+}
+
+\section{Horizontal bars}{
+
+\strong{A horizontal chart needs \code{grid = "X"}.} The default, \code{grid = "Y"}, draws
+horizontal grid lines, which suit vertical bars and lines over time. When
+the values run along the x axis, as with \code{geom_col(aes(value, category))}
+or \code{coord_flip()}, the default lines fall between the bars and say nothing:
+use \code{theme_maison(grid = "X")}. With \code{coord_flip()} the letters name the
+axes as drawn, so it is still \code{"X"}.
+}
+
+\section{Axis-free charts}{
+
+\code{void = TRUE} is for donuts, maps and other charts with no axes. It removes
+the axis text, axis titles, axis lines and grid lines, whatever \code{grid} and
+\code{axis} say, and keeps the title, subtitle, caption, legend and facet strips
+on the house type scale.
+}
+
+\section{ggrepel}{
+
+\code{ggrepel::geom_text_repel()} and \code{ggrepel::geom_label_repel()} do not read
+theme defaults (as of ggrepel 0.9.8): they draw black text in the device's
+default font at their own size. Pass the house values to the layer:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{ggrepel::geom_text_repel(
+  family = "Hanken Grotesk",
+  colour = maison_colors[["ink"]],
+  size = 11.5 / ggplot2::.pt
+)
+}\if{html}{\out{</div>}}
+
+For \code{geom_label_repel()} add \code{fill = maison_colors[["warm_white"]]}. On a
+dark chart swap ink for warm_white and warm_white for charcoal.
+}
+
+\section{patchwork}{
+
+A patchwork's own title, subtitle and caption, set with
+\code{patchwork::plot_annotation()}, take their style from the session's default
+theme, not from the themes of the plots inside. After \code{\link[=set_maison]{set_maison()}} they
+match with no further code. Otherwise pass the theme to the annotation,
+and to every panel with \code{&}:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{(p1 | p2) +
+  patchwork::plot_annotation(title = "One title for both") &
+  theme_maison()
+}\if{html}{\out{</div>}}
+
+The zero plot margin means side-by-side panels touch. patchwork has no gap
+setting of its own, so give each panel some room with
+\verb{& theme(plot.margin = ggplot2::margin(r = 12))}, or put
+\code{patchwork::plot_spacer()} between them.
 }
 
 \section{Type scale}{
@@ -138,7 +229,7 @@ when it sits on or near the end of the axis, as with \code{expand = c(0, 0)},
 wide labels such as \code{"100\%"}, or a narrow chart. Give that chart some room:
 \code{theme_maison(plot_margin = ggplot2::margin(r = 12))}.
 
-The background is warm-white, or charcoal with \code{dark = TRUE}.
+The background is warm_white, or charcoal with \code{dark = TRUE}.
 \code{background = "transparent"} removes it, so the chart sits on any slide
 color; the device must support transparency, as \code{ragg::agg_png()} does with
 \code{background = "transparent"} (in knitr, \code{dev.args = list(bg = "transparent")}).
@@ -162,7 +253,19 @@ p <- ggplot(mpg, aes(class, fill = drv)) +
 p + theme_maison(base_family = "sans")
 p + theme_maison(base_family = "sans", dark = TRUE, grid = "XY")
 p + theme_maison(base_family = "sans", background = "transparent")
+
+# horizontal bars need grid = "X"
+ggplot(mpg, aes(y = class)) +
+  geom_bar() +
+  theme_maison(base_family = "sans", grid = "X")
+
+# an axis-free chart: a donut
+ggplot(mpg, aes(x = 2, fill = drv)) +
+  geom_bar(width = 1) +
+  coord_polar(theta = "y") +
+  xlim(0.5, 2.5) +
+  theme_maison(base_family = "sans", void = TRUE)
 }
 \seealso{
-\code{\link[=use_maison]{use_maison()}} to make this the default for a document.
+\code{\link[=set_maison]{set_maison()}} to make this the default for a document.
 }

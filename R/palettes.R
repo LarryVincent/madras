@@ -5,9 +5,15 @@ maison_palettes <- list(
   categorical = brand_color(c(
     "plum", "honey", "cobalt", "leaf", "rust", "berry", "mauve", "charcoal"
   )),
-  # The categorical colors with at least 3:1 contrast against charcoal (WCAG
-  # 1.4.11), highest contrast first. Cobalt (2.78) and berry (2.83) miss it.
-  categorical_dark = brand_color(c("honey", "leaf", "rust", "mauve")),
+  # Colors with at least 3:1 contrast against charcoal (WCAG 1.4.11), highest
+  # contrast first: honey 7.51, lilac 6.10, leaf 4.94, rust 4.43, light blue
+  # 4.09, mauve 3.17. Cobalt (2.78) and berry (2.83) miss it, so their hues
+  # come from lighter steps maison already has: lilac is step 4 of
+  # `quiet_purple` and the blue is step 6 of `seq_cobalt`.
+  categorical_dark = c(
+    brand_color("honey"), "#A99AAF", brand_color(c("leaf", "rust")), "#5884AC",
+    brand_color("mauve")
+  ),
 
   seq_purple  = c("#FAF9F7", "#EFEAEF", "#DAD1DC", "#BEB2C3", "#9C8FA6", "#72637C", "#463752"),
   seq_neutral = c("#FAF9F7", "#EBE8ED", "#D5D0DB", "#B3ABBD", "#8A7F96", "#574A62", "#251E2B"),
@@ -19,19 +25,16 @@ maison_palettes <- list(
   # Generated, not hand-tuned: see dev/seq-cobalt.R.
   seq_cobalt  = c("#FAF9F7", "#EBEEF0", "#D0D9E3", "#ABBDD2", "#84A0BF", "#5884AC", "#246A9B"),
 
-  diverging       = brand_color(c("charcoal", "plum", "warm-white", "red")),
+  diverging       = brand_color(c("charcoal", "plum", "warm_white", "red")),
   diverging_green = c("#463752", "#8A7A8A", "#D9CFC7", "#609B71", "#3C6046"),
   quiet           = c("#514653", "#A99AAF", "#FAF9F7", "#9AAFA9", "#465351"),
   quiet_purple    = c("#251E2B", "#514653", "#7B6C80", "#A99AAF", "#D1C5D8"),
   quiet_sage      = c("#2B251E", "#465351", "#807B6C", "#9AAFA9", "#C5D8D1"),
 
-  likert = brand_color(c("rust", "rust-light", "sand", "green-light", "green"))
+  likert = brand_color(c("rust", "rust_light", "sand", "green_light", "green"))
 )
 
-# Names that stand for another palette, kept so older code still runs.
-palette_aliases <- c(sequential = "seq_purple")
-
-palette_names <- c(names(maison_palettes), names(palette_aliases))
+palette_names <- names(maison_palettes)
 
 # Palettes that never ramp: unordered groups need clearly different colors.
 categorical_palettes <- c("categorical", "categorical_dark")
@@ -42,8 +45,7 @@ diverging_centers <- c(diverging = 3, diverging_green = 3, quiet = 3)
 
 resolve_palette <- function(palette, values = palette_names, arg = rlang::caller_arg(palette),
                             call = rlang::caller_env()) {
-  palette <- rlang::arg_match(palette, values, error_arg = arg, error_call = call)
-  if (palette %in% names(palette_aliases)) palette_aliases[[palette]] else palette
+  rlang::arg_match(palette, values, error_arg = arg, error_call = call)
 }
 
 palette_anchors <- function(palette) maison_palettes[[palette]]
@@ -57,14 +59,13 @@ palette_anchors <- function(palette) maison_palettes[[palette]]
 #' | Palette | Colors | Other lengths |
 #' | --- | --- | --- |
 #' | `"categorical"` | plum, honey, cobalt, leaf, rust, berry, mauve, charcoal | the first `n`, in order; more than eight is an error |
-#' | `"categorical_dark"` | honey, leaf, rust, mauve | the first `n`; more than four is an error |
-#' | `"seq_purple"`, `"seq_neutral"`, `"seq_gray"`, `"seq_red"`, `"seq_honey"`, `"seq_green"`, `"seq_rust"`, `"seq_cobalt"` | seven steps from warm-white to the named color | ramped |
-#' | `"sequential"` | an alias for `"seq_purple"` | |
-#' | `"diverging"` | charcoal, plum, warm-white, red | ramped |
+#' | `"categorical_dark"` | honey, lilac, leaf, rust, light blue, mauve | the first `n`; more than six is an error |
+#' | `"seq_purple"`, `"seq_neutral"`, `"seq_gray"`, `"seq_red"`, `"seq_honey"`, `"seq_green"`, `"seq_rust"`, `"seq_cobalt"` | seven steps from warm_white to the named color | ramped |
+#' | `"diverging"` | charcoal, plum, warm_white, red | ramped |
 #' | `"diverging_green"` | plum to green, five steps | ramped |
-#' | `"quiet"` | muted purple to muted sage around warm-white, five steps | ramped |
+#' | `"quiet"` | muted purple to muted sage around warm_white, five steps | ramped |
 #' | `"quiet_purple"`, `"quiet_sage"` | five steps, dark to light | ramped |
-#' | `"likert"` | rust, rust-light, sand, green-light, green | ramped; an odd `n` centers on sand |
+#' | `"likert"` | rust, rust_light, sand, green_light, green | ramped; an odd `n` centers on sand |
 #'
 #' @section Categorical palettes:
 #' The categorical palettes never ramp: unordered groups need colors that are
@@ -73,10 +74,12 @@ palette_anchors <- function(palette) maison_palettes[[palette]]
 #' [maison_highlight()].
 #'
 #' `"categorical_dark"` is for charcoal backgrounds, and
-#' `theme_maison(dark = TRUE)` uses it. It keeps the categorical colors with
-#' at least 3:1 contrast against charcoal, highest contrast first. Only four
-#' qualify: plum and charcoal vanish on charcoal, and cobalt and berry fall
-#' just short.
+#' `theme_maison(dark = TRUE)` uses it. Every color has at least 3:1 contrast
+#' against charcoal, and they run from the highest contrast to the lowest.
+#' Four are categorical colors: honey, leaf, rust and mauve. Plum and charcoal
+#' vanish on charcoal, and cobalt and berry fall just short, so blue and
+#' purple come from lighter steps of maison's own ramps: `#5884AC` from
+#' `"seq_cobalt"` and lilac `#A99AAF` from `"quiet_purple"`.
 #'
 #' @section Sequential ramps:
 #' Seven of the `seq_*` ramps are hand-tuned. `"seq_cobalt"` is generated to
@@ -111,7 +114,7 @@ maison_pal <- function(palette = "categorical", reverse = FALSE) {
       if (n > length(anchors)) {
         cli::cli_abort(c(
           "The {palette} palette has {length(anchors)} colors, but {n} were requested.",
-          i = "Combine or highlight groups (see {.fn maison_highlight}), or use a ramped palette such as {.code maison_pal(\"sequential\")}."
+          i = "Combine or highlight groups (see {.fn maison_highlight}), or use a ramped palette such as {.code maison_pal(\"seq_purple\")}."
         ))
       }
       anchors[seq_len(n)]

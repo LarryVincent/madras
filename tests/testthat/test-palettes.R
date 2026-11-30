@@ -1,16 +1,5 @@
 categorical <- c("plum", "honey", "cobalt", "leaf", "rust", "berry", "mauve", "charcoal")
 
-# WCAG contrast ratio between two colors.
-contrast <- function(a, b) {
-  luminance <- function(hex) {
-    v <- grDevices::col2rgb(hex)[, 1] / 255
-    v <- ifelse(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055)^2.4)
-    sum(v * c(0.2126, 0.7152, 0.0722))
-  }
-  l <- sort(c(luminance(a), luminance(b)), decreasing = TRUE)
-  (l[1] + 0.05) / (l[2] + 0.05)
-}
-
 test_that("maison_pal() returns a function of n", {
   pal <- maison_pal("categorical")
   expect_type(pal, "closure")
@@ -29,16 +18,26 @@ test_that("the categorical palette is the eight colors, in order, without red", 
   expect_error(maison_pal("categorical")(9), "categorical palette has 8 colors, but 9 were requested")
 })
 
-test_that("categorical_dark keeps the colors that reach 3:1 on charcoal, by contrast", {
-  charcoal <- maison_colors[["charcoal"]]
-  ratios <- vapply(maison_colors[categorical], contrast, numeric(1), b = charcoal)
-  passing <- names(sort(ratios[ratios >= 3], decreasing = TRUE))
-  expect_equal(passing, c("honey", "leaf", "rust", "mauve"))
-  expect_equal(maison_pal("categorical_dark")(4), unname(maison_colors[passing]))
-  expect_equal(maison_pal("categorical_dark")(2), unname(maison_colors[c("honey", "leaf")]))
+test_that("categorical_dark is six colors that reach 3:1 on charcoal, by contrast", {
+  dark <- maison_pal("categorical_dark")(6)
+  expect_equal(dark, c("#DBA940", "#A99AAF", "#609B71", "#D4663A", "#5884AC", "#7A6880"))
+  ratios <- contrast_ratio(dark, maison_colors[["charcoal"]])
+  expect_true(all(ratios >= 3))
+  expect_equal(round(ratios, 2), c(7.51, 6.10, 4.94, 4.43, 4.09, 3.17))
+  expect_false(is.unsorted(rev(ratios)))
+
+  # the categorical colors that pass are all there; the two extras are steps
+  # of existing ramps
+  passing <- contrast_ratio(maison_colors[categorical], maison_colors[["charcoal"]]) >= 3
+  expect_equal(categorical[passing], c("honey", "leaf", "rust", "mauve"))
+  expect_true(all(maison_colors[categorical[passing]] %in% dark))
+  expect_equal(dark[2], maison_pal("quiet_purple")(5)[4])
+  expect_equal(dark[5], maison_pal("seq_cobalt")(7)[6])
+
+  expect_equal(maison_pal("categorical_dark")(2), c("#DBA940", "#A99AAF"))
   expect_error(
-    maison_pal("categorical_dark")(5),
-    "categorical_dark palette has 4 colors, but 5 were requested"
+    maison_pal("categorical_dark")(7),
+    "categorical_dark palette has 6 colors, but 7 were requested"
   )
 })
 
@@ -57,24 +56,24 @@ test_that("the sequential ramps are the hand-tuned steps, copied exactly", {
   }
 })
 
-test_that("seq_cobalt runs from warm-white to cobalt, darker at every step", {
+test_that("seq_cobalt runs from warm_white to cobalt, darker at every step", {
   cobalt <- maison_pal("seq_cobalt")(7)
-  expect_equal(cobalt[c(1, 7)], unname(maison_colors[c("warm-white", "cobalt")]))
+  expect_equal(cobalt[c(1, 7)], unname(maison_colors[c("warm_white", "cobalt")]))
   lightness <- grDevices::convertColor(t(grDevices::col2rgb(cobalt)) / 255, "sRGB", "Lab")[, 1]
   expect_true(all(diff(lightness) < 0))
-  # like the hand-tuned ramps, the steps lengthen away from warm-white
+  # like the hand-tuned ramps, the steps lengthen away from warm_white
   expect_lt(abs(diff(lightness))[1], abs(diff(lightness))[3])
 })
 
-test_that("sequential is an alias for seq_purple", {
-  expect_equal(maison_pal("sequential")(7), maison_pal("seq_purple")(7))
-  expect_equal(maison_pal("sequential")(4), maison_pal("seq_purple")(4))
+test_that("the old sequential alias is gone", {
+  expect_error(maison_pal("sequential"), "must be one of")
+  expect_false("sequential" %in% palette_names)
 })
 
 test_that("the diverging, quiet and likert palettes return their colors", {
   expect_equal(
     maison_pal("diverging")(4),
-    unname(maison_colors[c("charcoal", "plum", "warm-white", "red")])
+    unname(maison_colors[c("charcoal", "plum", "warm_white", "red")])
   )
   expect_equal(
     maison_pal("diverging_green")(5),
@@ -91,14 +90,14 @@ test_that("the diverging, quiet and likert palettes return their colors", {
   )
   expect_equal(
     maison_pal("likert")(5),
-    unname(maison_colors[c("rust", "rust-light", "sand", "green-light", "green")])
+    unname(maison_colors[c("rust", "rust_light", "sand", "green_light", "green")])
   )
 })
 
 test_that("the other palettes ramp to any length", {
-  seq9 <- maison_pal("sequential")(9)
+  seq9 <- maison_pal("seq_purple")(9)
   expect_length(seq9, 9)
-  expect_equal(seq9[c(1, 9)], unname(maison_colors[c("warm-white", "plum")]))
+  expect_equal(seq9[c(1, 9)], unname(maison_colors[c("warm_white", "plum")]))
   expect_length(maison_pal("diverging")(11), 11)
   expect_length(maison_pal("quiet_sage")(3), 3)
   expect_false(anyNA(maison_pal("likert")(11)))
@@ -113,8 +112,8 @@ test_that("an odd likert count centers on sand; an even one has no sand", {
   expect_equal(maison_pal("likert")(2), unname(maison_colors[c("rust", "green")]))
 })
 
-test_that("an odd quiet count centers on warm-white", {
-  white <- maison_colors[["warm-white"]]
+test_that("an odd quiet count centers on warm_white", {
+  white <- maison_colors[["warm_white"]]
   for (n in c(3, 5, 7, 9, 11)) {
     expect_equal(maison_pal("quiet")(n)[(n + 1) / 2], white)
   }

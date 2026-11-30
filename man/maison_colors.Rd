@@ -4,15 +4,15 @@
 \alias{maison_colors}
 \title{maison brand colors}
 \format{
-A named character vector of 16 hex codes.
+A named character vector of 18 hex codes.
 }
 \usage{
 maison_colors
 }
 \description{
-The house palette: Twill's \verb{_brand.yml} colors, plus the four added in
-maison 0.2.0. Charts and tables take every color from here, so no report
-hard-codes a hex value.
+The house palette: Twill's \verb{_brand.yml} colors, the four added in maison
+0.2.0 and two extras added in 0.3.0. Charts and tables take every color
+from here, so no report hard-codes a hex value.
 }
 \details{
 \tabular{ll}{
@@ -24,9 +24,10 @@ hard-codes a hex value.
    \code{honey} \tab second categorical color \cr
    \code{cobalt}, \code{leaf}, \code{berry} \tab categorical colors \cr
    \code{olive} \tab context color for highlight charts: \code{maison_highlight(base = "olive")} \cr
-   \code{warm-white} \tab slide and plot background \cr
+   \code{warm_white} \tab slide and plot background \cr
    \code{ink} \tab body text and titles \cr
-   \code{rust}, \code{rust-light}, \code{sand}, \code{green-light}, \code{green} \tab the five Likert steps, disagree to agree. Rust is also a categorical color \cr
+   \code{rust}, \code{rust_light}, \code{sand}, \code{green_light}, \code{green} \tab the five Likert steps, disagree to agree. Rust is also a categorical color \cr
+   \code{indigo}, \code{petrol} \tab extras for one-off use, such as a single annotation or a second highlight. Not in any palette, so no chart uses them unless asked \cr
 }
 }
 \examples{
