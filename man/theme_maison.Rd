@@ -49,7 +49,7 @@ means \code{"XY"} and \code{FALSE} means none.}
 \item{axis}{Which axis lines to draw: \code{TRUE}, \code{FALSE}, or \code{"x"}, \code{"y"} or
 \code{"xy"}.}
 
-\item{dark}{\code{TRUE} draws on charcoal with warm-white text, for charts on
+\item{dark}{\code{TRUE} draws on charcoal with warm_white text, for charts on
 dark slides.}
 
 \item{void}{\code{TRUE} removes the axes, axis text, axis titles and grid lines,
@@ -60,10 +60,10 @@ the house type scale.}
 \code{"bottom"}, \code{"left"}, \code{"right"}, \code{"inside"} or \code{"none"}. The legend is
 set flush left with the plot edge, like the title, and has no title.}
 
-\item{background}{The background color. \code{NULL} (the default) is warm-white,
+\item{background}{The background color. \code{NULL} (the default) is warm_white,
 or charcoal when \code{dark = TRUE}. \code{"transparent"} makes the plot, panel and
 legend backgrounds transparent. Any other color is used as given.
-Text stays ink, or warm-white when \code{dark = TRUE}.}
+Text stays ink, or warm_white when \code{dark = TRUE}.}
 
 \item{fallback}{What to do when \code{base_family} is not available. \code{TRUE}
 (the default) draws in \code{"sans"} instead; \code{FALSE} keeps \code{base_family}.
@@ -133,7 +133,7 @@ palettes to them, so Likert charts need \code{\link[=scale_fill_maison_likert]{s
 }
 
 
-With \code{dark = TRUE}, plum becomes mauve and the text color is warm-white.
+With \code{dark = TRUE}, plum becomes mauve and the text color is warm_white.
 
 Four things a theme cannot set, so they stay arguments:
 \itemize{
@@ -181,15 +181,15 @@ default font at their own size. Pass the house values to the layer:
 )
 }\if{html}{\out{</div>}}
 
-For \code{geom_label_repel()} add \code{fill = maison_colors[["warm-white"]]}. On a
-dark chart swap ink for warm-white and warm-white for charcoal.
+For \code{geom_label_repel()} add \code{fill = maison_colors[["warm_white"]]}. On a
+dark chart swap ink for warm_white and warm_white for charcoal.
 }
 
 \section{patchwork}{
 
 A patchwork's own title, subtitle and caption, set with
 \code{patchwork::plot_annotation()}, take their style from the session's default
-theme, not from the themes of the plots inside. After \code{\link[=use_maison]{use_maison()}} they
+theme, not from the themes of the plots inside. After \code{\link[=set_maison]{set_maison()}} they
 match with no further code. Otherwise pass the theme to the annotation,
 and to every panel with \code{&}:
 
@@ -229,7 +229,7 @@ when it sits on or near the end of the axis, as with \code{expand = c(0, 0)},
 wide labels such as \code{"100\%"}, or a narrow chart. Give that chart some room:
 \code{theme_maison(plot_margin = ggplot2::margin(r = 12))}.
 
-The background is warm-white, or charcoal with \code{dark = TRUE}.
+The background is warm_white, or charcoal with \code{dark = TRUE}.
 \code{background = "transparent"} removes it, so the chart sits on any slide
 color; the device must support transparency, as \code{ragg::agg_png()} does with
 \code{background = "transparent"} (in knitr, \code{dev.args = list(bg = "transparent")}).
@@ -267,5 +267,5 @@ ggplot(mpg, aes(x = 2, fill = drv)) +
   theme_maison(base_family = "sans", void = TRUE)
 }
 \seealso{
-\code{\link[=use_maison]{use_maison()}} to make this the default for a document.
+\code{\link[=set_maison]{set_maison()}} to make this the default for a document.
 }

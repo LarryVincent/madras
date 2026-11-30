@@ -30,7 +30,7 @@
 #' | `geom_segment()`, `geom_curve()` | plum, like `geom_line()`, so dumbbells match line charts |
 #' | `geom_tile()` | plum, like bars, when `fill` is not mapped |
 #'
-#' With `dark = TRUE`, plum becomes mauve and the text color is warm-white.
+#' With `dark = TRUE`, plum becomes mauve and the text color is warm_white.
 #'
 #' Four things a theme cannot set, so they stay arguments:
 #' * **Boxplot outliers** are a layer parameter: `geom_boxplot(outliers =
@@ -75,13 +75,13 @@
 #' )
 #' ```
 #'
-#' For `geom_label_repel()` add `fill = maison_colors[["warm-white"]]`. On a
-#' dark chart swap ink for warm-white and warm-white for charcoal.
+#' For `geom_label_repel()` add `fill = maison_colors[["warm_white"]]`. On a
+#' dark chart swap ink for warm_white and warm_white for charcoal.
 #'
 #' @section patchwork:
 #' A patchwork's own title, subtitle and caption, set with
 #' `patchwork::plot_annotation()`, take their style from the session's default
-#' theme, not from the themes of the plots inside. After [use_maison()] they
+#' theme, not from the themes of the plots inside. After [set_maison()] they
 #' match with no further code. Otherwise pass the theme to the annotation,
 #' and to every panel with `&`:
 #'
@@ -116,7 +116,7 @@
 #' wide labels such as `"100%"`, or a narrow chart. Give that chart some room:
 #' `theme_maison(plot_margin = ggplot2::margin(r = 12))`.
 #'
-#' The background is warm-white, or charcoal with `dark = TRUE`.
+#' The background is warm_white, or charcoal with `dark = TRUE`.
 #' `background = "transparent"` removes it, so the chart sits on any slide
 #' color; the device must support transparency, as `ragg::agg_png()` does with
 #' `background = "transparent"` (in knitr, `dev.args = list(bg =
@@ -134,17 +134,17 @@
 #' @param fallback What to do when `base_family` is not available. `TRUE`
 #'   (the default) draws in `"sans"` instead; `FALSE` keeps `base_family`.
 #'   Either way there is one warning per session.
-#' @param background The background color. `NULL` (the default) is warm-white,
+#' @param background The background color. `NULL` (the default) is warm_white,
 #'   or charcoal when `dark = TRUE`. `"transparent"` makes the plot, panel and
 #'   legend backgrounds transparent. Any other color is used as given.
-#'   Text stays ink, or warm-white when `dark = TRUE`.
+#'   Text stays ink, or warm_white when `dark = TRUE`.
 #' @param base_size Base font size in points; axis text is drawn at this size.
 #' @param grid Which grid lines to draw: `"X"` and `"Y"` for major lines, `"x"`
 #'   and `"y"` for minor lines, in any combination, or `""` for none. `TRUE`
 #'   means `"XY"` and `FALSE` means none.
 #' @param axis Which axis lines to draw: `TRUE`, `FALSE`, or `"x"`, `"y"` or
 #'   `"xy"`.
-#' @param dark `TRUE` draws on charcoal with warm-white text, for charts on
+#' @param dark `TRUE` draws on charcoal with warm_white text, for charts on
 #'   dark slides.
 #' @param void `TRUE` removes the axes, axis text, axis titles and grid lines,
 #'   for donuts and other axis-free charts. Titles, legend and caption keep
@@ -167,7 +167,7 @@
 #' @param plot_margin Margin around the whole plot. None by default.
 #' @param panel_spacing Space between facet panels.
 #' @return A complete ggplot2 theme.
-#' @seealso [use_maison()] to make this the default for a document.
+#' @seealso [set_maison()] to make this the default for a document.
 #' @examples
 #' library(ggplot2)
 #' p <- ggplot(mpg, aes(class, fill = drv)) +
@@ -268,7 +268,7 @@ theme_maison <- function(base_family = "Hanken Grotesk",
     colour = reference_col, linewidth = 0.3, linetype = "dashed"
   )
   interval <- ggplot2::element_geom(colour = on$text, linewidth = 0.3)
-  sequential <- scales::pal_gradient_n(palette_anchors("seq_purple"))
+  seq_purple <- scales::pal_gradient_n(palette_anchors("seq_purple"))
   categorical <- maison_pal(if (dark) "categorical_dark" else "categorical")
 
   ggplot2::theme_minimal(
@@ -366,8 +366,8 @@ theme_maison <- function(base_family = "Hanken Grotesk",
 
       palette.fill.discrete = categorical,
       palette.colour.discrete = categorical,
-      palette.fill.continuous = sequential,
-      palette.colour.continuous = sequential
+      palette.fill.continuous = seq_purple,
+      palette.colour.continuous = seq_purple
     ) +
     if (void) {
       ggplot2::theme(

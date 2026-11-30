@@ -2,8 +2,8 @@ test_that("maison_colors is Twill's palette plus the 0.2.0 colors and the 0.3.0 
   expect_named(
     maison_colors,
     c(
-      "charcoal", "plum", "mauve", "red", "honey", "warm-white", "ink",
-      "rust", "rust-light", "sand", "green-light", "green",
+      "charcoal", "plum", "mauve", "red", "honey", "warm_white", "ink",
+      "rust", "rust_light", "sand", "green_light", "green",
       "cobalt", "leaf", "berry", "olive", "indigo", "petrol"
     )
   )
@@ -17,8 +17,8 @@ test_that("maison_colors is Twill's palette plus the 0.2.0 colors and the 0.3.0 
   # the brand red is unchanged
   expect_equal(maison_colors[["red"]], "#C0292D")
   expect_equal(maison_colors[["plum"]], "#463752")
-  expect_equal(maison_colors[["warm-white"]], "#FAF9F7")
-  expect_equal(maison_colors[["green-light"]], "#7DAA8A")
+  expect_equal(maison_colors[["warm_white"]], "#FAF9F7")
+  expect_equal(maison_colors[["green_light"]], "#7DAA8A")
   expect_match(maison_colors, "^#[0-9A-F]{6}$")
 })
 
@@ -35,9 +35,9 @@ test_that("contrast_ratio() is the WCAG ratio, vectorized", {
   expect_equal(round(contrast_ratio(c("#246A9B", "#9E4B6C"), "#251E2B"), 2), c(2.78, 2.83))
 })
 
-test_that("maison_label_color() returns ink on light fills and warm-white on dark ones", {
+test_that("maison_label_color() returns ink on light fills and warm_white on dark ones", {
   ink <- maison_colors[["ink"]]
-  white <- maison_colors[["warm-white"]]
+  white <- maison_colors[["warm_white"]]
   expect_equal(maison_label_color("#FAF9F7"), ink)
   expect_equal(maison_label_color("#251E2B"), white)
   expect_equal(maison_label_color(c("white", "black")), c(ink, white))

@@ -5,8 +5,17 @@
 * `register_maison_fonts()` is now `find_maison_fonts()`. It reports which
   fonts the session can use and never registered anything, so the old name
   misled. There is no alias.
-* `use_maison()` takes `base_family`, not `family`, to match
-  `theme_maison()`.
+* `use_maison()` is now `set_maison()`. It sets session state, like
+  `ggplot2::theme_set()`; the `use_` prefix is kept for functions that write
+  files. It takes `base_family`, not `family`, to match `theme_maison()`.
+* Three color names use underscores, like the palette names: `warm_white`,
+  `rust_light` and `green_light` were `warm-white`, `rust-light` and
+  `green-light`.
+* `palette` is the first argument of every scale.
+  `scale_*_maison_div()` was `(midpoint, reverse, palette)` and
+  `scale_fill_maison_likert()` was `(reverse, drop, palette)`; calls that
+  passed those by position need names.
+* The `"sequential"` palette alias is gone. Use `"seq_purple"`.
 * `categorical_dark` has six colors, not four, in a new order: honey, lilac
   `#A99AAF`, leaf, rust, light blue `#5884AC`, mauve. The second color of a
   dark chart was leaf and is now lilac, so dark charts with two or more

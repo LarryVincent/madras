@@ -76,7 +76,7 @@ font_guidance <- function(family) {
 #' `systemfonts::get_from_google_fonts()` downloads to `~/fonts` by default.
 #'
 #' Fonts are resolved per R session, and `quarto render` starts a new session
-#' for each document, so call [use_maison()] (which calls
+#' for each document, so call [set_maison()] (which calls
 #' `find_maison_fonts()`) in each document's setup chunk. To see the fonts
 #' in rendered figures, use a systemfonts-aware device such as
 #' `ragg::agg_png()` (`dev: ragg_png` in knitr).

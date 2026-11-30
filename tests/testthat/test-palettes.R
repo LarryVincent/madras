@@ -56,24 +56,24 @@ test_that("the sequential ramps are the hand-tuned steps, copied exactly", {
   }
 })
 
-test_that("seq_cobalt runs from warm-white to cobalt, darker at every step", {
+test_that("seq_cobalt runs from warm_white to cobalt, darker at every step", {
   cobalt <- maison_pal("seq_cobalt")(7)
-  expect_equal(cobalt[c(1, 7)], unname(maison_colors[c("warm-white", "cobalt")]))
+  expect_equal(cobalt[c(1, 7)], unname(maison_colors[c("warm_white", "cobalt")]))
   lightness <- grDevices::convertColor(t(grDevices::col2rgb(cobalt)) / 255, "sRGB", "Lab")[, 1]
   expect_true(all(diff(lightness) < 0))
-  # like the hand-tuned ramps, the steps lengthen away from warm-white
+  # like the hand-tuned ramps, the steps lengthen away from warm_white
   expect_lt(abs(diff(lightness))[1], abs(diff(lightness))[3])
 })
 
-test_that("sequential is an alias for seq_purple", {
-  expect_equal(maison_pal("sequential")(7), maison_pal("seq_purple")(7))
-  expect_equal(maison_pal("sequential")(4), maison_pal("seq_purple")(4))
+test_that("the old sequential alias is gone", {
+  expect_error(maison_pal("sequential"), "must be one of")
+  expect_false("sequential" %in% palette_names)
 })
 
 test_that("the diverging, quiet and likert palettes return their colors", {
   expect_equal(
     maison_pal("diverging")(4),
-    unname(maison_colors[c("charcoal", "plum", "warm-white", "red")])
+    unname(maison_colors[c("charcoal", "plum", "warm_white", "red")])
   )
   expect_equal(
     maison_pal("diverging_green")(5),
@@ -90,14 +90,14 @@ test_that("the diverging, quiet and likert palettes return their colors", {
   )
   expect_equal(
     maison_pal("likert")(5),
-    unname(maison_colors[c("rust", "rust-light", "sand", "green-light", "green")])
+    unname(maison_colors[c("rust", "rust_light", "sand", "green_light", "green")])
   )
 })
 
 test_that("the other palettes ramp to any length", {
-  seq9 <- maison_pal("sequential")(9)
+  seq9 <- maison_pal("seq_purple")(9)
   expect_length(seq9, 9)
-  expect_equal(seq9[c(1, 9)], unname(maison_colors[c("warm-white", "plum")]))
+  expect_equal(seq9[c(1, 9)], unname(maison_colors[c("warm_white", "plum")]))
   expect_length(maison_pal("diverging")(11), 11)
   expect_length(maison_pal("quiet_sage")(3), 3)
   expect_false(anyNA(maison_pal("likert")(11)))
@@ -112,8 +112,8 @@ test_that("an odd likert count centers on sand; an even one has no sand", {
   expect_equal(maison_pal("likert")(2), unname(maison_colors[c("rust", "green")]))
 })
 
-test_that("an odd quiet count centers on warm-white", {
-  white <- maison_colors[["warm-white"]]
+test_that("an odd quiet count centers on warm_white", {
+  white <- maison_colors[["warm_white"]]
   for (n in c(3, 5, 7, 9, 11)) {
     expect_equal(maison_pal("quiet")(n)[(n + 1) / 2], white)
   }

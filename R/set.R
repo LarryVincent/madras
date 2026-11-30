@@ -1,4 +1,4 @@
-#' Use maison for a document
+#' Set up maison for a document
 #'
 #' One call in a document's setup chunk: checks the fonts, makes
 #' [theme_maison()] the default ggplot2 theme and [theme_maison_tt()] the
@@ -6,7 +6,7 @@
 #' style with no further calls.
 #'
 #' @details
-#' `use_maison()` sets exactly two pieces of session state: the default
+#' `set_maison()` sets exactly two pieces of session state: the default
 #' ggplot2 theme, with [ggplot2::theme_set()], and the `tinytable_tt_theme`
 #' option. It never calls `update_geom_defaults()` or sets `ggplot2.*`
 #' options; geom defaults and palettes travel inside the theme.
@@ -26,7 +26,7 @@
 #'   call can be undone with `ggplot2::theme_set(old$theme)` and
 #'   `options(old$options)`.
 #' @examples
-#' old <- use_maison(base_family = "sans")
+#' old <- set_maison(base_family = "sans")
 #'
 #' library(ggplot2)
 #' ggplot(mpg, aes(class, fill = drv)) + geom_bar()
@@ -36,7 +36,7 @@
 #' theme_set(old$theme)
 #' options(old$options)
 #' @export
-use_maison <- function(base_family = "Hanken Grotesk", dark = FALSE, background = NULL, fallback = TRUE) {
+set_maison <- function(base_family = "Hanken Grotesk", dark = FALSE, background = NULL, fallback = TRUE) {
   if (!rlang::is_string(base_family)) {
     cli::cli_abort("{.arg base_family} must be a single font family name.")
   }

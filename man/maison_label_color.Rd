@@ -14,7 +14,7 @@ A character vector of hex codes, the same length as \code{fill}.
 }
 \description{
 For labels drawn inside bars, tiles or other filled shapes: returns ink
-for a light fill and warm-white for a dark one, whichever has the higher
+for a light fill and warm_white for a dark one, whichever has the higher
 WCAG contrast ratio against that fill. It is vectorized, so it works on a
 whole column of fills.
 }

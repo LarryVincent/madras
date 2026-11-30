@@ -1,10 +1,10 @@
 library(ggplot2)
 
-test_that("theme_maison() is a complete theme on warm-white", {
+test_that("theme_maison() is a complete theme on warm_white", {
   th <- test_theme()
   expect_true(is_theme(th))
   expect_true(isTRUE(attr(th, "complete")) || isTRUE(th@complete))
-  expect_equal(th$plot.background@fill, maison_colors[["warm-white"]])
+  expect_equal(th$plot.background@fill, maison_colors[["warm_white"]])
   expect_equal(th$text@colour, maison_colors[["ink"]])
   expect_equal(th$text@family, "sans")
   expect_equal(formals(theme_maison)$base_family, "Hanken Grotesk")
@@ -94,11 +94,11 @@ test_that("the house legend is on top, flush left with the plot, and untitled", 
 test_that("dark swaps the surface and keeps data colors readable", {
   th <- test_theme(dark = TRUE)
   expect_equal(th$plot.background@fill, maison_colors[["charcoal"]])
-  expect_equal(th$text@colour, maison_colors[["warm-white"]])
-  expect_equal(calc_element("axis.text.x", th)@colour, maison_colors[["warm-white"]])
+  expect_equal(th$text@colour, maison_colors[["warm_white"]])
+  expect_equal(calc_element("axis.text.x", th)@colour, maison_colors[["warm_white"]])
   p <- ggplot(bars, aes(x, y, label = y)) + geom_col() + geom_text() + th
   expect_equal(resolved(p, 1)$fill, maison_colors[["mauve"]])
-  expect_equal(resolved(p, 2)$colour, maison_colors[["warm-white"]])
+  expect_equal(resolved(p, 2)$colour, maison_colors[["warm_white"]])
   expect_error(test_theme(dark = "yes"), "`TRUE` or `FALSE`")
 })
 
@@ -116,7 +116,7 @@ test_that("dark uses the categorical_dark palette", {
 test_that("background is the surface color by default", {
   expect_null(formals(theme_maison)$background)
   light <- test_theme()
-  expect_equal(light$plot.background@fill, maison_colors[["warm-white"]])
+  expect_equal(light$plot.background@fill, maison_colors[["warm_white"]])
   expect_s3_class(light$panel.background, "ggplot2::element_blank")
   expect_s3_class(light$legend.background, "ggplot2::element_blank")
   expect_equal(test_theme(dark = TRUE)$plot.background@fill, maison_colors[["charcoal"]])
@@ -138,7 +138,7 @@ test_that("background = 'transparent' clears the plot, panel and legend", {
   )
   dark <- test_theme(background = "transparent", dark = TRUE)
   expect_equal(dark$plot.background@fill, "transparent")
-  expect_equal(dark$text@colour, maison_colors[["warm-white"]])
+  expect_equal(dark$text@colour, maison_colors[["warm_white"]])
 
   label <- ggplot(bars, aes(x, y, label = y)) + geom_label() + th
   expect_equal(resolved(label)$fill, "transparent")
@@ -222,7 +222,7 @@ test_that("geom defaults come from the theme", {
 
   label <- resolved(p, 3)
   expect_equal(label$colour, maison_colors[["ink"]])
-  expect_equal(label$fill, maison_colors[["warm-white"]])
+  expect_equal(label$fill, maison_colors[["warm_white"]])
   expect_equal(label$family, "sans")
 
   expect_equal(resolved(p, 4)$colour, maison_colors[["plum"]])
@@ -243,7 +243,7 @@ test_that("default palettes come from the theme, with no scale call", {
   continuous <- ggplot(bars, aes(x, y, fill = y)) + geom_col() + test_theme()
   expect_equal(
     resolved(continuous)$fill[1:2],
-    unname(maison_colors[c("warm-white", "plum")])
+    unname(maison_colors[c("warm_white", "plum")])
   )
 
   nine <- data.frame(x = letters[1:9], y = 1:9)
@@ -270,7 +270,7 @@ test_that("building a maison plot leaves a later unthemed plot unchanged", {
     geom_col() + geom_text() + geom_label() + geom_point() +
     test_theme()
   ggplot_build(themed)
-  ggplot_gtable(ggplot_build(themed + scale_fill_maison_d("sequential")))
+  ggplot_gtable(ggplot_build(themed + scale_fill_maison_d("seq_purple")))
   ggplot_build(ggplot(likert, aes(share, item, fill = answer)) + geom_col() +
     scale_fill_maison_likert() + test_theme(dark = TRUE))
 
@@ -287,7 +287,7 @@ intervals <- data.frame(x = c("a", "b"), y = c(3, 5), lo = c(2, 4), hi = c(4, 6)
 
 test_that("reference lines are thin, dashed and quieter than the data", {
   ink <- maison_colors[["ink"]]
-  paper <- maison_colors[["warm-white"]]
+  paper <- maison_colors[["warm_white"]]
   for (layer in list(geom_hline(yintercept = 1), geom_vline(xintercept = 1), geom_abline())) {
     line <- drawn(layer)
     expect_equal(line$linetype, "dashed")
@@ -303,7 +303,7 @@ test_that("reference lines are thin, dashed and quieter than the data", {
 })
 
 test_that("shaded periods are a light neutral fill with no outline", {
-  paper <- maison_colors[["warm-white"]]
+  paper <- maison_colors[["warm_white"]]
   for (layer in list(
     annotate("rect", xmin = 1, xmax = 2, ymin = -Inf, ymax = Inf),
     geom_rect(aes(xmin = 1, xmax = 2, ymin = lo, ymax = hi))
@@ -323,7 +323,7 @@ test_that("boxplots have a light fill and a hairline outline", {
   expect_equal(box$colour, maison_colors[["ink"]])
   expect_equal(box$linewidth, 0.25)
   expect_gt(contrast_ratio(box$fill, maison_colors[["plum"]]), 5)
-  expect_lt(contrast_ratio(box$fill, maison_colors[["warm-white"]]), 1.6)
+  expect_lt(contrast_ratio(box$fill, maison_colors[["warm_white"]]), 1.6)
 })
 
 test_that("intervals are thin and in the text color", {
@@ -360,7 +360,7 @@ test_that("smooths are a text-colored line over a light band", {
   smooth <- drawn(geom_smooth(method = "lm", formula = y ~ x), data = series)
   expect_equal(smooth$colour, maison_colors[["ink"]])
   expect_equal(smooth$alpha, 0.4)
-  expect_lt(contrast_ratio(smooth$fill, maison_colors[["warm-white"]]), 4)
+  expect_lt(contrast_ratio(smooth$fill, maison_colors[["warm_white"]]), 4)
 })
 
 test_that("segments match lines, so dumbbells match line charts", {
@@ -372,7 +372,7 @@ test_that("segments match lines, so dumbbells match line charts", {
 
 test_that("the chart-type defaults follow dark", {
   dark <- test_theme(dark = TRUE)
-  white <- maison_colors[["warm-white"]]
+  white <- maison_colors[["warm_white"]]
   charcoal <- maison_colors[["charcoal"]]
   mauve <- maison_colors[["mauve"]]
   expect_equal(drawn(geom_errorbar(aes(ymin = lo, ymax = hi)), dark)$colour, white)
@@ -416,7 +416,7 @@ test_that("maison_label_color() works on scaled fills inside aes()", {
   # plum, honey, cobalt
   expect_equal(
     layer_data(p, 2)$colour,
-    unname(maison_colors[c("warm-white", "ink", "warm-white")])
+    unname(maison_colors[c("warm_white", "ink", "warm_white")])
   )
 })
 
@@ -437,6 +437,6 @@ test_that("a patchwork annotation takes the theme passed with &", {
   combined <- (p | p) + patchwork::plot_annotation(title = "Both") & test_theme()
   annotation <- combined$patches$annotation$theme
   expect_equal(calc_element("plot.title", annotation)@size, 18)
-  expect_equal(annotation$plot.background@fill, maison_colors[["warm-white"]])
-  expect_equal(combined$patches$plots[[1]]$theme$plot.background@fill, maison_colors[["warm-white"]])
+  expect_equal(annotation$plot.background@fill, maison_colors[["warm_white"]])
+  expect_equal(combined$patches$plots[[1]]$theme$plot.background@fill, maison_colors[["warm_white"]])
 })

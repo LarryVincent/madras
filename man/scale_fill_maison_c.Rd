@@ -6,16 +6,15 @@
 \alias{scale_color_maison_c}
 \title{Continuous maison scales}
 \usage{
-scale_fill_maison_c(palette = "sequential", reverse = FALSE, ...)
+scale_fill_maison_c(palette = "seq_purple", reverse = FALSE, ...)
 
-scale_colour_maison_c(palette = "sequential", reverse = FALSE, ...)
+scale_colour_maison_c(palette = "seq_purple", reverse = FALSE, ...)
 
-scale_color_maison_c(palette = "sequential", reverse = FALSE, ...)
+scale_color_maison_c(palette = "seq_purple", reverse = FALSE, ...)
 }
 \arguments{
-\item{palette}{A palette name; see \code{\link[=maison_pal]{maison_pal()}}. The default
-\code{"sequential"} is an alias for \code{"seq_purple"}. For a scale centered on a
-midpoint, use \code{\link[=scale_fill_maison_div]{scale_fill_maison_div()}}.}
+\item{palette}{A palette name; see \code{\link[=maison_pal]{maison_pal()}}. For a scale centered on
+a midpoint, use \code{\link[=scale_fill_maison_div]{scale_fill_maison_div()}}.}
 
 \item{reverse}{\code{TRUE} flips the order of the colors.}
 

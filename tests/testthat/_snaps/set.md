@@ -1,16 +1,16 @@
-# use_maison() warns about options that override theme palettes
+# set_maison() warns about options that override theme palettes
 
     Code
-      invisible(use_maison(base_family = "sans"))
+      invisible(set_maison(base_family = "sans"))
     Condition
       Warning:
       The options `ggplot2.continuous.colour` and `ggplot2.discrete.fill` are set and will override the maison palettes.
       i Remove them with `options(ggplot2.continuous.colour = NULL, ggplot2.discrete.fill = NULL)`.
 
-# use_maison() warns once when the family is missing and falls back to sans
+# set_maison() warns once when the family is missing and falls back to sans
 
     Code
-      invisible(use_maison(family))
+      invisible(set_maison(family))
     Condition
       Warning in `theme_maison()`:
       Font family "No Such Family 0f3a9c" is not available.

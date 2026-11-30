@@ -41,7 +41,7 @@ remotes::install_github("LarryVincent/maison")
 library(maison)
 library(ggplot2)
 
-use_maison()      # ggplot theme, default palettes and tinytable theme, in one line
+set_maison()      # ggplot theme, default palettes and tinytable theme, in one line
 
 ggplot(df, aes(share, item, fill = segment)) +
   geom_col()      # picks up the maison theme and palette, no extra calls
@@ -49,7 +49,7 @@ ggplot(df, aes(share, item, fill = segment)) +
 tinytable::tt(summary_tbl)   # styled to match
 ```
 
-`use_maison()` goes in each document's setup chunk. It sets the default ggplot2 theme and the default tinytable theme, and nothing else.
+`set_maison()` goes in each document's setup chunk. It sets the default ggplot2 theme and the default tinytable theme, and nothing else.
 
 The pieces also work on their own:
 
@@ -60,7 +60,7 @@ The pieces also work on their own:
 | `scale_fill_maison_d()`, `_c()`, `_div()` | Explicit scales, with `colour`/`color` versions, for when the theme default isn't what the chart needs |
 | `scale_fill_maison_likert()` | Agreement scales of 2 to 11 points, rust to green or `palette = "quiet"` |
 | `maison_highlight()` | One category in red, the rest in plum or `base = "olive"` |
-| `maison_label_color()` | Ink or warm-white for a label, whichever reads better on its fill |
+| `maison_label_color()` | Ink or warm_white for a label, whichever reads better on its fill |
 | `theme_maison_tt()` | The table theme: `tt(df, theme = theme_maison_tt)` |
 | `check_maison_fonts()` | Which house fonts are installed, and how to get the rest |
 
@@ -69,7 +69,7 @@ The palettes, all by name through `maison_pal()` and the scales:
 | Kind | Palettes |
 | --- | --- |
 | Categorical | `categorical` (eight colors), `categorical_dark` (six that read on charcoal) |
-| Sequential | `seq_purple` (the default, also `sequential`), `seq_neutral`, `seq_gray`, `seq_red`, `seq_honey`, `seq_green`, `seq_rust`, `seq_cobalt` |
+| Sequential | `seq_purple` (the default), `seq_neutral`, `seq_gray`, `seq_red`, `seq_honey`, `seq_green`, `seq_rust`, `seq_cobalt` |
 | Diverging | `diverging` (charcoal to red), `diverging_green` (plum to green), `quiet` |
 | Quiet ramps | `quiet_purple`, `quiet_sage` |
 | Likert | `likert` |
@@ -94,7 +94,7 @@ Six things to know:
 | Phase | Scope |
 | --- | --- |
 | 0 | Done: technical spike in `dev/`, confirming a ggplot2 theme alone can set geom and palette defaults |
-| 1 | Done in 0.1.0: `theme_maison()`, palettes and scales, Likert and highlight palettes, font checks, tinytable theme, `use_maison()`, visual snapshot tests |
+| 1 | Done in 0.1.0: `theme_maison()`, palettes and scales, Likert and highlight palettes, font checks, tinytable theme, `set_maison()`, visual snapshot tests |
 | 2 | Done in 0.2.0: eight-color categorical palette and a dark-slide order, hand-tuned sequential ramps, quiet palettes, zero margins, transparent background, quiet fallback for missing fonts |
 | Later | Reading colors and fonts from a shared `_brand.yml`, label helpers, palette swatch viewer |
 | 3 | Quarto figure defaults and a gallery vignette |

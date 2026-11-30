@@ -39,7 +39,7 @@ session started are found too.
 \code{systemfonts::get_from_google_fonts()} downloads to \verb{~/fonts} by default.
 
 Fonts are resolved per R session, and \verb{quarto render} starts a new session
-for each document, so call \code{\link[=use_maison]{use_maison()}} (which calls
+for each document, so call \code{\link[=set_maison]{set_maison()}} (which calls
 \code{find_maison_fonts()}) in each document's setup chunk. To see the fonts
 in rendered figures, use a systemfonts-aware device such as
 \code{ragg::agg_png()} (\code{dev: ragg_png} in knitr).

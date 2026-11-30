@@ -13,9 +13,9 @@
 #' | `honey` | second categorical color |
 #' | `cobalt`, `leaf`, `berry` | categorical colors |
 #' | `olive` | context color for highlight charts: `maison_highlight(base = "olive")` |
-#' | `warm-white` | slide and plot background |
+#' | `warm_white` | slide and plot background |
 #' | `ink` | body text and titles |
-#' | `rust`, `rust-light`, `sand`, `green-light`, `green` | the five Likert steps, disagree to agree. Rust is also a categorical color |
+#' | `rust`, `rust_light`, `sand`, `green_light`, `green` | the five Likert steps, disagree to agree. Rust is also a categorical color |
 #' | `indigo`, `petrol` | extras for one-off use, such as a single annotation or a second highlight. Not in any palette, so no chart uses them unless asked |
 #'
 #' @format A named character vector of 18 hex codes.
@@ -30,12 +30,12 @@ maison_colors <- c(
   mauve         = "#7A6880",
   red           = "#C0292D",
   honey         = "#DBA940",
-  `warm-white`  = "#FAF9F7",
+  `warm_white`  = "#FAF9F7",
   ink           = "#28282B",
   rust          = "#D4663A",
-  `rust-light`  = "#E19478",
+  `rust_light`  = "#E19478",
   sand          = "#EBD4A6",
-  `green-light` = "#7DAA8A",
+  `green_light` = "#7DAA8A",
   green         = "#3C6046",
   cobalt        = "#246A9B",
   leaf          = "#609B71",
@@ -74,9 +74,9 @@ mix_color <- function(from, to, step) {
 # The two surfaces a chart or table can sit on.
 surface <- function(dark = FALSE) {
   if (dark) {
-    list(background = maison_colors[["charcoal"]], text = maison_colors[["warm-white"]])
+    list(background = maison_colors[["charcoal"]], text = maison_colors[["warm_white"]])
   } else {
-    list(background = maison_colors[["warm-white"]], text = maison_colors[["ink"]])
+    list(background = maison_colors[["warm_white"]], text = maison_colors[["ink"]])
   }
 }
 
@@ -98,7 +98,7 @@ contrast_ratio <- function(a, b) {
 #' Pick a readable label color for a fill
 #'
 #' For labels drawn inside bars, tiles or other filled shapes: returns ink
-#' for a light fill and warm-white for a dark one, whichever has the higher
+#' for a light fill and warm_white for a dark one, whichever has the higher
 #' WCAG contrast ratio against that fill. It is vectorized, so it works on a
 #' whole column of fills.
 #'
@@ -139,7 +139,7 @@ maison_label_color <- function(fill) {
   }
   fill <- as.character(fill)
   ink <- maison_colors[["ink"]]
-  white <- maison_colors[["warm-white"]]
+  white <- maison_colors[["warm_white"]]
   label <- rep(white, length(fill))
   label[contrast_ratio(fill, ink) >= contrast_ratio(fill, white)] <- ink
   label

@@ -179,7 +179,7 @@ test_that("chart-type defaults match their snapshots", {
     "dumbbell",
     ggplot(estimates, aes(y = group)) +
       geom_segment(aes(x = before, xend = mean)) +
-      geom_point(aes(x = before), shape = 21, fill = maison_colors[["warm-white"]]) +
+      geom_point(aes(x = before), shape = 21, fill = maison_colors[["warm_white"]]) +
       geom_point(aes(x = mean)) +
       labs(title = "Before and after", x = "Score", y = NULL) +
       test_theme(grid = "X")

@@ -9,7 +9,7 @@ theme_maison_tt(x, dark = FALSE, ...)
 \arguments{
 \item{x}{A table made by \code{\link[tinytable:tt]{tinytable::tt()}}.}
 
-\item{dark}{\code{TRUE} draws the rules in warm-white, for tables on dark
+\item{dark}{\code{TRUE} draws the rules in warm_white, for tables on dark
 slides.}
 
 \item{...}{Ignored. Present because tinytable calls a theme as
@@ -22,7 +22,7 @@ The styled tinytable.
 The house table: hairline rules between rows, a heavier rule under the last
 row, bold column headers, and the first column left-aligned with the rest
 right-aligned. Use it for one table with \code{tt(df, theme = theme_maison_tt)},
-or for every table in a document with \code{\link[=use_maison]{use_maison()}}.
+or for every table in a document with \code{\link[=set_maison]{set_maison()}}.
 }
 \details{
 The theme draws only what a stylesheet cannot know: where the rules go, the
