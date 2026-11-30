@@ -19,9 +19,10 @@
 #'
 #' @param base_family The font family for charts. Any installed family works.
 #' @param dark `TRUE` sets charts and table rules for dark slides.
-#' @param background,fallback Passed to [theme_maison()]: the chart background
-#'   (`NULL`, `"transparent"` or a color), and whether a missing `base_family`
-#'   falls back to `"sans"`.
+#' @param background,fallback,plot_margin Passed to [theme_maison()]: the
+#'   chart background (`NULL`, `"transparent"` or a color), whether a missing
+#'   `base_family` falls back to `"sans"`, and the margin around every chart
+#'   (none by default).
 #' @return Invisibly, a list with the previous `theme` and `options`, so the
 #'   call can be undone with `ggplot2::theme_set(old$theme)` and
 #'   `options(old$options)`.
@@ -36,7 +37,11 @@
 #' theme_set(old$theme)
 #' options(old$options)
 #' @export
-set_maison <- function(base_family = "Hanken Grotesk", dark = FALSE, background = NULL, fallback = TRUE) {
+set_maison <- function(base_family = "Hanken Grotesk",
+                       dark = FALSE,
+                       background = NULL,
+                       fallback = TRUE,
+                       plot_margin = ggplot2::margin(0, 0, 0, 0)) {
   if (!rlang::is_string(base_family)) {
     cli::cli_abort("{.arg base_family} must be a single font family name.")
   }
@@ -55,7 +60,10 @@ set_maison <- function(base_family = "Hanken Grotesk", dark = FALSE, background 
   # ggplot2 repeats the palette-option warning while the theme is built; the
   # one above already said it, with the fix.
   theme <- withCallingHandlers(
-    theme_maison(base_family = base_family, dark = dark, background = background, fallback = fallback),
+    theme_maison(
+      base_family = base_family, dark = dark, background = background,
+      fallback = fallback, plot_margin = plot_margin
+    ),
     warning = function(w) {
       if (grepl("is incompatible with the", conditionMessage(w), fixed = TRUE)) {
         rlang::cnd_muffle(w)

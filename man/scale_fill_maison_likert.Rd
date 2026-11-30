@@ -50,5 +50,6 @@ df <- data.frame(
 ggplot(df, aes(share, item, fill = answer)) +
   geom_col(position = position_stack(reverse = TRUE)) +
   scale_fill_maison_likert() +
-  theme_maison(base_family = "sans", grid = "X")
+  scale_x_continuous(expand = c(0, 0)) +
+  theme_maison(base_family = "sans", grid = "X", legend_location = "panel")
 }

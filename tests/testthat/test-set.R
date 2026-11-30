@@ -125,3 +125,11 @@ test_that("set_maison() rejects bad input", {
   expect_error(set_maison(base_family = NULL), "single font family name")
   expect_error(set_maison(dark = NA), "`TRUE` or `FALSE`")
 })
+
+test_that("set_maison() passes plot_margin to the theme", {
+  local_maison_state()
+  set_maison(base_family = "sans")
+  expect_equal(as.numeric(ggplot2::theme_get()$plot.margin), rep(0, 4))
+  set_maison(base_family = "sans", plot_margin = ggplot2::margin(10, 20, 10, 20))
+  expect_equal(as.numeric(ggplot2::theme_get()$plot.margin), c(10, 20, 10, 20))
+})

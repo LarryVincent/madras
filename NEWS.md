@@ -45,6 +45,11 @@ The first version prepared for CRAN.
   one-off use. They are in no palette.
 * `?theme_maison` documents `grid = "X"` for horizontal bars, and recipes
   for ggrepel and patchwork.
+* `theme_maison()` gains `legend_location`. `"panel"` starts a top or bottom
+  legend where the bars start, for charts with long y-axis labels such as
+  Likert stacks. The default, `"plot"`, is unchanged.
+* `set_maison()` gains `plot_margin`, passed to `theme_maison()`, to give
+  every chart in a document an outer margin. The default is still none.
 * A gallery vignette, `vignette("gallery", package = "maison")`: fifteen
   chart recipes on simulated data, each with a snapshot test.
 

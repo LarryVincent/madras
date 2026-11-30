@@ -80,11 +80,11 @@ The palettes, all by name through `maison_pal()` and the scales:
 
 Six things to know:
 
-- **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_maison_likert()`.
+- **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_maison_likert()`. With long statement labels, `theme_maison(legend_location = "panel")` starts the legend where the bars start.
 - **Horizontal bars need `grid = "X"`.** The default grid suits vertical bars and time series. When values run along the x axis, including with `coord_flip()`, use `theme_maison(grid = "X")`.
 - **The categorical palette has eight colors, six on dark.** One group too many is an error, not a recycled or invented color. Combine groups, use `maison_highlight()`, or pick a ramped palette.
 - **Red is for emphasis.** It is not a categorical color; `maison_highlight()` uses it.
-- **Charts have no outer margin**, so their edges align on a slide or page. If an axis label is cut off at the edge, add `plot_margin = margin(r = 12)`. `background = "transparent"` drops the background as well.
+- **Charts have no outer margin**, so their edges align on a slide or page. If an axis label is cut off at the edge, add `plot_margin = margin(r = 12)`; `set_maison(plot_margin = )` sets a margin for every chart. `background = "transparent"` drops the background as well.
 - **Fonts must be installed.** Run `check_maison_fonts()` once per machine. A missing font gets one warning and charts fall back to the default sans. In Quarto, render figures with `ragg_png` so the fonts are used:
 
   ```yaml

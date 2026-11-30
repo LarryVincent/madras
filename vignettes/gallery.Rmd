@@ -321,7 +321,9 @@ ggplot(attributes, aes(y = attribute)) +
 
 ggplot2 does not apply theme palettes to ordered factors, so an agreement
 chart always needs `scale_fill_maison_likert()`. The default runs from rust
-to green.
+to green. `legend_location = "panel"` starts the legend where the bars start,
+not at the plot edge, which is well to the left when the statements are long.
+The x scale has no expansion, so the bars start exactly at the panel's edge.
 
 ```{r likert, fig.height = 3.4}
 answers <- c("Strongly disagree", "Disagree", "Neither", "Agree", "Strongly agree")
@@ -337,8 +339,12 @@ p_likert <- ggplot(survey, aes(share, item, fill = answer)) +
     aes(label = share, colour = after_scale(maison_label_color(fill))),
     position = position_stack(vjust = 0.5, reverse = TRUE), size = small
   ) +
+  scale_x_continuous(expand = c(0, 0)) +
   labs(title = "Most agree it is easy to use", subtitle = "Percent of respondents", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "")
+  theme_maison(
+    base_family = "sans", grid = "", legend_location = "panel",
+    plot_margin = margin(r = 12)
+  )
 
 p_likert + scale_fill_maison_likert()
 ```
