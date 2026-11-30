@@ -42,9 +42,9 @@ use_maison <- function(family = "Hanken Grotesk", dark = FALSE, background = NUL
   }
   check_flag(dark)
 
-  # Rescan the side-loaded font folders; theme_maison() below then warns,
+  # Rescans the side-loaded font folders; theme_maison() below then warns,
   # once, if the family is still missing.
-  register_maison_fonts(family)
+  find_maison_fonts(family)
   warn_palette_options()
 
   table_theme <- if (dark) {

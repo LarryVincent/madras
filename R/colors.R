@@ -1,8 +1,8 @@
 #' maison brand colors
 #'
-#' The house palette: Twill's `_brand.yml` colors, plus the four added in
-#' maison 0.2.0. Charts and tables take every color from here, so no report
-#' hard-codes a hex value.
+#' The house palette: Twill's `_brand.yml` colors, the four added in maison
+#' 0.2.0 and two extras added in 0.3.0. Charts and tables take every color
+#' from here, so no report hard-codes a hex value.
 #'
 #' | Name | Role |
 #' | --- | --- |
@@ -16,8 +16,9 @@
 #' | `warm-white` | slide and plot background |
 #' | `ink` | body text and titles |
 #' | `rust`, `rust-light`, `sand`, `green-light`, `green` | the five Likert steps, disagree to agree. Rust is also a categorical color |
+#' | `indigo`, `petrol` | extras for one-off use, such as a single annotation or a second highlight. Not in any palette, so no chart uses them unless asked |
 #'
-#' @format A named character vector of 16 hex codes.
+#' @format A named character vector of 18 hex codes.
 #' @seealso [maison_pal()] for the palettes built from these colors.
 #' @examples
 #' maison_colors
@@ -39,7 +40,9 @@ maison_colors <- c(
   cobalt        = "#246A9B",
   leaf          = "#609B71",
   berry         = "#9E4B6C",
-  olive         = "#807B6C"
+  olive         = "#807B6C",
+  indigo        = "#264884",
+  petrol        = "#2D7F9A"
 )
 
 # Brand colors by name. Stops on an unknown name, so a typo can't silently
@@ -75,6 +78,71 @@ surface <- function(dark = FALSE) {
   } else {
     list(background = maison_colors[["warm-white"]], text = maison_colors[["ink"]])
   }
+}
+
+# WCAG 2 relative luminance of each color, from 0 (black) to 1 (white).
+luminance <- function(color) {
+  channel <- grDevices::col2rgb(color) / 255
+  channel <- ifelse(channel <= 0.04045, channel / 12.92, ((channel + 0.055) / 1.055)^2.4)
+  drop(c(0.2126, 0.7152, 0.0722) %*% channel)
+}
+
+# WCAG 2 contrast ratio, from 1 (the same color) to 21 (black on white).
+# Vectorized over both arguments.
+contrast_ratio <- function(a, b) {
+  la <- luminance(a)
+  lb <- luminance(b)
+  (pmax(la, lb) + 0.05) / (pmin(la, lb) + 0.05)
+}
+
+#' Pick a readable label color for a fill
+#'
+#' For labels drawn inside bars, tiles or other filled shapes: returns ink
+#' for a light fill and warm-white for a dark one, whichever has the higher
+#' WCAG contrast ratio against that fill. It is vectorized, so it works on a
+#' whole column of fills.
+#'
+#' @details
+#' Inside `aes()`, wrap the call in [ggplot2::after_scale()] so it sees the
+#' fill colors the scale has chosen:
+#' `aes(colour = after_scale(maison_label_color(fill)))`. The label layer
+#' needs the same `fill` mapping as the bars, even though text draws no fill;
+#' ggplot2 notes that `geom_text()` ignores it.
+#'
+#' A translucent fill is judged as if it were opaque, because the function
+#' cannot know what is behind it.
+#'
+#' @param fill A vector of colors: hex codes or R color names.
+#' @return A character vector of hex codes, the same length as `fill`.
+#' @seealso [maison_colors] for the two label colors.
+#' @examples
+#' maison_label_color(c("#463752", "#DBA940", "#FAF9F7"))
+#' maison_label_color(maison_pal("likert")(5))
+#'
+#' library(ggplot2)
+#' df <- data.frame(brand = c("Acme", "Bolt", "Core"), share = c(42, 31, 27))
+#' ggplot(df, aes(share, brand, fill = brand)) +
+#'   geom_col(show.legend = FALSE) +
+#'   geom_text(
+#'     aes(label = share, colour = after_scale(maison_label_color(fill))),
+#'     hjust = 1.4
+#'   ) +
+#'   theme_maison(base_family = "sans", grid = "X")
+#' @export
+maison_label_color <- function(fill) {
+  valid <- (is.character(fill) || is.factor(fill)) && !anyNA(fill) &&
+    !inherits(try(grDevices::col2rgb(fill), silent = TRUE), "try-error")
+  if (!valid) {
+    cli::cli_abort(
+      "{.arg fill} must be a vector of colors, such as {.val #463752} or {.val white}, with no missing values."
+    )
+  }
+  fill <- as.character(fill)
+  ink <- maison_colors[["ink"]]
+  white <- maison_colors[["warm-white"]]
+  label <- rep(white, length(fill))
+  label[contrast_ratio(fill, ink) >= contrast_ratio(fill, white)] <- ink
+  label
 }
 
 check_flag <- function(x, arg = rlang::caller_arg(x), call = rlang::caller_env()) {

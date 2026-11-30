@@ -1,16 +1,5 @@
 categorical <- c("plum", "honey", "cobalt", "leaf", "rust", "berry", "mauve", "charcoal")
 
-# WCAG contrast ratio between two colors.
-contrast <- function(a, b) {
-  luminance <- function(hex) {
-    v <- grDevices::col2rgb(hex)[, 1] / 255
-    v <- ifelse(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055)^2.4)
-    sum(v * c(0.2126, 0.7152, 0.0722))
-  }
-  l <- sort(c(luminance(a), luminance(b)), decreasing = TRUE)
-  (l[1] + 0.05) / (l[2] + 0.05)
-}
-
 test_that("maison_pal() returns a function of n", {
   pal <- maison_pal("categorical")
   expect_type(pal, "closure")
@@ -29,16 +18,26 @@ test_that("the categorical palette is the eight colors, in order, without red", 
   expect_error(maison_pal("categorical")(9), "categorical palette has 8 colors, but 9 were requested")
 })
 
-test_that("categorical_dark keeps the colors that reach 3:1 on charcoal, by contrast", {
-  charcoal <- maison_colors[["charcoal"]]
-  ratios <- vapply(maison_colors[categorical], contrast, numeric(1), b = charcoal)
-  passing <- names(sort(ratios[ratios >= 3], decreasing = TRUE))
-  expect_equal(passing, c("honey", "leaf", "rust", "mauve"))
-  expect_equal(maison_pal("categorical_dark")(4), unname(maison_colors[passing]))
-  expect_equal(maison_pal("categorical_dark")(2), unname(maison_colors[c("honey", "leaf")]))
+test_that("categorical_dark is six colors that reach 3:1 on charcoal, by contrast", {
+  dark <- maison_pal("categorical_dark")(6)
+  expect_equal(dark, c("#DBA940", "#A99AAF", "#609B71", "#D4663A", "#5884AC", "#7A6880"))
+  ratios <- contrast_ratio(dark, maison_colors[["charcoal"]])
+  expect_true(all(ratios >= 3))
+  expect_equal(round(ratios, 2), c(7.51, 6.10, 4.94, 4.43, 4.09, 3.17))
+  expect_false(is.unsorted(rev(ratios)))
+
+  # the categorical colors that pass are all there; the two extras are steps
+  # of existing ramps
+  passing <- contrast_ratio(maison_colors[categorical], maison_colors[["charcoal"]]) >= 3
+  expect_equal(categorical[passing], c("honey", "leaf", "rust", "mauve"))
+  expect_true(all(maison_colors[categorical[passing]] %in% dark))
+  expect_equal(dark[2], maison_pal("quiet_purple")(5)[4])
+  expect_equal(dark[5], maison_pal("seq_cobalt")(7)[6])
+
+  expect_equal(maison_pal("categorical_dark")(2), c("#DBA940", "#A99AAF"))
   expect_error(
-    maison_pal("categorical_dark")(5),
-    "categorical_dark palette has 4 colors, but 5 were requested"
+    maison_pal("categorical_dark")(7),
+    "categorical_dark palette has 6 colors, but 7 were requested"
   )
 })
 

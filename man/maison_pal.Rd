@@ -23,7 +23,7 @@ themselves; any other \code{n} follows the palette's rule.
 \tabular{lll}{
    Palette \tab Colors \tab Other lengths \cr
    \code{"categorical"} \tab plum, honey, cobalt, leaf, rust, berry, mauve, charcoal \tab the first \code{n}, in order; more than eight is an error \cr
-   \code{"categorical_dark"} \tab honey, leaf, rust, mauve \tab the first \code{n}; more than four is an error \cr
+   \code{"categorical_dark"} \tab honey, lilac, leaf, rust, light blue, mauve \tab the first \code{n}; more than six is an error \cr
    \code{"seq_purple"}, \code{"seq_neutral"}, \code{"seq_gray"}, \code{"seq_red"}, \code{"seq_honey"}, \code{"seq_green"}, \code{"seq_rust"}, \code{"seq_cobalt"} \tab seven steps from warm-white to the named color \tab ramped \cr
    \code{"sequential"} \tab an alias for \code{"seq_purple"} \tab  \cr
    \code{"diverging"} \tab charcoal, plum, warm-white, red \tab ramped \cr
@@ -41,10 +41,12 @@ shade. Red is not a categorical color. It is reserved for emphasis; see
 \code{\link[=maison_highlight]{maison_highlight()}}.
 
 \code{"categorical_dark"} is for charcoal backgrounds, and
-\code{theme_maison(dark = TRUE)} uses it. It keeps the categorical colors with
-at least 3:1 contrast against charcoal, highest contrast first. Only four
-qualify: plum and charcoal vanish on charcoal, and cobalt and berry fall
-just short.
+\code{theme_maison(dark = TRUE)} uses it. Every color has at least 3:1 contrast
+against charcoal, and they run from the highest contrast to the lowest.
+Four are categorical colors: honey, leaf, rust and mauve. Plum and charcoal
+vanish on charcoal, and cobalt and berry fall just short, so blue and
+purple come from lighter steps of maison's own ramps: \verb{#5884AC} from
+\code{"seq_cobalt"} and lilac \verb{#A99AAF} from \code{"quiet_purple"}.
 }
 
 \section{Sequential ramps}{
