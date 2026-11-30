@@ -22,6 +22,9 @@ The first version prepared for CRAN.
   `#A99AAF`, leaf, rust, light blue `#5884AC`, mauve. The second color of a
   dark chart was leaf and is now lilac, so dark charts with two or more
   groups change color. Every color keeps at least 3:1 contrast on charcoal.
+* The neutral step of the `quiet` palette is light gray `#DADADA`, where it
+  was warm_white and vanished on the background. This changes
+  `scale_fill_maison_likert("quiet")` and `scale_*_maison_div("quiet")`.
 * `geom_segment()`, `geom_curve()` and an unmapped `geom_tile()` are plum
   under the theme, where they were the text color and gray.
 

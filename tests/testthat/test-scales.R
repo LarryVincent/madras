@@ -97,7 +97,7 @@ test_that("diverging_green and quiet center on their neutral color", {
   expect_equal(flipped, rev(maison_pal("quiet")(5)))
 
   q <- ggplot(df, aes(x, y, colour = z)) + geom_point()
-  expect_equal(layer_data(q + scale_colour_maison_div(palette = "quiet"))$colour[3], "#FAF9F7")
+  expect_equal(layer_data(q + scale_colour_maison_div(palette = "quiet"))$colour[3], "#DADADA")
   expect_identical(scale_color_maison_div, scale_colour_maison_div)
 })
 
@@ -142,11 +142,11 @@ test_that("the Likert scale keeps unused levels and works from 2 to 11 points", 
   expect_error(scale_fill_maison_likert(reverse = "yes"), "`TRUE` or `FALSE`")
 })
 
-test_that("the quiet Likert scale centers an odd count on warm_white", {
+test_that("the quiet Likert scale centers an odd count on the light gray", {
   p <- ggplot(likert, aes(share, item, fill = answer)) + geom_col()
   fill <- layer_data(p + scale_fill_maison_likert(palette = "quiet"))
   expect_setequal(fill$fill, maison_pal("quiet")(5))
-  expect_equal(fill$fill[fill$group == 3][1], maison_colors[["warm_white"]])
+  expect_equal(fill$fill[fill$group == 3][1], "#DADADA")
   reversed <- layer_data(p + scale_fill_maison_likert(palette = "quiet", reverse = TRUE))
   expect_equal(reversed$fill[reversed$group == 1][1], "#465351")
   expect_error(scale_fill_maison_likert(palette = "diverging"), "must be one of")

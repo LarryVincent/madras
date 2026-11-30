@@ -36,7 +36,7 @@ A 5-point scale gets the five hand-picked colors. Other lengths from 2 to
 11 are ramped through them; an odd count centers on the neutral color, an
 even count has no neutral step.
 
-\code{palette = "quiet"} swaps in muted purple and muted sage around warm_white,
+\code{palette = "quiet"} swaps in muted purple and muted sage around a light gray,
 for scales with no good or bad end, such as "prefer A" against "prefer B".
 }
 \examples{

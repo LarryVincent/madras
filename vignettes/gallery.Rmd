@@ -344,9 +344,7 @@ p_likert + scale_fill_maison_likert()
 ```
 
 When neither end of the scale is good or bad, such as "prefer A" against
-"prefer B", the `"quiet"` palette avoids the red-and-green judgment. Its
-middle step is warm white, the background color, so the neutral answers read
-as a gap between the two sides.
+"prefer B", the `"quiet"` palette avoids the red-and-green judgment.
 
 ```{r likert-quiet, fig.height = 3.4}
 p_likert + scale_fill_maison_likert("quiet")

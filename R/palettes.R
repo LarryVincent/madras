@@ -27,7 +27,9 @@ maison_palettes <- list(
 
   diverging       = brand_color(c("charcoal", "plum", "warm_white", "red")),
   diverging_green = c("#463752", "#8A7A8A", "#D9CFC7", "#609B71", "#3C6046"),
-  quiet           = c("#514653", "#A99AAF", "#FAF9F7", "#9AAFA9", "#465351"),
+  # The neutral is step 3 of `seq_gray`, not warm_white: on a warm_white
+  # background a warm_white step, and its legend key, cannot be seen.
+  quiet           = c("#514653", "#A99AAF", "#DADADA", "#9AAFA9", "#465351"),
   quiet_purple    = c("#251E2B", "#514653", "#7B6C80", "#A99AAF", "#D1C5D8"),
   quiet_sage      = c("#2B251E", "#465351", "#807B6C", "#9AAFA9", "#C5D8D1"),
 
@@ -63,7 +65,7 @@ palette_anchors <- function(palette) maison_palettes[[palette]]
 #' | `"seq_purple"`, `"seq_neutral"`, `"seq_gray"`, `"seq_red"`, `"seq_honey"`, `"seq_green"`, `"seq_rust"`, `"seq_cobalt"` | seven steps from warm_white to the named color | ramped |
 #' | `"diverging"` | charcoal, plum, warm_white, red | ramped |
 #' | `"diverging_green"` | plum to green, five steps | ramped |
-#' | `"quiet"` | muted purple to muted sage around warm_white, five steps | ramped |
+#' | `"quiet"` | muted purple to muted sage around a light gray, five steps | ramped |
 #' | `"quiet_purple"`, `"quiet_sage"` | five steps, dark to light | ramped |
 #' | `"likert"` | rust, rust_light, sand, green_light, green | ramped; an odd `n` centers on sand |
 #'
