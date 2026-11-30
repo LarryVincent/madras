@@ -111,6 +111,9 @@ test_that("chart-type defaults match their snapshots", {
     before = c(3.8, 5.9, 2.9)
   )
 
+  curve <- data.frame(score = seq(0, 12, by = 0.25))
+  curve$density <- 0.7 * dnorm(curve$score, 4, 1.5) + 0.3 * dnorm(curve$score, 8, 1)
+
   reference <- ggplot(months, aes(month, index)) +
     annotate("rect", xmin = 8, xmax = 13, ymin = -Inf, ymax = Inf) +
     annotate("text", x = 8.3, y = 66, label = "Campaign", hjust = 0, size = 9 / .pt) +
@@ -155,8 +158,10 @@ test_that("chart-type defaults match their snapshots", {
 
   vdiffr::expect_doppelganger(
     "density",
-    ggplot(groups, aes(score)) +
-      geom_density() +
+    # A computed curve, not stat_density(): density() changed its numbers in
+    # R 4.4, which would make the snapshot depend on the R version.
+    ggplot(curve, aes(score, density)) +
+      geom_density(stat = "identity") +
       labs(title = "Distribution of scores", x = "Score", y = NULL) +
       test_theme()
   )
