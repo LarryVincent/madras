@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.12; stroke: none; fill: #FAF9F7;' />
+</g>
+<defs>
+  <clipPath id='cpNDcuMzZ8NzA4LjA0fDUxLjc4fDU2MC41NA=='>
+    <rect x='47.36' y='51.78' width='660.69' height='508.76' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDcuMzZ8NzA4LjA0fDUxLjc4fDU2MC41NA==)'>
+<polyline points='47.36,560.54 47.36,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='210.79,560.54 210.79,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='374.23,560.54 374.23,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='537.66,560.54 537.66,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='701.10,560.54 701.10,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<rect x='47.36' y='146.15' width='580.20' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #807B6C;' />
+<rect x='47.36' y='310.26' width='522.99' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #807B6C;' />
+<rect x='47.36' y='392.32' width='473.96' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #807B6C;' />
+<rect x='47.36' y='64.09' width='629.23' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #C0292D;' />
+<rect x='47.36' y='228.21' width='563.85' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #807B6C;' />
+<rect x='47.36' y='474.38' width='424.93' height='73.85' style='stroke-width: 1.12; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #807B6C;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='42.20' y='515.26' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='30.67px' lengthAdjust='spacingAndGlyphs'>Miami</text>
+<text x='42.20' y='433.21' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='42.20px' lengthAdjust='spacingAndGlyphs'>Chicago</text>
+<text x='42.20' y='351.15' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='35.81px' lengthAdjust='spacingAndGlyphs'>Boston</text>
+<text x='42.20' y='269.09' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='35.80px' lengthAdjust='spacingAndGlyphs'>Seattle</text>
+<text x='42.20' y='187.03' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='31.97px' lengthAdjust='spacingAndGlyphs'>Austin</text>
+<text x='42.20' y='104.97' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='37.08px' lengthAdjust='spacingAndGlyphs'>Denver</text>
+<text x='47.36' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='210.79' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='374.23' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>40</text>
+<text x='537.66' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>60</text>
+<text x='701.10' y='573.61' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>80</text>
+<text x='0.00' y='34.35' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='94.73px' lengthAdjust='spacingAndGlyphs'>Satisfaction score</text>
+<text x='0.00' y='12.39' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='281.16px' lengthAdjust='spacingAndGlyphs'>Denver is the most satisfied market</text>
+</g>
+</svg>
