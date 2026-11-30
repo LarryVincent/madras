@@ -5,6 +5,8 @@
 * `register_maison_fonts()` is now `find_maison_fonts()`. It reports which
   fonts the session can use and never registered anything, so the old name
   misled. There is no alias.
+* `use_maison()` takes `base_family`, not `family`, to match
+  `theme_maison()`.
 * `categorical_dark` has six colors, not four, in a new order: honey, lilac
   `#A99AAF`, leaf, rust, light blue `#5884AC`, mauve. The second color of a
   dark chart was leaf and is now lilac, so dark charts with two or more

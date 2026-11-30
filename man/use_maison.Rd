@@ -5,19 +5,19 @@
 \title{Use maison for a document}
 \usage{
 use_maison(
-  family = "Hanken Grotesk",
+  base_family = "Hanken Grotesk",
   dark = FALSE,
   background = NULL,
   fallback = TRUE
 )
 }
 \arguments{
-\item{family}{The font family for charts. Any installed family works.}
+\item{base_family}{The font family for charts. Any installed family works.}
 
 \item{dark}{\code{TRUE} sets charts and table rules for dark slides.}
 
 \item{background, fallback}{Passed to \code{\link[=theme_maison]{theme_maison()}}: the chart background
-(\code{NULL}, \code{"transparent"} or a color), and whether a missing \code{family}
+(\code{NULL}, \code{"transparent"} or a color), and whether a missing \code{base_family}
 falls back to \code{"sans"}.}
 }
 \value{
@@ -39,12 +39,12 @@ options; geom defaults and palettes travel inside the theme.
 
 It warns when the session already has \verb{ggplot2.discrete.*} or
 \verb{ggplot2.continuous.*} options set, because ggplot2 lets those override a
-theme's palettes. When \code{family} is not available it warns once per session
+theme's palettes. When \code{base_family} is not available it warns once per session
 and, unless \code{fallback = FALSE}, draws charts in \code{"sans"}; see
 \code{\link[=theme_maison]{theme_maison()}}.
 }
 \examples{
-old <- use_maison(family = "sans")
+old <- use_maison(base_family = "sans")
 
 library(ggplot2)
 ggplot(mpg, aes(class, fill = drv)) + geom_bar()

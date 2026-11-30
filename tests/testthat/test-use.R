@@ -5,7 +5,7 @@ test_that("use_maison() sets the ggplot theme and the tinytable theme", {
   withr::local_options(tinytable_tt_theme = NULL)
   before <- theme_get()
 
-  old <- use_maison(family = "sans")
+  old <- use_maison(base_family = "sans")
   expect_equal(theme_get()$plot.background@fill, maison_colors[["warm-white"]])
   expect_equal(theme_get()$text@family, "sans")
   expect_identical(getOption("tinytable_tt_theme"), theme_maison_tt)
@@ -25,7 +25,7 @@ test_that("use_maison() can be undone from its return value", {
   local_maison_state()
   withr::local_options(tinytable_tt_theme = NULL)
   before <- theme_get()
-  old <- use_maison(family = "sans")
+  old <- use_maison(base_family = "sans")
   theme_set(old$theme)
   options(old$options)
   expect_identical(theme_get(), before)
@@ -43,13 +43,13 @@ test_that("use_maison() changes nothing but the theme and the tinytable option",
     )
   }
   before <- snapshot()
-  use_maison(family = "sans")
+  use_maison(base_family = "sans")
   expect_identical(snapshot(), before)
 })
 
 test_that("dark applies to charts and tables", {
   local_maison_state()
-  use_maison(family = "sans", dark = TRUE)
+  use_maison(base_family = "sans", dark = TRUE)
   expect_equal(theme_get()$plot.background@fill, maison_colors[["charcoal"]])
   file <- withr::local_tempfile(fileext = ".html")
   tinytable::save_tt(tinytable::tt(head(mtcars[1:3])), file)
@@ -63,12 +63,12 @@ test_that("dark applies to charts and tables", {
 test_that("use_maison() warns about options that override theme palettes", {
   local_maison_state()
   withr::local_options(ggplot2.discrete.fill = NULL, ggplot2.continuous.colour = NULL)
-  expect_no_warning(use_maison(family = "sans"))
+  expect_no_warning(use_maison(base_family = "sans"))
 
   withr::local_options(ggplot2.discrete.fill = c("red", "blue", "green"))
-  expect_warning(use_maison(family = "sans"), "ggplot2.discrete.fill")
+  expect_warning(use_maison(base_family = "sans"), "ggplot2.discrete.fill")
   withr::local_options(ggplot2.continuous.colour = "viridis")
-  expect_snapshot(invisible(use_maison(family = "sans")))
+  expect_snapshot(invisible(use_maison(base_family = "sans")))
 })
 
 test_that("use_maison() warns once when the family is missing and falls back to sans", {
@@ -108,20 +108,20 @@ test_that("use_maison(fallback = FALSE) keeps the requested family", {
 
 test_that("use_maison() passes background on to the theme", {
   local_maison_state()
-  use_maison(family = "sans", background = "transparent")
+  use_maison(base_family = "sans", background = "transparent")
   expect_equal(theme_get()$plot.background@fill, "transparent")
   expect_s3_class(theme_get()$panel.background, "ggplot2::element_blank")
-  use_maison(family = "sans", background = "#FFFFFF", dark = TRUE)
+  use_maison(base_family = "sans", background = "#FFFFFF", dark = TRUE)
   expect_equal(theme_get()$plot.background@fill, "#FFFFFF")
   expect_equal(theme_get()$text@colour, maison_colors[["warm-white"]])
-  use_maison(family = "sans")
+  use_maison(base_family = "sans")
   expect_equal(theme_get()$plot.background@fill, maison_colors[["warm-white"]])
-  expect_error(use_maison(family = "sans", background = "nope"), "`background` must be")
+  expect_error(use_maison(base_family = "sans", background = "nope"), "`background` must be")
 })
 
 test_that("use_maison() rejects bad input", {
   local_maison_state()
-  expect_error(use_maison(family = c("a", "b")), "single font family name")
-  expect_error(use_maison(family = NULL), "single font family name")
+  expect_error(use_maison(base_family = c("a", "b")), "single font family name")
+  expect_error(use_maison(base_family = NULL), "single font family name")
   expect_error(use_maison(dark = NA), "`TRUE` or `FALSE`")
 })
