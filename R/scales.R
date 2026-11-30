@@ -1,46 +1,46 @@
-#' Discrete madras scales
+#' Discrete maison scales
 #'
-#' [theme_madras()] already makes the categorical palette the default for
+#' [theme_maison()] already makes the categorical palette the default for
 #' discrete fills and colors. Use these scales when a chart needs a different
 #' palette, a reversed one, or scale arguments such as `labels` or `limits`.
 #'
-#' @param palette A palette name; see [madras_pal()].
+#' @param palette A palette name; see [maison_pal()].
 #' @param reverse `TRUE` flips the order of the colors.
 #' @param ... Passed to [ggplot2::discrete_scale()].
 #' @return A ggplot2 scale.
-#' @seealso [scale_fill_madras_likert()] for agreement scales.
+#' @seealso [scale_fill_maison_likert()] for agreement scales.
 #' @examples
 #' library(ggplot2)
 #' ggplot(mpg, aes(class, fill = drv)) +
 #'   geom_bar() +
-#'   scale_fill_madras_d(reverse = TRUE) +
-#'   theme_madras(base_family = "sans")
+#'   scale_fill_maison_d(reverse = TRUE) +
+#'   theme_maison(base_family = "sans")
 #' @export
-scale_fill_madras_d <- function(palette = "categorical", reverse = FALSE, ...) {
-  ggplot2::discrete_scale("fill", palette = madras_pal(palette, reverse), ...)
+scale_fill_maison_d <- function(palette = "categorical", reverse = FALSE, ...) {
+  ggplot2::discrete_scale("fill", palette = maison_pal(palette, reverse), ...)
 }
 
-#' @rdname scale_fill_madras_d
+#' @rdname scale_fill_maison_d
 #' @export
-scale_colour_madras_d <- function(palette = "categorical", reverse = FALSE, ...) {
-  ggplot2::discrete_scale("colour", palette = madras_pal(palette, reverse), ...)
+scale_colour_maison_d <- function(palette = "categorical", reverse = FALSE, ...) {
+  ggplot2::discrete_scale("colour", palette = maison_pal(palette, reverse), ...)
 }
 
-#' @rdname scale_fill_madras_d
+#' @rdname scale_fill_maison_d
 #' @export
-scale_color_madras_d <- scale_colour_madras_d
+scale_color_maison_d <- scale_colour_maison_d
 
-#' Continuous madras scales
+#' Continuous maison scales
 #'
 #' Gradients through a palette's colors, for heatmaps and other continuous
-#' fills. [theme_madras()] already makes `"seq_purple"` the default; use these
+#' fills. [theme_maison()] already makes `"seq_purple"` the default; use these
 #' to reverse it, pick another ramp such as `"seq_cobalt"` or `"quiet_sage"`,
 #' or pass scale arguments.
 #'
-#' @param palette A palette name; see [madras_pal()]. The default
+#' @param palette A palette name; see [maison_pal()]. The default
 #'   `"sequential"` is an alias for `"seq_purple"`. For a scale centered on a
-#'   midpoint, use [scale_fill_madras_div()].
-#' @inheritParams scale_fill_madras_d
+#'   midpoint, use [scale_fill_maison_div()].
+#' @inheritParams scale_fill_maison_d
 #' @param ... Passed to [ggplot2::scale_fill_gradientn()] or
 #'   [ggplot2::scale_colour_gradientn()].
 #' @return A ggplot2 scale.
@@ -48,22 +48,22 @@ scale_color_madras_d <- scale_colour_madras_d
 #' library(ggplot2)
 #' ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
 #'   geom_raster() +
-#'   scale_fill_madras_c("seq_cobalt") +
-#'   theme_madras(base_family = "sans", grid = "")
+#'   scale_fill_maison_c("seq_cobalt") +
+#'   theme_maison(base_family = "sans", grid = "")
 #' @export
-scale_fill_madras_c <- function(palette = "sequential", reverse = FALSE, ...) {
+scale_fill_maison_c <- function(palette = "sequential", reverse = FALSE, ...) {
   ggplot2::scale_fill_gradientn(colours = gradient_colors(palette, reverse), ...)
 }
 
-#' @rdname scale_fill_madras_c
+#' @rdname scale_fill_maison_c
 #' @export
-scale_colour_madras_c <- function(palette = "sequential", reverse = FALSE, ...) {
+scale_colour_maison_c <- function(palette = "sequential", reverse = FALSE, ...) {
   ggplot2::scale_colour_gradientn(colours = gradient_colors(palette, reverse), ...)
 }
 
-#' @rdname scale_fill_madras_c
+#' @rdname scale_fill_maison_c
 #' @export
-scale_color_madras_c <- scale_colour_madras_c
+scale_color_maison_c <- scale_colour_maison_c
 
 gradient_colors <- function(palette, reverse, call = rlang::caller_env()) {
   palette <- resolve_palette(palette, call = call)
@@ -72,7 +72,7 @@ gradient_colors <- function(palette, reverse, call = rlang::caller_env()) {
   if (reverse) rev(anchors) else anchors
 }
 
-#' Diverging madras scales
+#' Diverging maison scales
 #'
 #' A gradient with two poles around a neutral color. The neutral color always
 #' lands on `midpoint`, however lopsided the data.
@@ -95,22 +95,22 @@ gradient_colors <- function(palette, reverse, call = rlang::caller_env()) {
 #' df$change <- seq(-10, 30, length.out = nrow(df))
 #' ggplot(df, aes(x, y, fill = change)) +
 #'   geom_tile() +
-#'   scale_fill_madras_div(palette = "diverging_green") +
-#'   theme_madras(base_family = "sans", grid = "")
+#'   scale_fill_maison_div(palette = "diverging_green") +
+#'   theme_maison(base_family = "sans", grid = "")
 #' @export
-scale_fill_madras_div <- function(midpoint = 0, reverse = FALSE, palette = "diverging", ...) {
+scale_fill_maison_div <- function(midpoint = 0, reverse = FALSE, palette = "diverging", ...) {
   diverging_scale(ggplot2::scale_fill_gradientn, midpoint, reverse, palette, ...)
 }
 
-#' @rdname scale_fill_madras_div
+#' @rdname scale_fill_maison_div
 #' @export
-scale_colour_madras_div <- function(midpoint = 0, reverse = FALSE, palette = "diverging", ...) {
+scale_colour_maison_div <- function(midpoint = 0, reverse = FALSE, palette = "diverging", ...) {
   diverging_scale(ggplot2::scale_colour_gradientn, midpoint, reverse, palette, ...)
 }
 
-#' @rdname scale_fill_madras_div
+#' @rdname scale_fill_maison_div
 #' @export
-scale_color_madras_div <- scale_colour_madras_div
+scale_color_maison_div <- scale_colour_maison_div
 
 # Diverging palettes need not be symmetric (`diverging` has two dark steps and
 # one red), so the colors are positioned by hand: the neutral color at 0.5,
@@ -172,12 +172,12 @@ diverging_scale <- function(scale, midpoint, reverse, palette, ..., call = rlang
 #' )
 #' ggplot(df, aes(share, item, fill = answer)) +
 #'   geom_col(position = position_stack(reverse = TRUE)) +
-#'   scale_fill_madras_likert() +
-#'   theme_madras(base_family = "sans", grid = "X")
+#'   scale_fill_maison_likert() +
+#'   theme_maison(base_family = "sans", grid = "X")
 #' @export
-scale_fill_madras_likert <- function(reverse = FALSE, drop = FALSE, palette = "likert", ...) {
+scale_fill_maison_likert <- function(reverse = FALSE, drop = FALSE, palette = "likert", ...) {
   palette <- rlang::arg_match(palette, c("likert", "quiet"))
-  pal <- madras_pal(palette, reverse)
+  pal <- maison_pal(palette, reverse)
   ggplot2::discrete_scale(
     "fill",
     palette = function(n) {

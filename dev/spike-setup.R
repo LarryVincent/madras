@@ -9,9 +9,9 @@ spike_seq <- c("#F1FAEE", "#1D3557")
 # Download a free Google font (Bitter, a slab serif that is easy to tell apart
 # from the sans fallback) into the user cache, then register it under an alias
 # that exists nowhere else on the system. If text renders in Bitter when the
-# family is "Madras Spike", only systemfonts::register_font() can be the reason.
-spike_font <- function(family = "Bitter", alias = "Madras Spike") {
-  dir <- file.path(tools::R_user_dir("madras", "cache"), "fonts")
+# family is "Maison Spike", only systemfonts::register_font() can be the reason.
+spike_font <- function(family = "Bitter", alias = "Maison Spike") {
+  dir <- file.path(tools::R_user_dir("maison", "cache"), "fonts")
   ttf <- function(style) file.path(dir, sprintf("%s-%s.ttf", family, style))
   if (!file.exists(ttf("regular"))) {
     dir.create(dir, recursive = TRUE, showWarnings = FALSE)
@@ -30,7 +30,7 @@ spike_font <- function(family = "Bitter", alias = "Madras Spike") {
 # The theme under test: one complete theme object carrying geom defaults
 # (question 1) and default palettes (question 2). No update_geom_defaults(),
 # no options(), no scale_*() anywhere.
-theme_spike <- function(base_family = "Madras Spike", base_size = 11) {
+theme_spike <- function(base_family = "Maison Spike", base_size = 11) {
   theme_minimal(base_family = base_family, base_size = base_size) +
     theme(
       # Per-geom elements, named after the Geom class (GeomText -> geom.text).

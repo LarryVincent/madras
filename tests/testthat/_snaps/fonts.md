@@ -1,7 +1,7 @@
-# check_madras_fonts() returns the missing families and says how to install them
+# check_maison_fonts() returns the missing families and says how to install them
 
     Code
-      check_madras_fonts()
+      check_maison_fonts()
     Message
       v Available: "Hanken Grotesk" and "IBM Plex Mono".
       x Missing: "Newsreader". Text set in a missing family is drawn in a fallback font.
@@ -10,15 +10,15 @@
 ---
 
     Code
-      check_madras_fonts("Aktiv Grotesk")
+      check_maison_fonts("Aktiv Grotesk")
     Message
       x Missing: "Aktiv Grotesk". Text set in a missing family is drawn in a fallback font.
       i Aktiv Grotesk: install it on this machine, then restart R.
 
-# check_madras_fonts() is quiet about guidance when nothing is missing
+# check_maison_fonts() is quiet about guidance when nothing is missing
 
     Code
-      missing <- check_madras_fonts()
+      missing <- check_maison_fonts()
     Message
       v Available: "Hanken Grotesk", "Newsreader", and "IBM Plex Mono".
 

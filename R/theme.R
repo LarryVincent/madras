@@ -1,4 +1,4 @@
-#' The madras ggplot2 theme
+#' The maison ggplot2 theme
 #'
 #' A complete theme, built on [ggplot2::theme_minimal()], that carries the
 #' whole house style: the type scale, the background, defaults for the geoms
@@ -13,9 +13,9 @@
 #'   continuous ones the `seq_purple` ramp, with no `scale_*()` call. The
 #'   categorical palette stops at eight groups. With `dark = TRUE` it is
 #'   `categorical_dark`, the four colors that stay readable on charcoal; see
-#'   [madras_pal()].
+#'   [maison_pal()].
 #' * **Ordered factors are the exception.** ggplot2 does not apply theme
-#'   palettes to them, so Likert charts need [scale_fill_madras_likert()].
+#'   palettes to them, so Likert charts need [scale_fill_maison_likert()].
 #'
 #' @section Type scale:
 #' The scale is hrbrthemes' `theme_ipsum()`: an 18 pt bold title flush with
@@ -35,7 +35,7 @@
 #' then be cut off at the plot edge. The usual case is the last x-axis label
 #' when it sits on or near the end of the axis, as with `expand = c(0, 0)`,
 #' wide labels such as `"100%"`, or a narrow chart. Give that chart some room:
-#' `theme_madras(plot_margin = ggplot2::margin(r = 12))`.
+#' `theme_maison(plot_margin = ggplot2::margin(r = 12))`.
 #'
 #' The background is warm-white, or charcoal with `dark = TRUE`.
 #' `background = "transparent"` removes it, so the chart sits on any slide
@@ -51,7 +51,7 @@
 #'
 #' @param base_family The font family for all text, including geom labels.
 #'   The default is the free Hanken Grotesk; any installed family works, for
-#'   example `"Aktiv Grotesk"`. See [check_madras_fonts()].
+#'   example `"Aktiv Grotesk"`. See [check_maison_fonts()].
 #' @param fallback What to do when `base_family` is not available. `TRUE`
 #'   (the default) draws in `"sans"` instead; `FALSE` keeps `base_family`.
 #'   Either way there is one warning per session.
@@ -85,7 +85,7 @@
 #' @param plot_margin Margin around the whole plot. None by default.
 #' @param panel_spacing Space between facet panels.
 #' @return A complete ggplot2 theme.
-#' @seealso [use_madras()] to make this the default for a document.
+#' @seealso [use_maison()] to make this the default for a document.
 #' @examples
 #' library(ggplot2)
 #' p <- ggplot(mpg, aes(class, fill = drv)) +
@@ -93,11 +93,11 @@
 #'   labs(title = "Cars by class", subtitle = "Colored by drive train")
 #'
 #' # base_family = "sans" keeps the examples independent of installed fonts
-#' p + theme_madras(base_family = "sans")
-#' p + theme_madras(base_family = "sans", dark = TRUE, grid = "XY")
-#' p + theme_madras(base_family = "sans", background = "transparent")
+#' p + theme_maison(base_family = "sans")
+#' p + theme_maison(base_family = "sans", dark = TRUE, grid = "XY")
+#' p + theme_maison(base_family = "sans", background = "transparent")
 #' @export
-theme_madras <- function(base_family = "Hanken Grotesk",
+theme_maison <- function(base_family = "Hanken Grotesk",
                          base_size = 11.5,
                          grid = "Y",
                          axis = FALSE,
@@ -147,7 +147,7 @@ theme_madras <- function(base_family = "Hanken Grotesk",
   grid_col <- mix_color(paper, on$text, if (dark) 3 else 2)
   axis_col <- mix_color(paper, on$text, 5)
   # Plum is too close to charcoal to read, so dark charts lead with mauve.
-  data_col <- madras_colors[[if (dark) "mauve" else "plum"]]
+  data_col <- maison_colors[[if (dark) "mauve" else "plum"]]
 
   blank <- ggplot2::element_blank()
   grid_line <- function(letter, width) {
@@ -165,7 +165,7 @@ theme_madras <- function(base_family = "Hanken Grotesk",
     }
   }
   sequential <- scales::pal_gradient_n(palette_anchors("seq_purple"))
-  categorical <- madras_pal(if (dark) "categorical_dark" else "categorical")
+  categorical <- maison_pal(if (dark) "categorical_dark" else "categorical")
 
   ggplot2::theme_minimal(
     base_size = base_size, base_family = base_family,

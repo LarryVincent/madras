@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(madras)
+library(maison)
 
-test_check("madras")
+test_check("maison")

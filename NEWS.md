@@ -1,20 +1,28 @@
-# madras 0.2.0
+# maison 0.2.0.9000
+
+* Renamed from madras to maison. Every exported function and object that
+  carried the old name now carries the new one: `theme_maison()`,
+  `theme_maison_tt()`, `use_maison()`, `maison_colors`, `maison_pal()`,
+  `maison_highlight()`, `scale_*_maison_*()`, `register_maison_fonts()` and
+  `check_maison_fonts()`. The old names are gone, not aliased.
+
+# maison 0.2.0
 
 ## Breaking changes
 
 * The categorical palette is now eight colors, in a new order: plum, honey,
   cobalt, leaf, rust, berry, mauve, charcoal. It was red, plum, mauve, honey,
   charcoal. Every chart that takes its colors from the theme or from
-  `scale_*_madras_d()` changes color, and the limit is eight groups, not five.
+  `scale_*_maison_d()` changes color, and the limit is eight groups, not five.
 * Red is no longer a categorical color. It is reserved for
-  `madras_highlight()` and emphasis.
-* `theme_madras(dark = TRUE)` uses the new `categorical_dark` palette: honey,
+  `maison_highlight()` and emphasis.
+* `theme_maison(dark = TRUE)` uses the new `categorical_dark` palette: honey,
   leaf, rust, mauve. These are the categorical colors with at least 3:1
   contrast against charcoal, so a dark chart now stops at four groups.
 * The default sequential palette is the `seq_purple` ramp, which ends at plum.
   It ended at charcoal. `"sequential"` still works, as an alias for
   `"seq_purple"`; `"seq_neutral"` is the ramp that ends at charcoal.
-* `theme_madras()` has no outer margin by default: `plot_margin` is
+* `theme_maison()` has no outer margin by default: `plot_margin` is
   `margin(0, 0, 0, 0)`, where it was 30 pt on every side. Pass `plot_margin`
   to get the room back.
 * A font family that is not available now falls back to `"sans"`, with one
@@ -23,8 +31,8 @@
 
 ## New
 
-* `madras_colors` gains `cobalt`, `leaf`, `berry` and `olive`. Olive is a
-  context color for highlight charts: `madras_highlight(base = "olive")`.
+* `maison_colors` gains `cobalt`, `leaf`, `berry` and `olive`. Olive is a
+  context color for highlight charts: `maison_highlight(base = "olive")`.
 * Sequential ramps, each seven steps from warm-white: `seq_purple`,
   `seq_neutral`, `seq_gray`, `seq_red`, `seq_honey`, `seq_green`, `seq_rust`
   and `seq_cobalt`. The first seven are hand-tuned; `seq_cobalt` is generated
@@ -32,34 +40,34 @@
 * `diverging_green`, a plum to green diverging palette, and the `quiet`
   family (`quiet`, `quiet_purple`, `quiet_sage`) for scales with no good or
   bad direction.
-* `scale_fill_madras_div()` and its `colour` versions gain `palette`:
+* `scale_fill_maison_div()` and its `colour` versions gain `palette`:
   `"diverging"`, `"diverging_green"` or `"quiet"`.
-* `scale_fill_madras_likert()` gains `palette`: `"likert"` or `"quiet"`.
-* `theme_madras()` and `use_madras()` gain `background` (`NULL`,
+* `scale_fill_maison_likert()` gains `palette`: `"likert"` or `"quiet"`.
+* `theme_maison()` and `use_maison()` gain `background` (`NULL`,
   `"transparent"` or a color) and `fallback`.
 
-# madras 0.1.0
+# maison 0.1.0
 
-First version. madras replaces the styling code that lived in `twill.R`,
+First version. maison replaces the styling code that lived in `twill.R`,
 `R/tweed.R` and `new-palette.R`.
 
-* `theme_madras()` is a complete ggplot2 theme built on `theme_minimal()`. It
+* `theme_maison()` is a complete ggplot2 theme built on `theme_minimal()`. It
   carries the type scale, the warm-white (or, with `dark = TRUE`, charcoal)
   background, per-geom defaults for text, labels, bars, points and lines, and
   the default discrete and continuous palettes. The legend sits above the
   chart, flush left with the plot edge and untitled; `legend_position` moves
   it. It needs ggplot2 4.0.0 or later and changes no global state.
-* `madras_colors` holds the brand colors. `madras_pal()` returns the
+* `maison_colors` holds the brand colors. `maison_pal()` returns the
   categorical, sequential, diverging and Likert palettes as functions of `n`.
-* `scale_fill_madras_d()`, `scale_fill_madras_c()` and
-  `scale_fill_madras_div()`, with `colour` and `color` versions, are explicit
+* `scale_fill_maison_d()`, `scale_fill_maison_c()` and
+  `scale_fill_maison_div()`, with `colour` and `color` versions, are explicit
   scales for when a chart needs something other than the theme default.
-* `scale_fill_madras_likert()` colors agreement scales of 2 to 11 points.
+* `scale_fill_maison_likert()` colors agreement scales of 2 to 11 points.
   Ordered factors bypass theme palettes, so Likert charts need it.
-* `madras_highlight()` builds the values for a highlight chart.
-* `register_madras_fonts()` and `check_madras_fonts()` find the house fonts
+* `maison_highlight()` builds the values for a highlight chart.
+* `register_maison_fonts()` and `check_maison_fonts()` find the house fonts
   (Hanken Grotesk, Newsreader, IBM Plex Mono) and say how to install any that
   are missing.
-* `theme_madras_tt()` is the house tinytable theme.
-* `use_madras()` sets the ggplot2 theme and the tinytable theme for a
+* `theme_maison_tt()` is the house tinytable theme.
+* `use_maison()` sets the ggplot2 theme and the tinytable theme for a
   document in one call.

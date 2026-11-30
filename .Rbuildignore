@@ -3,4 +3,4 @@
 ^\.Rproj\.user$
 ^\.github$
 ^LICENSE\.md$
-^madras-phase[0-9]-prompt\.md$
+^(madras|maison)-phase[0-9]-prompt\.md$

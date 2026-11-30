@@ -1,4 +1,4 @@
-# madras technical spike (roadmap phase 0)
+# maison technical spike (roadmap phase 0)
 # How far can a ggplot2 theme alone set geom and palette defaults?
 # Run from the repo root:  Rscript dev/spike.R
 # Findings are summarised in dev/spike-findings.md.
@@ -97,7 +97,7 @@ check("alias resolves to the downloaded Bitter file",
 draw <- function(fam) {
   f <- tempfile(fileext = ".png")
   ragg::agg_png(f, width = 900, height = 240, res = 150)
-  grid::grid.text("Madras spike 0123", gp = grid::gpar(fontfamily = fam, fontsize = 24))
+  grid::grid.text("Maison spike 0123", gp = grid::gpar(fontfamily = fam, fontsize = 24))
   dev.off()
   unname(tools::md5sum(f))
 }
@@ -111,7 +111,7 @@ cat("  wrote", out, sep = "\n    ")
 
 # ---- Q4: the fallbacks, and what they cost ---------------------------------
 # Nothing above failed, so no fallback is needed. They are recorded here
-# because they are what madras must NOT reach for, and why.
+# because they are what maison must NOT reach for, and why.
 cat("\nQ4. fallbacks and their side effects\n")
 
 pristine_text <- resolved(ggplot(df, aes(x, y, label = y)) + geom_text())
