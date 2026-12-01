@@ -49,8 +49,6 @@ which keeps only the vertical gridlines, the ones you read the values against,
 and drops the horizontal rules between the concepts. maison leans toward clean 
 space and purposeful linework.
 
-<br/>
-
 ```{r boxplot}
 concepts <- data.frame(
   concept = rep(paste("Concept", LETTERS[4:1]), each = 60),
@@ -84,10 +82,15 @@ ggplot(concepts, aes(score, concept)) +
 
 ## 2. Annotated time series
 
-Raw points, a smoothed line, and a dashed straight-line trend. The event
-marker is a `geom_vline()` and the shaded period an `annotate("rect")`, both
-on their house defaults. The lines are labeled where they end, so there is
-no legend.
+Time series are a staple of my client work, especially when I track brand or
+campaign performance over time. They clutter quickly, so the eye needs help
+finding the moments that matter. maison keeps the lines simple and makes it
+easy to mark those moments. A plain `geom_vline()` draws a quiet rule for an
+event such as a relaunch, and `annotate("rect")` shades a period such as a
+campaign, both already styled. Here the raw monthly points sit in the
+background, a smoothed line carries the story, and a dashed line shows the
+overall trend. I label each line where it ends, which removes the need for a
+legend.
 
 ```{r time-series}
 tracker <- data.frame(month = months, t = 1:36)
@@ -127,9 +130,15 @@ ggplot(tracker, aes(month, index)) +
 
 ## 3. Small multiples with inline stats
 
-One panel per group, each with a one-line statistic under its title in the
-accent color. The statistic is a `geom_text()` pinned to the panel's top left
-corner with `-Inf` and `Inf`.
+We often compare time series side by side with faceted plots, one panel per
+region, brand or segment. Facets get busy fast, so maison strips them back.
+Panel titles sit flush left in plain text with no grey boxes, and
+`theme_maison(panel_spacing = ...)` controls the gap between panels. I like
+to put the headline number right under each title, here the current score and
+the change since launch, in the accent color. The reader gets the takeaway
+for each region before they even read the line. The trick is a `geom_text()`
+placed at `x = -Inf, y = Inf`, which pins it to the top left of every panel.
+
 
 ```{r small-multiples}
 regions <- expand.grid(t = 1:24, region = c("North", "South", "East", "West"))
@@ -153,15 +162,22 @@ ggplot(regions, aes(t, score)) +
   scale_x_continuous(breaks = c(6, 12, 18)) +
   scale_y_continuous(limits = c(50, 85), breaks = seq(50, 80, 10)) +
   labs(title = "The North pulls away", subtitle = "Satisfaction by month since launch", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", panel_spacing = grid::unit(1, "lines"))
+  theme_maison(base_family = "sans", panel_spacing = grid::unit(1, "lines")) +
+  theme(
+    strip.text = element_text(margin = margin(l = 0, b = 4)),
+    axis.text = element_text(face = "bold", size = 8)
+    )
 ```
 
 ## 4. Zone bands
 
-Horizontal bands name the ranges a score can fall in. The bands are a
-`geom_rect()` with a mapped fill, drawn before the line so they sit behind
-it. A theme cannot make a mapped fill translucent, so `alpha` is set on the
-layer.
+Scores mean little on their own. A client wants to know whether 45 is good.
+When I report a metric with known benchmarks, such as brand health or NPS, I
+shade the ranges behind the line, so the reader sees at a glance when the
+brand moved from weak to fair to strong. The line carries the story, and the
+bands give it meaning. The bands are a `geom_rect()` drawn before the line so
+they sit behind it, with `alpha` set on the layer because a theme can't make
+a mapped fill translucent.
 
 ```{r zone-bands}
 zones <- data.frame(
@@ -181,11 +197,15 @@ ggplot(health) +
     data = zones, hjust = 0, vjust = 1, size = small
   ) +
   geom_line(aes(month, score), linewidth = 0.9) +
-  scale_fill_manual(values = unname(maison_colors[c("rust_light", "sand", "green_light")])) +
+  scale_fill_manual(values = maison_pal("seq_gray")(7)[2:4])  +
   scale_x_date(date_labels = "%Y", date_breaks = "1 year", expand = c(0, 0)) +
-  scale_y_continuous(expand = c(0, 0)) +
+  scale_y_continuous(breaks = c(30, 50), expand = c(0, 0)) +
   labs(title = "From weak to strong in three years", subtitle = "Brand health score", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "", plot_margin = margin(r = 12))
+  theme_maison(base_family = "sans", grid = "", plot_margin = margin(r = 12)) +
+  theme(
+    axis.text = element_text(face = "bold", size = 8),
+    axis.text.x = element_text(hjust = 0)
+  )
 ```
 
 ## 5. Dot timeline
