@@ -1,9 +1,10 @@
 url: https://maison.profvincent.com
 
-# The site matches a Tweed HTML report: Bootswatch flatly, Newsreader for
-# text and headings, IBM Plex Mono for code and tables, and Tweed's colors
-# (from tweed/_brand.yml). Tweed-specific rules live in pkgdown/extra.scss.
-# Nothing here depends on Tweed at build time.
+# The site takes Tweed's layout and type (Bootswatch flatly, Newsreader for
+# text and headings, IBM Plex Mono for code and tables) and maison's own
+# colors (maison_colors): ink text on warm_white, indigo primary, red links.
+# Tweed-specific rules live in pkgdown/extra.scss. Nothing here depends on
+# Tweed at build time.
 template:
   bootstrap: 5
   bootswatch: flatly
@@ -13,15 +14,15 @@ template:
     code_font: {google: {family: "IBM Plex Mono", wght: [400, 500, 600, 700]}}
     font-size-root: 14pt
     headings-font-weight: 500
-    fg: "#111111"
-    bg: "#FFFFFF"
-    primary: "#023EA8"
-    secondary: "#6C757D"
-    info: "#0096C7"
-    success: "#339966"
-    warning: "#EE9B00"
-    danger: "#95172C"
-    link-color: "#F62477"
+    fg: "#28282B"   # ink
+    bg: "#FAF9F7"   # warm_white
+    primary: "#264884"   # indigo
+    secondary: "#807B6C"   # olive
+    info: "#2D7F9A"   # petrol
+    success: "#609B71"   # leaf
+    warning: "#DBA940"   # honey
+    danger: "#C0292D"   # red
+    link-color: "#C0292D"   # red
     h3-font-size: 1.3rem
     h4-font-size: 0.9rem
 
