@@ -1,0 +1,243 @@
+/* =============================================================================
+   maison pkgdown site: Tweed layout, maison colors
+   -----------------------------------------------------------------------------
+   Fonts come from Tweed's _brand.yml and colors from maison_colors; both are
+   set in _pkgdown.yml (template: bslib). This file ports the rules from Tweed's house theme
+   (tweed/_extensions/tweed/tweed.scss) that apply to a pkgdown page, plus a
+   few pkgdown-specific adjustments so the site reads like a Tweed report.
+   Keep it in step with tweed.scss by hand; there is no build-time link.
+   ============================================================================= */
+
+$tweed-ink: #28282B;        // maison ink
+$tweed-gray: #807B6C;       // maison olive
+$tweed-rule: #E2DFD9;       // a warm hairline on warm_white
+$maison-plum: #463752;
+$maison-code-bg: #F1EFEB;
+$tweed-mono: "IBM Plex Mono", monospace;
+$tweed-body-width: 760px;
+
+// -----------------------------------------------------------------------------
+// Navbar: white with a hairline rule, like a report with no cover image
+// -----------------------------------------------------------------------------
+
+.navbar {
+  background-color: $body-bg !important;
+  border-bottom: 1px solid $tweed-rule;
+  font-size: 0.95rem;
+
+  .navbar-brand {
+    font-weight: 600;
+    color: $tweed-ink;
+  }
+
+  .nav-link {
+    color: $tweed-ink;
+
+    &:hover,
+    &:focus {
+      color: $link-color;
+    }
+  }
+
+  .nav-item .nav-link.active,
+  .nav-item.active > .nav-link {
+    color: $primary;
+  }
+}
+
+.navbar .version {
+  color: $tweed-gray;
+}
+
+// -----------------------------------------------------------------------------
+// Text column: Tweed sets the body at about 720px. Keep prose to a reading
+// measure; the sidebar (table of contents) stays on the right.
+// -----------------------------------------------------------------------------
+
+main > :not(.ref-index):not(.table):not(dl) {
+  max-width: $tweed-body-width;
+}
+
+.page-header {
+  padding-top: 2.75rem;
+  border-bottom: none;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+  }
+
+  .subtitle,
+  small.dont-index {
+    color: $tweed-gray;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Headings (Tweed section 2): h1 semibold, h2 default, h3 italic and light,
+// h4 uppercase and tracked.
+// -----------------------------------------------------------------------------
+
+main {
+  h1 {
+    font-weight: 600;
+    padding-bottom: 1rem;
+  }
+
+  // Quarto rules off h2 with a hairline, as Tweed reports show.
+  h2 {
+    margin-top: 2.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid $tweed-rule;
+  }
+
+  h3 {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  h4 {
+    margin-bottom: 1.3em;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+}
+
+// pkgdown adds a hover anchor to headings; keep it quiet.
+.anchor {
+  color: $tweed-gray;
+}
+
+// -----------------------------------------------------------------------------
+// Code: IBM Plex Mono on Tweed's soft gray field, no heavy border
+// -----------------------------------------------------------------------------
+
+pre {
+  background-color: $maison-code-bg;
+  border: 1px solid $tweed-rule;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+code {
+  font-size: 0.85em;
+}
+
+// Inline code: a pale chip as in a Tweed report, in maison plum.
+p code,
+li code,
+td code,
+.dont-index code {
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.2rem;
+  color: $maison-plum;
+  background-color: $maison-code-bg;
+}
+
+// Function names in code are auto-linked by pkgdown; drop the underline so
+// code reads like Tweed's (still clickable).
+pre a,
+code a {
+  text-decoration: none;
+}
+
+// Output lines (#>) set lighter than the code that made them.
+pre code .co {
+  color: $tweed-gray;
+}
+
+// -----------------------------------------------------------------------------
+// Figures: charts sit flush with the text column, no frame
+// -----------------------------------------------------------------------------
+
+main img {
+  border: none;
+  box-shadow: none;
+}
+
+// -----------------------------------------------------------------------------
+// Tables (Tweed section 6): data tables in the monospace face, small size
+// -----------------------------------------------------------------------------
+
+body table.tinytable td,
+body table.tinytable th {
+  font-family: $tweed-mono;
+  font-size: 0.75rem;
+}
+
+table.tinytable tfoot td {
+  text-align: left !important;
+  font-size: 0.7rem;
+}
+
+// Markdown tables in the README and reference pages: hairline rules, no
+// stripes, mono only where they hold code.
+main table.table {
+  font-size: 0.95rem;
+
+  > :not(caption) > * > * {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  th {
+    font-weight: 600;
+    border-bottom: 1px solid $tweed-ink;
+  }
+
+  td {
+    border-color: $tweed-rule;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Reference index and topic pages
+// -----------------------------------------------------------------------------
+
+.ref-index h2,
+.ref-index h3 {
+  font-style: normal;
+}
+
+.ref-index dt code,
+.ref-index dt a {
+  font-family: $tweed-mono;
+}
+
+// Sidebar ("On this page", links): smaller type, labels set like Tweed h4
+aside {
+  padding-top: 1.5rem;
+  font-size: 0.9rem;
+
+  h2 {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $tweed-gray;
+  }
+}
+
+#toc .nav-link {
+  color: $tweed-ink;
+
+  &.active {
+    color: $primary;
+    font-weight: 500;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Footer (Tweed section 12)
+// -----------------------------------------------------------------------------
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid $tweed-rule;
+  color: $tweed-gray;
+  font-size: 0.85rem;
+}
