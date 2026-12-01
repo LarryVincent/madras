@@ -1,5 +1,5 @@
 ---
-title: "Gallery"
+title: "Sample Plots Using Maison"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Gallery}
@@ -14,15 +14,15 @@ knitr::opts_chunk$set(
 )
 ```
 
-Fifteen charts drawn with maison, each with the code that makes it. The theme
-carries the fonts, colors and per-geom defaults, so the code below is mostly
-about the chart's form and very little about its styling.
 
-All the data is simulated in the next chunk. Every chart ends with
-`theme_maison(base_family = "sans")` so the vignette builds without the house
-fonts. In a report, call `set_maison()` once in the setup chunk and add
-`theme_maison()` only to the charts that need an argument, such as
-`grid = "X"`.
+maison is the house style of Conclusive and the style guide I use in my
+classes. The fifteen plots below, all built with simulated data, show how I
+use it in client presentations and in the materials I share with students.
+
+Every chart ends with `theme_maison(base_family = "sans")` so the vignette
+builds without the house fonts. In a report, call `set_maison()` once in the
+setup chunk, then add `theme_maison()` only to charts that need an argument,
+such as `grid = "X"`. In my own work, the base font is Adobe's Aktiv Grotesk.
 
 ```{r setup}
 library(ggplot2)
@@ -37,10 +37,19 @@ small <- 9 / .pt
 
 ## 1. Distribution boxplot
 
-The concept-test chart. Light horizontal boxes show the spread, faint points
-show every answer, and a large dot with a boxed label marks the mean. Outliers
-are hidden because the points already show them. Horizontal layouts take
-`grid = "X"`.
+I rarely show boxplots to clients. Most of them are senior executives who want
+the recommendation, not the distribution. For students and for my more
+data-science-minded clients, though, a boxplot earns its place, especially
+when I'm reporting the results of an experiment like a concept test.
+
+Here is how I draw one. Light horizontal boxes show the spread, faint points
+show every answer, and a large dot with a boxed label marks the mean. Because 
+the values run along the horizontal axis, I set `theme_maison(grid = "X")`, 
+which keeps only the vertical gridlines, the ones you read the values against, 
+and drops the horizontal rules between the concepts. maison leans toward clean 
+space and purposeful linework.
+
+<br/>
 
 ```{r boxplot}
 concepts <- data.frame(

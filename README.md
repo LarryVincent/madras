@@ -9,7 +9,7 @@ maison is the presentation layer behind a family of reporting tools. It gives ev
 ## Where it fits
 
 | Project | Role |
-| --- | --- |
+| --- | --------- |
 | [loom](https://github.com/LarryVincent/loom) | Headless survey workflow: import, codebook, analysis, unstyled charts |
 | **maison** | How charts and tables look |
 | [Tweed](https://github.com/LarryVincent/tweed) | Quarto HTML report template |
@@ -71,7 +71,7 @@ The pieces also work on their own:
 The palettes, all by name through `maison_pal()` and the scales:
 
 | Kind | Palettes |
-| --- | --- |
+| --- | -------- |
 | Categorical | `categorical` (eight colors), `categorical_dark` (six that read on charcoal) |
 | Sequential | `seq_purple` (the default), `seq_neutral`, `seq_gray`, `seq_red`, `seq_honey`, `seq_green`, `seq_rust`, `seq_cobalt` |
 | Diverging | `diverging` (charcoal to red), `diverging_green` (plum to green), `quiet` |
@@ -100,7 +100,7 @@ Six things to know:
 ## Roadmap
 
 | Phase | Scope |
-| --- | --- |
+| --- | ----------- |
 | 0 | Done: technical spike in `dev/`, confirming a ggplot2 theme alone can set geom and palette defaults |
 | 1 | Done in 0.1.0: `theme_maison()`, palettes and scales, Likert and highlight palettes, font checks, tinytable theme, `set_maison()`, visual snapshot tests |
 | 2 | Done in 0.2.0: eight-color categorical palette and a dark-slide order, hand-tuned sequential ramps, quiet palettes, zero margins, transparent background, quiet fallback for missing fonts |
@@ -109,4 +109,4 @@ Six things to know:
 
 ## License
 
-MIT © Larry Vincent
+MIT © Laurence Vincent
