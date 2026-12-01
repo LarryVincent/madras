@@ -1,0 +1,57 @@
+url: https://maison.profvincent.com
+
+# The site matches a Tweed HTML report: Bootswatch flatly, Newsreader for
+# text and headings, IBM Plex Mono for code and tables, and Tweed's colors
+# (from tweed/_brand.yml). Tweed-specific rules live in pkgdown/extra.scss.
+# Nothing here depends on Tweed at build time.
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    base_font: {google: {family: "Newsreader", wght: [300, 400, 500, 600], ital: [0, 1]}}
+    heading_font: {google: {family: "Newsreader", wght: [300, 400, 500, 600], ital: [0, 1]}}
+    code_font: {google: {family: "IBM Plex Mono", wght: [400, 500, 600, 700]}}
+    font-size-root: 14pt
+    headings-font-weight: 500
+    fg: "#111111"
+    bg: "#FFFFFF"
+    primary: "#023EA8"
+    secondary: "#6C757D"
+    info: "#0096C7"
+    success: "#339966"
+    warning: "#EE9B00"
+    danger: "#95172C"
+    link-color: "#F62477"
+    h3-font-size: 1.3rem
+    h4-font-size: 0.9rem
+
+navbar:
+  bg: light
+  structure:
+    left: [reference, articles, news]
+    right: [search, github]
+
+reference:
+  - title: Set up
+    contents:
+      - set_maison
+      - find_maison_fonts
+  - title: Themes
+    contents:
+      - theme_maison
+      - theme_maison_tt
+  - title: Scales
+    contents:
+      - starts_with("scale_")
+  - title: Colors and palettes
+    contents:
+      - maison_colors
+      - maison_pal
+      - maison_highlight
+      - maison_label_color
+
+articles:
+  - title: Articles
+    navbar: ~
+    contents:
+      - gallery
