@@ -1,4 +1,4 @@
-# maison
+# maison <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
 **House styling for ggplot2 and tinytable.**
 
