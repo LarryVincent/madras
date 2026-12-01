@@ -1,0 +1,9 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  gallery: gallery.html
+last_built: 2026-12-01T06:20Z
+urls:
+  reference: https://maison.profvincent.com/reference
+  article: https://maison.profvincent.com/articles
