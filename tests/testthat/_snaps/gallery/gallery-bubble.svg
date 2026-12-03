@@ -26,48 +26,54 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMjYuMzF8NzIwLjAwfDUxLjc4fDU0OS42Mg==)'>
-<polyline points='26.31,438.91 720.00,438.91 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
-<polyline points='26.31,294.53 720.00,294.53 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
-<polyline points='26.31,150.16 720.00,150.16 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
-<polyline points='221.30,549.62 221.30,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
-<polyline points='437.54,549.62 437.54,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
-<polyline points='653.78,549.62 653.78,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
-<line x1='26.31' y1='294.53' x2='720.00' y2='294.53' style='stroke-width: 0.64; stroke: #858485; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
-<circle cx='350.87' cy='408.93' r='8.85' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='688.47' cy='362.57' r='10.41' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='550.57' cy='472.35' r='10.97' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='103.02' cy='103.79' r='10.91' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='457.40' cy='301.76' r='4.19' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='444.50' cy='426.19' r='7.74' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='482.06' cy='361.19' r='6.01' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='57.84' cy='74.41' r='4.02' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='209.17' cy='120.53' r='11.04' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='490.58' cy='444.87' r='8.57' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<circle cx='626.19' cy='526.99' r='10.67' style='stroke-width: 0.74; stroke: #C0292D; stroke-opacity: 0.70; fill: #C0292D; fill-opacity: 0.70;' />
-<circle cx='417.40' cy='295.70' r='7.16' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
-<text x='326.97' y='429.18' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.52px' lengthAdjust='spacingAndGlyphs'>Brand A</text>
-<text x='696.51' y='348.57' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.52px' lengthAdjust='spacingAndGlyphs'>Brand B</text>
-<text x='526.65' y='492.64' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.02px' lengthAdjust='spacingAndGlyphs'>Brand C</text>
-<text x='126.87' y='89.79' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.02px' lengthAdjust='spacingAndGlyphs'>Brand D</text>
-<text x='481.25' y='321.95' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.52px' lengthAdjust='spacingAndGlyphs'>Brand E</text>
-<text x='420.66' y='446.38' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.02px' lengthAdjust='spacingAndGlyphs'>Brand F</text>
-<text x='505.94' y='347.13' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.52px' lengthAdjust='spacingAndGlyphs'>Brand G</text>
-<text x='90.64' y='65.17' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.02px' lengthAdjust='spacingAndGlyphs'>Brand H</text>
-<text x='232.91' y='106.61' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='29.02px' lengthAdjust='spacingAndGlyphs'>Brand I</text>
-<text x='466.78' y='465.02' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='31.02px' lengthAdjust='spacingAndGlyphs'>Brand J</text>
-<text x='650.11' y='512.94' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.52px' lengthAdjust='spacingAndGlyphs'>Brand K</text>
-<text x='393.58' y='281.70' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='31.53px' lengthAdjust='spacingAndGlyphs'>Brand L</text>
+<polyline points='26.31,542.33 720.00,542.33 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='26.31,465.62 720.00,465.62 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='26.31,388.91 720.00,388.91 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='26.31,312.20 720.00,312.20 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='26.31,235.50 720.00,235.50 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='26.31,158.79 720.00,158.79 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='26.31,82.08 720.00,82.08 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='37.50,549.62 37.50,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='240.93,549.62 240.93,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='444.35,549.62 444.35,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<polyline points='647.78,549.62 647.78,51.78 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
+<line x1='26.31' y1='312.20' x2='720.00' y2='312.20' style='stroke-width: 0.64; stroke: #858485; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<circle cx='57.84' cy='74.41' r='4.56' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='139.21' cy='220.15' r='6.10' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='220.58' cy='112.76' r='5.50' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='291.78' cy='250.84' r='7.62' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='362.98' cy='342.89' r='8.47' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='424.01' cy='197.14' r='6.65' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='485.04' cy='434.94' r='9.73' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='546.07' cy='381.24' r='8.20' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<circle cx='617.27' cy='526.99' r='11.04' style='stroke-width: 0.74; stroke: #C0292D; stroke-opacity: 0.70; fill: #C0292D; fill-opacity: 0.70;' />
+<circle cx='688.47' cy='473.29' r='10.30' style='stroke-width: 0.74; stroke: #463752; stroke-opacity: 0.70; fill: #463752; fill-opacity: 0.70;' />
+<text x='49.77' y='94.67' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.52px' lengthAdjust='spacingAndGlyphs'>Brand A</text>
+<text x='163.01' y='206.17' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.52px' lengthAdjust='spacingAndGlyphs'>Brand B</text>
+<text x='196.66' y='133.05' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.02px' lengthAdjust='spacingAndGlyphs'>Brand C</text>
+<text x='315.63' y='236.83' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.02px' lengthAdjust='spacingAndGlyphs'>Brand D</text>
+<text x='386.80' y='328.90' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.52px' lengthAdjust='spacingAndGlyphs'>Brand E</text>
+<text x='400.15' y='217.36' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='32.02px' lengthAdjust='spacingAndGlyphs'>Brand F</text>
+<text x='508.92' y='420.87' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.52px' lengthAdjust='spacingAndGlyphs'>Brand G</text>
+<text x='569.89' y='367.25' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='33.02px' lengthAdjust='spacingAndGlyphs'>Brand H</text>
+<text x='640.71' y='513.27' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='29.02px' lengthAdjust='spacingAndGlyphs'>Brand I</text>
+<text x='665.96' y='492.69' text-anchor='middle' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='31.02px' lengthAdjust='spacingAndGlyphs'>Brand J</text>
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
-<text x='21.15' y='442.87' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='10.23px' lengthAdjust='spacingAndGlyphs'>-2</text>
-<text x='21.15' y='298.49' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='21.15' y='154.12' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='221.30' y='562.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>40</text>
-<text x='437.54' y='562.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>60</text>
-<text x='653.78' y='562.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>80</text>
+<text x='21.15' y='546.29' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='10.23px' lengthAdjust='spacingAndGlyphs'>-3</text>
+<text x='21.15' y='469.58' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='10.23px' lengthAdjust='spacingAndGlyphs'>-2</text>
+<text x='21.15' y='392.87' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='10.23px' lengthAdjust='spacingAndGlyphs'>-1</text>
+<text x='21.15' y='316.16' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='21.15' y='239.45' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='21.15' y='162.75' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='21.15' y='86.04' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='6.40px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='37.50' y='562.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='240.93' y='562.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>40</text>
+<text x='444.35' y='562.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>60</text>
+<text x='647.78' y='562.69' text-anchor='middle' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='12.79px' lengthAdjust='spacingAndGlyphs'>80</text>
 <text x='720.00' y='574.13' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='79.56px' lengthAdjust='spacingAndGlyphs'>Awareness, percent</text>
 <text transform='translate(6.19,51.78) rotate(-90)' text-anchor='end' style='font-size: 9.00px; fill: #28282B; font-family: sans;' textLength='95.07px' lengthAdjust='spacingAndGlyphs'>Change in share, points</text>
-<text x='0.00' y='34.35' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='307.53px' lengthAdjust='spacingAndGlyphs'>Bubble size is the number of buyers. Brand K is the client.</text>
+<text x='0.00' y='34.35' style='font-size: 12.00px; fill: #28282B; font-family: sans;' textLength='302.86px' lengthAdjust='spacingAndGlyphs'>Bubble size is the number of buyers. Brand I is the client.</text>
 <text x='0.00' y='12.39' style='font-size: 18.00px; font-weight: bold; fill: #28282B; font-family: sans;' textLength='321.22px' lengthAdjust='spacingAndGlyphs'>The best-known brands are losing share</text>
 </g>
 </svg>
