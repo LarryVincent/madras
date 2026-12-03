@@ -32,6 +32,13 @@ navbar:
     left: [intro, reference, articles, news]
     right: [search, github]
 
+footer:
+  structure:
+    left: [developed_by, tufte]
+    right: [built_with]
+  components:
+    tufte: "The site's type and layout draw on Edward Tufte's ethos. It is not a port of the tufte package or of Tufte CSS."
+
 reference:
   - title: Set up
     contents:
