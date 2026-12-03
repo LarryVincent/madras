@@ -6,9 +6,9 @@ test_that("gallery recipes match their snapshots", {
 
   plots <- gallery_plots()
   expect_named(plots, c(
-    "boxplot", "time-series", "small-multiples", "zone-bands", "dot-timeline",
-    "in-bar-labels", "stacked-bars", "bubble", "dumbbell", "likert",
-    "likert-quiet", "highlight", "heatmap", "donut", "dark", "transparent"
+    "ranked-bars", "dumbbell", "boxplot", "likert", "likert-quiet", "heatmap",
+    "dot-timeline", "time-series", "small-multiples", "zone-bands", "bubble",
+    "donut"
   ))
   for (recipe in names(plots)) {
     vdiffr::expect_doppelganger(paste("gallery", recipe), plots[[recipe]])

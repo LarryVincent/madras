@@ -37,6 +37,9 @@ library(maison)
 set_maison()
 ```
 
+New to maison? Start with `vignette("maison")`, which covers the setup,
+fonts, palettes, dark slides and transparent backgrounds.
+
 The charts below end with `theme_maison(base_family = "sans")` so this page
 builds on machines without the house fonts. In my own work the base font is
 Adobe's Aktiv Grotesk.
@@ -308,8 +311,8 @@ ggplot(quarters, aes(quarter, share)) +
 ```
 
 **maison vs ggplot2:** the line and dot weights are my values, set on the
-layers. maison's defaults are thinner, so copy the `linewidth`, `alpha` and
-`size` as they are. The theme supplies the plum.
+layers so the chart looks the same whatever the package defaults are. The
+theme supplies the plum.
 
 ### Monthly series with events
 
@@ -341,8 +344,8 @@ ggplot(tracker, aes(month, index)) +
     "text", x = as.Date("2024-09-15"), y = 72, label = "Relaunch",
     hjust = 0, size = small, colour = quiet
   ) +
-  geom_point(alpha = 0.35) +
-  geom_line(aes(y = trend), linetype = "dashed", colour = quiet) +
+  geom_point(size = 1.5, alpha = 0.35) +
+  geom_line(aes(y = trend), linetype = "dashed", linewidth = 0.5, colour = quiet) +
   geom_line(aes(y = smooth), linewidth = 0.9) +
   annotate(
     "text", x = last$month + 20, y = c(last$smooth, last$trend),
@@ -358,7 +361,9 @@ ggplot(tracker, aes(month, index)) +
 **maison vs ggplot2:** the theme styles `geom_vline()` as a thin dashed gray
 rule and `annotate("rect")` as a light gray band with no outline, so neither
 needs arguments. The labels, smoothing and end-of-line text are ggplot2.
-`clip = "off"` and the right margin make room for the line labels.
+`clip = "off"` and the right margin make room for the line labels. Keep
+the raw points small and the dashed trend thin, so neither outweighs the
+line that carries the story.
 
 ### Small multiples
 
