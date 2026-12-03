@@ -9,8 +9,9 @@
 #' * **Geom defaults.** `geom_text()` and `geom_label()` use the base family
 #'   and the text color at `label_size`; bars, points, lines and segments are
 #'   plum. Points are large (size 3.75) and lines and segments thick
-#'   (linewidth 1.25) and faded to 60%, so a dot timeline reads well on a
-#'   small screen with the line lighter than its dots. The chart types below have house defaults too. An explicit
+#'   (linewidth 1.25), so charts read on a small screen. For a dot timeline,
+#'   add `geom_line(alpha = 0.6)` so the line reads lighter than its dots.
+#'   The chart types below have house defaults too. An explicit
 #'   argument such as `geom_col(fill = )` still wins.
 #' * **Palettes.** Discrete fills and colors use the categorical palette, and
 #'   continuous ones the `seq_purple` ramp, with no `scale_*()` call. The
@@ -29,7 +30,7 @@
 #' | `geom_errorbar()`, `geom_linerange()`, `geom_pointrange()` | thin, in the text color |
 #' | `geom_ribbon()`, `geom_area()`, `geom_density()` | a translucent plum fill with no outline |
 #' | `geom_smooth()` | a line in the text color over a light band |
-#' | `geom_segment()` | thick, faded plum, like `geom_line()`, so dumbbells match dot timelines |
+#' | `geom_segment()` | thick plum, like `geom_line()`, so dumbbells match line charts |
 #' | `geom_curve()` | thin plum, which suits an annotation arrow |
 #' | `geom_tile()` | plum, like bars, when `fill` is not mapped |
 #'
@@ -44,7 +45,7 @@
 #'   translucent fill applies only when `fill` is not mapped. With
 #'   `aes(fill = )`, add `alpha = 0.35` to the layer.
 #' * **`annotate("segment")`** is the same geom as `geom_segment()`, so it
-#'   takes the thick, faded line default. For an annotation arrow or a
+#'   takes the thick line default. For an annotation arrow or a
 #'   reference segment, pass `linewidth = 0.3` and a quiet color such as
 #'   `maison_colors[["mauve"]]`.
 #'
@@ -287,9 +288,7 @@ theme_maison <- function(base_family = "Hanken Grotesk",
     colour = reference_col, linewidth = 0.3, linetype = "dashed"
   )
   interval <- ggplot2::element_geom(colour = on$text, linewidth = 0.3)
-  timeline_line <- ggplot2::element_geom(
-    colour = scales::alpha(data_col, 0.6), linewidth = 1.25
-  )
+  data_line <- ggplot2::element_geom(colour = data_col, linewidth = 1.25)
   seq_purple <- scales::pal_gradient_n(palette_anchors("seq_purple"))
   categorical <- maison_pal(if (dark) "categorical_dark" else "categorical")
 
@@ -357,14 +356,14 @@ theme_maison <- function(base_family = "Hanken Grotesk",
         colour = on$text, fill = fill, fontsize = label_size
       ),
       geom.bar = ggplot2::element_geom(fill = data_col),
-      # Dot timelines: big dots, and a thick line faded to 60% so it reads
-      # lighter than the dots it joins. A theme has no alpha, so the fade is
-      # in the line color itself.
+      # Big dots and thick lines read on a small screen. Lines stay solid:
+      # without dots the line is the data. A dot timeline fades its line
+      # with `geom_line(alpha = 0.6)`.
       geom.point = ggplot2::element_geom(colour = data_col, pointsize = 3.75),
-      geom.line = timeline_line,
+      geom.line = data_line,
       # Dumbbells match lines. annotate("segment") is the same geom, so it
       # cannot have the reference-line defaults as well.
-      geom.segment = timeline_line,
+      geom.segment = data_line,
       # GeomTile inherits from GeomRect; without this an unmapped tile would
       # take the shaded-period fill.
       geom.tile = ggplot2::element_geom(fill = data_col),
