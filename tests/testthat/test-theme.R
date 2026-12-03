@@ -225,8 +225,12 @@ test_that("geom defaults come from the theme", {
   expect_equal(label$fill, maison_colors[["warm_white"]])
   expect_equal(label$family, "sans")
 
-  expect_equal(resolved(p, 4)$colour, maison_colors[["plum"]])
-  expect_equal(resolved(p, 5)$colour, maison_colors[["plum"]])
+  point <- resolved(p, 4)
+  expect_equal(point$colour, maison_colors[["plum"]])
+  expect_equal(point$size, 3.75)
+  line <- resolved(p, 5, cols = c("colour", "linewidth"))
+  expect_equal(line$colour, scales::alpha(maison_colors[["plum"]], 0.6))
+  expect_equal(line$linewidth, 1.25)
 
   sized <- ggplot(bars, aes(x, y, label = y)) + geom_text() + test_theme(label_size = 9)
   expect_equal(resolved(sized)$size, 9 / .pt)
@@ -366,7 +370,7 @@ test_that("smooths are a text-colored line over a light band", {
 test_that("segments match lines, so dumbbells match line charts", {
   segment <- drawn(geom_segment(aes(xend = x, yend = hi)))
   line <- drawn(geom_line(aes(group = 1)))
-  expect_equal(segment$colour, maison_colors[["plum"]])
+  expect_equal(segment$colour, scales::alpha(maison_colors[["plum"]], 0.6))
   expect_equal(segment[c("colour", "linewidth", "linetype")], line[c("colour", "linewidth", "linetype")])
 })
 
@@ -377,7 +381,7 @@ test_that("the chart-type defaults follow dark", {
   mauve <- maison_colors[["mauve"]]
   expect_equal(drawn(geom_errorbar(aes(ymin = lo, ymax = hi)), dark)$colour, white)
   expect_equal(drawn(geom_boxplot(), dark)$colour, white)
-  expect_equal(drawn(geom_segment(aes(xend = x, yend = hi)), dark)$colour, mauve)
+  expect_equal(drawn(geom_segment(aes(xend = x, yend = hi)), dark)$colour, scales::alpha(mauve, 0.6))
   expect_equal(drawn(geom_area(aes(group = 1)), dark)$fill, scales::alpha(mauve, 0.5))
   reference <- drawn(geom_hline(yintercept = 1), dark)$colour
   expect_gt(contrast_ratio(reference, charcoal), 3)

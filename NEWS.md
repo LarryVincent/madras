@@ -1,3 +1,12 @@
+# maison (development version)
+
+* Dot timelines need no styling. `theme_maison()` draws points larger (size
+  3.75) and lines and segments thicker (linewidth 1.25) and faded to 60%, so
+  the line reads lighter than the dots and the chart holds up on a small
+  screen. Dumbbells pick up the same look. `geom_curve()` stays thin for
+  annotation arrows. Pass `size`, `linewidth` or `colour` to a layer to
+  override.
+
 # maison 0.3.0
 
 The first version prepared for CRAN.

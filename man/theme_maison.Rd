@@ -115,7 +115,9 @@ Nothing global is changed, so a plot without the theme is unaffected.
 \itemize{
 \item \strong{Geom defaults.} \code{geom_text()} and \code{geom_label()} use the base family
 and the text color at \code{label_size}; bars, points, lines and segments are
-plum. The chart types below have house defaults too. An explicit
+plum. Points are large (size 3.75) and lines and segments thick
+(linewidth 1.25) and faded to 60\%, so a dot timeline reads well on a
+small screen with the line lighter than its dots. The chart types below have house defaults too. An explicit
 argument such as \code{geom_col(fill = )} still wins.
 \item \strong{Palettes.} Discrete fills and colors use the categorical palette, and
 continuous ones the \code{seq_purple} ramp, with no \verb{scale_*()} call. The
@@ -136,7 +138,8 @@ palettes to them, so Likert charts need \code{\link[=scale_fill_maison_likert]{s
    \code{geom_errorbar()}, \code{geom_linerange()}, \code{geom_pointrange()} \tab thin, in the text color \cr
    \code{geom_ribbon()}, \code{geom_area()}, \code{geom_density()} \tab a translucent plum fill with no outline \cr
    \code{geom_smooth()} \tab a line in the text color over a light band \cr
-   \code{geom_segment()}, \code{geom_curve()} \tab plum, like \code{geom_line()}, so dumbbells match line charts \cr
+   \code{geom_segment()} \tab thick, faded plum, like \code{geom_line()}, so dumbbells match dot timelines \cr
+   \code{geom_curve()} \tab thin plum, which suits an annotation arrow \cr
    \code{geom_tile()} \tab plum, like bars, when \code{fill} is not mapped \cr
 }
 
@@ -151,7 +154,9 @@ Four things a theme cannot set, so they stay arguments:
 translucent fill applies only when \code{fill} is not mapped. With
 \code{aes(fill = )}, add \code{alpha = 0.35} to the layer.
 \item \strong{\code{annotate("segment")}} is the same geom as \code{geom_segment()}, so it
-takes the plum line default. For a reference segment, pass \code{linetype = "dashed"} and a quiet color such as \code{maison_colors[["mauve"]]}.
+takes the thick, faded line default. For an annotation arrow or a
+reference segment, pass \code{linewidth = 0.3} and a quiet color such as
+\code{maison_colors[["mauve"]]}.
 }
 
 A label for a shaded period is an ordinary \code{annotate("text")}; make it
