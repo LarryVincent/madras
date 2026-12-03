@@ -30,15 +30,15 @@
 <polyline points='289.67,549.62 289.67,26.09 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
 <polyline points='471.63,549.62 471.63,26.09 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
 <polyline points='653.59,549.62 653.59,26.09 ' style='stroke-width: 0.43; stroke: #E2E1E0; stroke-linecap: butt;' />
-<line x1='253.28' y1='451.45' x2='526.22' y2='451.45' style='stroke-width: 1.12; stroke: #463752; stroke-linecap: butt;' />
-<line x1='635.39' y1='287.85' x2='689.98' y2='287.85' style='stroke-width: 1.12; stroke: #463752; stroke-linecap: butt;' />
-<line x1='89.52' y1='124.25' x2='144.11' y2='124.25' style='stroke-width: 1.12; stroke: #463752; stroke-linecap: butt;' />
-<circle cx='253.28' cy='451.45' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #FAF9F7;' />
-<circle cx='635.39' cy='287.85' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #FAF9F7;' />
-<circle cx='89.52' cy='124.25' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #FAF9F7;' />
-<circle cx='526.22' cy='451.45' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
-<circle cx='689.98' cy='287.85' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
-<circle cx='144.11' cy='124.25' r='2.04' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<line x1='253.28' y1='451.45' x2='526.22' y2='451.45' style='stroke-width: 2.67; stroke: #463752; stroke-linecap: butt;' />
+<line x1='635.39' y1='287.85' x2='689.98' y2='287.85' style='stroke-width: 2.67; stroke: #463752; stroke-linecap: butt;' />
+<line x1='89.52' y1='124.25' x2='144.11' y2='124.25' style='stroke-width: 2.67; stroke: #463752; stroke-linecap: butt;' />
+<circle cx='253.28' cy='451.45' r='4.37' style='stroke-width: 0.74; stroke: #463752; fill: #FAF9F7;' />
+<circle cx='635.39' cy='287.85' r='4.37' style='stroke-width: 0.74; stroke: #463752; fill: #FAF9F7;' />
+<circle cx='89.52' cy='124.25' r='4.37' style='stroke-width: 0.74; stroke: #463752; fill: #FAF9F7;' />
+<circle cx='526.22' cy='451.45' r='4.37' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='689.98' cy='287.85' r='4.37' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
+<circle cx='144.11' cy='124.25' r='4.37' style='stroke-width: 0.74; stroke: #463752; fill: #463752;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='54.34' y='455.41' text-anchor='end' style='font-size: 11.50px; fill: #28282B; font-family: sans;' textLength='53.71px' lengthAdjust='spacingAndGlyphs'>Concept A</text>

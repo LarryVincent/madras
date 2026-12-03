@@ -225,8 +225,12 @@ test_that("geom defaults come from the theme", {
   expect_equal(label$fill, maison_colors[["warm_white"]])
   expect_equal(label$family, "sans")
 
-  expect_equal(resolved(p, 4)$colour, maison_colors[["plum"]])
-  expect_equal(resolved(p, 5)$colour, maison_colors[["plum"]])
+  point <- resolved(p, 4)
+  expect_equal(point$colour, maison_colors[["plum"]])
+  expect_equal(point$size, 3.75)
+  line <- resolved(p, 5, cols = c("colour", "linewidth"))
+  expect_equal(line$colour, maison_colors[["plum"]])
+  expect_equal(line$linewidth, 1.25)
 
   sized <- ggplot(bars, aes(x, y, label = y)) + geom_text() + test_theme(label_size = 9)
   expect_equal(resolved(sized)$size, 9 / .pt)

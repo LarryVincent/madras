@@ -1,3 +1,11 @@
+# maison (development version)
+
+* `theme_maison()` draws points larger (size 3.75) and lines and segments
+  thicker (linewidth 1.25), so charts hold up on a small screen. For a dot
+  timeline, add `geom_line(alpha = 0.6)` so the line reads lighter than the
+  dots. `geom_curve()` stays thin for annotation arrows. Pass `size` or
+  `linewidth` to a layer to override.
+
 # maison 0.3.0
 
 The first version prepared for CRAN.
