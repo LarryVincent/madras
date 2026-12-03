@@ -109,4 +109,4 @@ Six things to know:
 
 ## License
 
-MIT © Larry Vincent
+MIT © Laurence Vincent

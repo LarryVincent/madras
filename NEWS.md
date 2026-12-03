@@ -1,3 +1,7 @@
+# maison (development version)
+
+* The author and copyright holder is now listed as Laurence Vincent.
+
 # maison 0.3.0
 
 The first version prepared for CRAN.
