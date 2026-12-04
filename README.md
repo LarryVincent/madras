@@ -19,7 +19,7 @@ Analysis packages such as loom never set a color or a font. maison does, and onl
 
 ## Principles
 
-- **Type first.** A strict typographic hierarchy (an 18 pt bold title, 12 pt subtitle, 9 pt axis titles and caption, flush-left headings) and almost no non-data ink. The approach owes a lot to [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes); maison is built natively on ggplot2 rather than ported.
+- **Type first.** A strict typographic hierarchy (an 18 pt bold title, 12 pt subtitle, 9 pt axis titles and caption, flush-left headings), with thin gridlines, no tick marks, and nothing else drawn that the reader doesn't need. The approach owes a lot to [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes); maison is built natively on ggplot2 rather than ported.
 - **One theme, many arguments.** A single `theme_maison()` with arguments for font, size, grid and margins, not one function per variant.
 - **Palettes ship with the theme.** Categorical, sequential, diverging and Likert palettes are defined once, so no report hard-codes a hex value.
 - **Text on the chart matches the chart.** Labels drawn with `geom_text()` and `geom_label()` inherit the theme's font and type scale.
@@ -95,7 +95,7 @@ Six things to know:
 
 ## Gallery
 
-`vignette("gallery", package = "maison")` has fifteen charts with the code that makes each one, all on simulated data: the concept-test boxplot with mean labels, an annotated time series, small multiples with inline statistics, zone bands, a dot timeline, bars with in-bar labels, stacked bars with a shaded period, a bubble scatter with repelled labels, a dumbbell, Likert stacks in both palettes, a highlight chart, a heatmap, a donut, a dark-slide chart and a transparent background.
+`vignette("gallery", package = "maison")` has the charts we use on client work, each with the code that makes it, all on simulated data: ranked bars with one highlight, a dumbbell, a concept-test boxplot, Likert stacks, a heatmap, a dot timeline, a monthly series with events, small multiples, benchmark zones, a bubble scatter and a donut.
 
 ## Roadmap
 
