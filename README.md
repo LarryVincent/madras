@@ -17,16 +17,16 @@ maison is the presentation layer behind a family of reporting tools. It gives ev
 
 Analysis packages such as loom never set a color or a font. maison does, and only maison.
 
-## Principles
+## Why maison
 
-- **Type first.** A strict typographic hierarchy (an 18 pt bold title, 12 pt subtitle, 9 pt axis titles and caption, flush-left headings) and almost no non-data ink. The approach owes a lot to [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes); maison is built natively on ggplot2 rather than ported.
-- **One theme, many arguments.** A single `theme_maison()` with arguments for font, size, grid and margins, not one function per variant.
-- **Palettes ship with the theme.** Categorical, sequential, diverging and Likert palettes are defined once, so no report hard-codes a hex value.
-- **Text on the chart matches the chart.** Labels drawn with `geom_text()` and `geom_label()` inherit the theme's font and type scale.
-- **Tables follow the same scale.** The tinytable theme draws the rules, bold headers and alignment, and tags tables for Tweed and Twill's stylesheet; typeface and size stay in CSS.
-- **Free fonts by default.** The defaults are free Google fonts (Hanken Grotesk, Newsreader, IBM Plex Mono), and a licensed face such as Aktiv Grotesk can be swapped in. Fonts are found through systemfonts and drawn with ragg; maison bundles no font files.
-- **No global state.** Geom defaults and palettes travel inside the theme object. maison never calls `update_geom_defaults()` or sets `ggplot2.*` options, so nothing leaks from one document into the next.
-- **Light dependencies.** ggplot2, scales and tinytable, and little else.
+- **Every chart looks like it came from the same shop.** Set maison once at the top of a document, and charts, text labels and tables all pick up the same fonts, colors and sizes. Nobody restyles a chart by hand.
+- **The type does the work.** A bold title states the point, a subtitle explains it, and the axes and gridlines stay small and light. The approach owes a lot to [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes); maison is built natively on ggplot2 rather than ported.
+- **Colors are chosen once.** Palettes for categories, ordered scales, diverging data and Likert items come with the package, so no report hard-codes a hex value.
+- **Tables match the charts.** The tinytable theme follows the same scale, and Tweed and Twill finish the styling on the page.
+- **One theme to learn.** `theme_maison()` takes arguments for font, size, grid and margins, so there is no family of variants to remember.
+- **Free fonts, easy to rebrand.** The defaults are free Google fonts (Hanken Grotesk, Newsreader, IBM Plex Mono). A licensed face such as Aktiv Grotesk swaps in with one argument.
+- **Nothing leaks between documents.** maison changes no global settings, so styling one report can't change the charts in another.
+- **Few dependencies.** ggplot2, scales and tinytable, and little else.
 
 ## Install
 
@@ -95,7 +95,7 @@ Six things to know:
 
 ## Gallery
 
-`vignette("gallery", package = "maison")` has fifteen charts with the code that makes each one, all on simulated data: the concept-test boxplot with mean labels, an annotated time series, small multiples with inline statistics, zone bands, a dot timeline, bars with in-bar labels, stacked bars with a shaded period, a bubble scatter with repelled labels, a dumbbell, Likert stacks in both palettes, a highlight chart, a heatmap, a donut, a dark-slide chart and a transparent background.
+`vignette("gallery", package = "maison")` has the charts we use on client work, each with the code that makes it, all on simulated data: ranked bars with one highlight, a dumbbell, a concept-test boxplot, Likert stacks, a heatmap, a dot timeline, a monthly series with events, small multiples, benchmark zones, a bubble scatter and a donut.
 
 ## Roadmap
 
