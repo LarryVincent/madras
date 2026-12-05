@@ -1,9 +1,11 @@
 # Get started with maison
 
-maison is the presentation layer for my research work: one ggplot2
-theme, its palettes and scales, and a matching tinytable theme. This
-page shows what it does with as little code as possible. For full chart
-recipes, see
+maison was developed to support the presentation layer of documents
+created for [Conclusive](https://www.conclusivegroup.com) and for the
+[research work](https://www.profvincent.com) of [Larry
+Vincent](https://www.linkedin.com/in/laurencevincent). It includes one
+ggplot2 theme, its palettes and scales, and a matching tinytable theme.
+This page provides a high-level overview. For full chart recipes, see
 [`vignette("gallery")`](https://maison.profvincent.com/articles/gallery.md).
 
 ## One call in the setup chunk
@@ -21,12 +23,12 @@ makes
 [`theme_maison()`](https://maison.profvincent.com/reference/theme_maison.md)
 the default ggplot2 theme and
 [`theme_maison_tt()`](https://maison.profvincent.com/reference/theme_maison_tt.md)
-the default tinytable theme. That is all it changes: no global geom
-defaults and no ggplot2 options. Every chart and table after it is in
-the house style.
+the default tinytable theme. Every chart and table after it will be in
+“the house style.”
 
-In your own work, leave out `base_family`; the default is the house
-font. This page uses `"sans"` so it builds anywhere.
+The `base_family` option allows you to specify the font that will be
+used throughout. It defaults to `"sans"`. It is compatible with any font
+installed on your system.
 
 ``` r
 
@@ -42,13 +44,17 @@ ggplot(sales, aes(region, units)) +
 
 ![](maison_files/figure-html/first-chart-1.png)
 
-The bars are plum, the title is flush left, and there are no axis ticks
-and no vertical gridlines. None of that is in the chart’s code.
+maison has opinions about design. Color, alignment, and non-data axis
+ticks and guidelines are all preset.
 
-Add
+If you didn’t call
+[`set_maison()`](https://maison.profvincent.com/reference/set_maison.md)
+upfront, simply add
 [`theme_maison()`](https://maison.profvincent.com/reference/theme_maison.md)
-to a single chart only when it needs an argument. The most common one is
-`grid = "X"` for horizontal bars, so the gridlines run along the values:
+to a chart and the styling will be applied. You can also use
+[`theme_maison()`](https://maison.profvincent.com/reference/theme_maison.md)
+to revise some plot arguments. The most common one is `grid = "X"` for
+horizontal bars, so the gridlines run along the values:
 
 ``` r
 
@@ -62,8 +68,8 @@ ggplot(sales, aes(units, region)) +
 
 ## Fonts
 
-The house sans is Hanken Grotesk, with Newsreader and IBM Plex Mono for
-Tweed and Twill text and code. All three are free Google fonts. Check
+maison defaults to Hanken Grotesk, a free Google sans-serif font, but
+you can set the default font to any font installed on your system. Check
 what is installed:
 
 ``` r
@@ -71,7 +77,6 @@ what is installed:
 check_maison_fonts()
 ```
 
-Any installed family works: `set_maison(base_family = "Aktiv Grotesk")`.
 If the family is missing, maison warns once and falls back to `"sans"`.
 To see custom fonts in rendered figures, use a device that finds system
 fonts, such as
@@ -90,8 +95,7 @@ maison_colors[c("plum", "red", "olive", "warm_white")]
 #>  "#463752"  "#C0292D"  "#807B6C"  "#FAF9F7"
 ```
 
-Red is reserved for the one thing a chart wants you to see, so it is in
-no palette. These are the palettes:
+These are the palettes:
 
 ![](maison_files/figure-html/palettes-1.png)
 
@@ -136,7 +140,7 @@ grid_data$value <- grid_data$x * grid_data$y
 ggplot(grid_data, aes(x, factor(y), fill = value)) +
   geom_tile() +
   scale_fill_maison_c("seq_cobalt") +
-  labs(title = "Any ramp is one scale away", x = NULL, y = NULL) +
+  labs(title = "Tints and gradients are easy", x = NULL, y = NULL) +
   theme_maison(base_family = "sans", grid = "", legend_position = "none")
 ```
 
@@ -181,34 +185,6 @@ ggplot(mix, aes(wave, share, fill = segment)) +
 ```
 
 ![](maison_files/figure-html/dark-1.png)
-
-## Transparent background
-
-`background = "transparent"` removes the plot background, so a chart
-sits on any slide color and prints clean. The graphics device has to
-keep the transparency too. In knitr and Quarto, set the chunk option
-`dev.args = list(bg = "transparent")`:
-
-```` default
-```{r}
-#| dev.args: !expr list(bg = "transparent")
-p + theme_maison(background = "transparent")
-```
-````
-
-For a whole document, pass it once:
-`set_maison(background = "transparent")`. The chart below is drawn that
-way and placed on a gray block.
-
-``` r
-
-ggplot(sales, aes(units, region)) +
-  geom_col() +
-  labs(title = "The North sells the most", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "X", background = "transparent")
-```
-
-![](maison_files/figure-html/transparent-1.png)
 
 ## Next
 

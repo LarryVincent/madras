@@ -71,10 +71,11 @@
 
     
     
-<p>maison is the presentation layer for my research work: one ggplot2
-theme, its palettes and scales, and a matching tinytable theme. This
-page shows what it does with as little code as possible. For full chart
-recipes, see <code><a href="../articles/gallery.html">vignette("gallery")</a></code>.</p>
+<p>maison was developed to support the presentation layer of documents
+created for <a href="https://www.conclusivegroup.com" class="external-link external" target="_blank">Conclusive</a> and for the <a href="https://www.profvincent.com" class="external-link external" target="_blank">research work</a> of <a href="https://www.linkedin.com/in/laurencevincent" class="external-link external" target="_blank">Larry Vincent</a>. It includes one ggplot2 theme, its
+palettes and scales, and a matching tinytable theme. This page provides
+a high-level overview. For full chart recipes, see
+<code><a href="../articles/gallery.html">vignette("gallery")</a></code>.</p>
 <div class="section level2">
 <h2 id="one-call-in-the-setup-chunk">One call in the setup chunk<a class="anchor" aria-label="anchor" href="#one-call-in-the-setup-chunk"></a>
 </h2>
@@ -85,12 +86,11 @@ recipes, see <code><a href="../articles/gallery.html">vignette("gallery")</a></c
 <span><span class="fu"><a href="../reference/set_maison.html">set_maison</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"sans"</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="../reference/set_maison.html">set_maison()</a></code> makes <code><a href="../reference/theme_maison.html">theme_maison()</a></code> the
 default ggplot2 theme and <code><a href="../reference/theme_maison_tt.html">theme_maison_tt()</a></code> the default
-tinytable theme. That is all it changes: no global geom defaults and no
-ggplot2 options. Every chart and table after it is in the house
-style.</p>
-<p>In your own work, leave out <code>base_family</code>; the default is
-the house font. This page uses <code>"sans"</code> so it builds
-anywhere.</p>
+tinytable theme. Every chart and table after it will be in “the house
+style.”</p>
+<p>The <code>base_family</code> option allows you to specify the font
+that will be used throughout. It defaults to <code>"sans"</code>. It is
+compatible with any font installed on your system.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sales</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"North"</span>, <span class="st">"South"</span>, <span class="st">"East"</span>, <span class="st">"West"</span><span class="op">)</span>,</span>
@@ -101,12 +101,13 @@ anywhere.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"The North sells the most"</span>, subtitle <span class="op">=</span> <span class="st">"Units sold, thousands"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
 <p><img src="maison_files/figure-html/first-chart-1.png" class="r-plt" alt="" width="100%"></p>
-<p>The bars are plum, the title is flush left, and there are no axis
-ticks and no vertical gridlines. None of that is in the chart’s
-code.</p>
-<p>Add <code><a href="../reference/theme_maison.html">theme_maison()</a></code> to a single chart only when it needs
-an argument. The most common one is <code>grid = "X"</code> for
-horizontal bars, so the gridlines run along the values:</p>
+<p>maison has opinions about design. Color, alignment, and non-data axis
+ticks and guidelines are all preset.</p>
+<p>If you didn’t call <code><a href="../reference/set_maison.html">set_maison()</a></code> upfront, simply add
+<code><a href="../reference/theme_maison.html">theme_maison()</a></code> to a chart and the styling will be applied.
+You can also use <code><a href="../reference/theme_maison.html">theme_maison()</a></code> to revise some plot
+arguments. The most common one is <code>grid = "X"</code> for horizontal
+bars, so the gridlines run along the values:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">sales</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">units</span>, <span class="va">region</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -117,17 +118,15 @@ horizontal bars, so the gridlines run along the values:</p>
 <div class="section level2">
 <h2 id="fonts">Fonts<a class="anchor" aria-label="anchor" href="#fonts"></a>
 </h2>
-<p>The house sans is Hanken Grotesk, with Newsreader and IBM Plex Mono
-for Tweed and Twill text and code. All three are free Google fonts.
-Check what is installed:</p>
+<p>maison defaults to Hanken Grotesk, a free Google sans-serif font, but
+you can set the default font to any font installed on your system. Check
+what is installed:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/find_maison_fonts.html">check_maison_fonts</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Any installed family works:
-<code>set_maison(base_family = "Aktiv Grotesk")</code>. If the family is
-missing, maison warns once and falls back to <code>"sans"</code>. To see
-custom fonts in rendered figures, use a device that finds system fonts,
-such as <code><a href="https://ragg.r-lib.org/reference/agg_png.html" class="external-link">ragg::agg_png()</a></code> (<code>dev = "ragg_png"</code> in
-knitr).</p>
+<p>If the family is missing, maison warns once and falls back to
+<code>"sans"</code>. To see custom fonts in rendered figures, use a
+device that finds system fonts, such as <code><a href="https://ragg.r-lib.org/reference/agg_png.html" class="external-link">ragg::agg_png()</a></code>
+(<code>dev = "ragg_png"</code> in knitr).</p>
 </div>
 <div class="section level2">
 <h2 id="colors-and-palettes">Colors and palettes<a class="anchor" aria-label="anchor" href="#colors-and-palettes"></a>
@@ -138,8 +137,7 @@ names, not hex codes:</p>
 <code class="sourceCode R"><span><span class="va">maison_colors</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"plum"</span>, <span class="st">"red"</span>, <span class="st">"olive"</span>, <span class="st">"warm_white"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;       plum        red      olive warm_white </span></span>
 <span><span class="co">#&gt;  "#463752"  "#C0292D"  "#807B6C"  "#FAF9F7"</span></span></code></pre></div>
-<p>Red is reserved for the one thing a chart wants you to see, so it is
-in no palette. These are the palettes:</p>
+<p>These are the palettes:</p>
 <p><img src="maison_files/figure-html/palettes-1.png" class="r-plt" alt="" width="100%"></p>
 <p><code>maison_pal("seq_cobalt")(5)</code> returns any palette as hex
 codes.</p>
@@ -206,7 +204,7 @@ first:</p>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">grid_data</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span>, fill <span class="op">=</span> <span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html" class="external-link">geom_tile</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_fill_maison_c.html">scale_fill_maison_c</a></span><span class="op">(</span><span class="st">"seq_cobalt"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Any ramp is one scale away"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Tints and gradients are easy"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_maison.html">theme_maison</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"sans"</span>, grid <span class="op">=</span> <span class="st">""</span>, legend_position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="maison_files/figure-html/continuous-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
@@ -222,38 +220,38 @@ come from the document’s stylesheet.</p>
 
     <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_zzt45b8awhzy3difa41n = TinyTable.createTableFunctions("tinytable_zzt45b8awhzy3difa41n");
+      const tableFns_o3qwyr8ko1ar9kll13ty = TinyTable.createTableFunctions("tinytable_o3qwyr8ko1ar9kll13ty");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_djjygn5ozpdajmt0tuew',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_rtlp6apm7fxpav15yy1v',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_oobjcynv1g7ere5xkgnw',}, 
-          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_crq8pdfhoz32skme9qx3',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_uu2a2dbd69cra7ze9dnr',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_ntnnwwp4tz6jl4exngjj',}, 
+          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_1tdy11493sllfr6h9r24',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_ny43po9tnl1jsxp1k2vw',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_9rd7ygu7htnzapss1tuw',}, 
+          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_655mdjf6tus6ge2vaw88',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_74b3l7w6t6dwaroy2qxi',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_qgadmtczb90stggadxh5',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_zzt45b8awhzy3difa41n.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_o3qwyr8ko1ar9kll13ty.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_zzt45b8awhzy3difa41n td.tinytable_css_djjygn5ozpdajmt0tuew, #tinytable_zzt45b8awhzy3difa41n th.tinytable_css_djjygn5ozpdajmt0tuew {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_zzt45b8awhzy3difa41n td.tinytable_css_rtlp6apm7fxpav15yy1v, #tinytable_zzt45b8awhzy3difa41n th.tinytable_css_rtlp6apm7fxpav15yy1v {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_zzt45b8awhzy3difa41n td.tinytable_css_oobjcynv1g7ere5xkgnw, #tinytable_zzt45b8awhzy3difa41n th.tinytable_css_oobjcynv1g7ere5xkgnw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: right }
-    #tinytable_zzt45b8awhzy3difa41n td.tinytable_css_crq8pdfhoz32skme9qx3, #tinytable_zzt45b8awhzy3difa41n th.tinytable_css_crq8pdfhoz32skme9qx3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_zzt45b8awhzy3difa41n td.tinytable_css_uu2a2dbd69cra7ze9dnr, #tinytable_zzt45b8awhzy3difa41n th.tinytable_css_uu2a2dbd69cra7ze9dnr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_zzt45b8awhzy3difa41n td.tinytable_css_ntnnwwp4tz6jl4exngjj, #tinytable_zzt45b8awhzy3difa41n th.tinytable_css_ntnnwwp4tz6jl4exngjj {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left }
+    #tinytable_o3qwyr8ko1ar9kll13ty td.tinytable_css_1tdy11493sllfr6h9r24, #tinytable_o3qwyr8ko1ar9kll13ty th.tinytable_css_1tdy11493sllfr6h9r24 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_o3qwyr8ko1ar9kll13ty td.tinytable_css_ny43po9tnl1jsxp1k2vw, #tinytable_o3qwyr8ko1ar9kll13ty th.tinytable_css_ny43po9tnl1jsxp1k2vw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_o3qwyr8ko1ar9kll13ty td.tinytable_css_9rd7ygu7htnzapss1tuw, #tinytable_o3qwyr8ko1ar9kll13ty th.tinytable_css_9rd7ygu7htnzapss1tuw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: right }
+    #tinytable_o3qwyr8ko1ar9kll13ty td.tinytable_css_655mdjf6tus6ge2vaw88, #tinytable_o3qwyr8ko1ar9kll13ty th.tinytable_css_655mdjf6tus6ge2vaw88 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_o3qwyr8ko1ar9kll13ty td.tinytable_css_74b3l7w6t6dwaroy2qxi, #tinytable_o3qwyr8ko1ar9kll13ty th.tinytable_css_74b3l7w6t6dwaroy2qxi {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_o3qwyr8ko1ar9kll13ty td.tinytable_css_qgadmtczb90stggadxh5, #tinytable_o3qwyr8ko1ar9kll13ty th.tinytable_css_qgadmtczb90stggadxh5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left }
     </style>
 <div class="container">
-      <table class="table tinytable compact-design-tbl" id="tinytable_zzt45b8awhzy3difa41n" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable compact-design-tbl" id="tinytable_o3qwyr8ko1ar9kll13ty" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">region</th>
                 <th scope="col" data-row="0" data-col="2">units</th>
@@ -295,27 +293,6 @@ for dark slides.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"New buyers grow each wave"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_maison.html">theme_maison</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"sans"</span>, dark <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="maison_files/figure-html/dark-1.png" class="r-plt" alt="" width="100%"></p>
-</div>
-<div class="section level2">
-<h2 id="transparent-background">Transparent background<a class="anchor" aria-label="anchor" href="#transparent-background"></a>
-</h2>
-<p><code>background = "transparent"</code> removes the plot background,
-so a chart sits on any slide color and prints clean. The graphics device
-has to keep the transparency too. In knitr and Quarto, set the chunk
-option <code>dev.args = list(bg = "transparent")</code>:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>```{r}</span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>#| dev.args: !expr list(bg = "transparent")</span>
-<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>p + theme_maison(background = "transparent")</span>
-<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>```</span></code></pre></div>
-<p>For a whole document, pass it once:
-<code>set_maison(background = "transparent")</code>. The chart below is
-drawn that way and placed on a gray block.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">sales</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">units</span>, <span class="va">region</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"The North sells the most"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/theme_maison.html">theme_maison</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"sans"</span>, grid <span class="op">=</span> <span class="st">"X"</span>, background <span class="op">=</span> <span class="st">"transparent"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="maison_files/figure-html/transparent-1.png" class="r-plt" alt="" width="100%" style="background-color: #D9D8D3; padding: 16px;"></p>
 </div>
 <div class="section level2">
 <h2 id="next">Next<a class="anchor" aria-label="anchor" href="#next"></a>
