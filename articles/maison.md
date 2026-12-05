@@ -95,7 +95,8 @@ maison_colors[c("plum", "red", "olive", "warm_white")]
 #>  "#463752"  "#C0292D"  "#807B6C"  "#FAF9F7"
 ```
 
-These are the palettes:
+These are the palettes, each at its full length. A swatch shows its
+`maison_colors` name when it has one, otherwise its hex code:
 
 ![](maison_files/figure-html/palettes-1.png)
 
