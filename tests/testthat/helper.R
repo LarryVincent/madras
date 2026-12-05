@@ -49,9 +49,18 @@ gallery_plots <- function() {
   start <- grep("^```\\{r [a-z-]+", lines)
   end <- vapply(start, function(i) i + which(lines[-seq_len(i)] == "```")[1], numeric(1))
   env <- new.env(parent = globalenv())
+  # The recipes use the house font. Treat it as missing so every chart falls
+  # back to "sans" and the snapshots don't depend on the fonts installed on
+  # the machine; the one fallback warning is expected.
+  testthat::local_mocked_bindings(available_families = function() character(), .package = "maison")
   # The vignette calls set.seed(); keep that out of the session's RNG state.
-  values <- withr::with_preserve_seed(
-    Map(function(s, e) eval(parse(text = lines[(s + 1):(e - 1)]), env), start, end)
+  values <- withCallingHandlers(
+    withr::with_preserve_seed(
+      Map(function(s, e) eval(parse(text = lines[(s + 1):(e - 1)]), env), start, end)
+    ),
+    warning = function(w) {
+      if (grepl("is not available", conditionMessage(w))) invokeRestart("muffleWarning")
+    }
   )
   names(values) <- sub("^```\\{r ([a-z-]+).*", "\\1", lines[start])
   Filter(ggplot2::is_ggplot, values)

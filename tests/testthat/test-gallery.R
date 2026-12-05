@@ -17,7 +17,7 @@ test_that("gallery recipes match their snapshots", {
   expect_equal(sum(repel), 1)
   expect_equal(
     plots$bubble$layers[[which(repel)]]$aes_params[c("family", "colour")],
-    list(family = "sans", colour = maison_colors[["ink"]])
+    list(family = "Hanken Grotesk", colour = maison_colors[["ink"]])
   )
   plots$bubble$layers <- plots$bubble$layers[!repel]
 
