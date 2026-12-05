@@ -97,9 +97,6 @@ markets <- data.frame(
 )
 markets$market <- reorder(markets$market, markets$score)
 
-fills <- maison_highlight(markets$market, "Denver")
-fills[names(fills) != "Denver"] <- maison_pal("seq_gray")(7)[4]
-
 ggplot(markets, aes(score, market, fill = market)) +
   geom_col(show.legend = FALSE) +
   geom_text(
@@ -117,9 +114,9 @@ ggplot(markets, aes(score, market, fill = market)) +
   theme(axis.text.y = element_text(hjust = 0))
 ```
 
-**maison vs ggplot2:** `maison_highlight()` builds the color vector, the
-second line turns the rest light gray from `maison_pal("seq_gray")`, and
-`maison_label_color()` picks dark or light text for each bar.
+**maison vs ggplot2:** `scale_fill_manual()` colors Denver red and sends
+every other bar to `na.value`, a light gray, and `maison_label_color()`
+picks dark or light text for each bar.
 The sorting, the labels and the dropped axis are plain ggplot2.
 `maison_label_color()` goes inside `after_scale()` so it sees the fill the
 scale chose.
