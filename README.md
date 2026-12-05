@@ -6,7 +6,7 @@ maison is the presentation layer behind a family of reporting tools. It gives ev
 
 > **Status: 0.3.0, the first CRAN release candidate.** The interface is frozen for this release. See `NEWS.md` for what changed since 0.2.0.
 
-## Where it fits
+## Where it fits in a tool ecosystem
 
 | Project | Role |
 | --- | --------- |
@@ -15,17 +15,16 @@ maison is the presentation layer behind a family of reporting tools. It gives ev
 | [Tweed](https://github.com/LarryVincent/tweed) | Quarto HTML report template |
 | [Twill](https://github.com/LarryVincent/twill) | Quarto revealjs deck template |
 
-Analysis packages such as loom never set a color or a font. maison does, and only maison.
 
 ## Principles
 
-- **Type first.** A strict typographic hierarchy (an 18 pt bold title, 12 pt subtitle, 9 pt axis titles and caption, flush-left headings) and almost no non-data ink. The approach owes a lot to [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes); maison is built natively on ggplot2 rather than ported.
-- **One theme, many arguments.** A single `theme_maison()` with arguments for font, size, grid and margins, not one function per variant.
-- **Palettes ship with the theme.** Categorical, sequential, diverging and Likert palettes are defined once, so no report hard-codes a hex value.
+- **Type first.** A strict typographic hierarchy and almost no "non-data ink." 
+- **One theme, many arguments.** A single `theme_maison()` with arguments for font, size, grid and margins.
+- **Palettes ship with the theme.** Categorical, sequential, diverging and Likert palettes are defined once.
 - **Text on the chart matches the chart.** Labels drawn with `geom_text()` and `geom_label()` inherit the theme's font and type scale.
-- **Tables follow the same scale.** The tinytable theme draws the rules, bold headers and alignment, and tags tables for Tweed and Twill's stylesheet; typeface and size stay in CSS.
-- **Free fonts by default.** The defaults are free Google fonts (Hanken Grotesk, Newsreader, IBM Plex Mono), and a licensed face such as Aktiv Grotesk can be swapped in. Fonts are found through systemfonts and drawn with ragg; maison bundles no font files.
-- **No global state.** Geom defaults and palettes travel inside the theme object. maison never calls `update_geom_defaults()` or sets `ggplot2.*` options, so nothing leaks from one document into the next.
+- **Tables follow the same scale.** The tinytable theme draws the rules, bold headers and alignment, and tags tables using the same principles used in plots.
+- **Free fonts by default.** The defaults are free Google fonts (Hanken Grotesk, Newsreader, IBM Plex Mono). 
+- **No global state.** Geom defaults and palettes travel inside the theme object. 
 - **Light dependencies.** ggplot2, scales and tinytable, and little else.
 
 ## Install
@@ -53,7 +52,7 @@ ggplot(df, aes(share, item, fill = segment)) +
 tinytable::tt(summary_tbl)   # styled to match
 ```
 
-`set_maison()` goes in each document's setup chunk. It sets the default ggplot2 theme and the default tinytable theme, and nothing else.
+Use `set_maison()` in a document's setup chunk. It sets the default ggplot2 theme and the default tinytable theme.
 
 The pieces also work on their own:
 
@@ -63,8 +62,8 @@ The pieces also work on their own:
 | `maison_colors`, `maison_pal()` | Brand colors by name; palettes as functions of `n` |
 | `scale_fill_maison_d()`, `_c()`, `_div()` | Explicit scales, with `colour`/`color` versions, for when the theme default isn't what the chart needs |
 | `scale_fill_maison_likert()` | Agreement scales of 2 to 11 points, rust to green or `palette = "quiet"` |
-| `maison_highlight()` | One category in red, the rest in plum or `base = "olive"` |
-| `maison_label_color()` | Ink or warm_white for a label, whichever reads better on its fill |
+| `maison_highlight()` | For when you want to highlight one bar in a chart or other plot |
+| `maison_label_color()` | Light or dark labeling that reacts to the chart's colors |
 | `theme_maison_tt()` | The table theme: `tt(df, theme = theme_maison_tt)` |
 | `check_maison_fonts()` | Which house fonts are installed, and how to get the rest |
 
@@ -83,7 +82,6 @@ Six things to know:
 - **Likert charts need their scale.** ggplot2 doesn't apply theme palettes to ordered factors, so add `scale_fill_maison_likert()`. With long statement labels, `theme_maison(legend_location = "panel")` starts the legend where the bars start.
 - **Horizontal bars need `grid = "X"`.** The default grid suits vertical bars and time series. When values run along the x axis, including with `coord_flip()`, use `theme_maison(grid = "X")`.
 - **The categorical palette has eight colors, six on dark.** One group too many is an error, not a recycled or invented color. Combine groups, use `maison_highlight()`, or pick a ramped palette.
-- **Red is for emphasis.** It is not a categorical color; `maison_highlight()` uses it.
 - **Charts have no outer margin**, so their edges align on a slide or page. If an axis label is cut off at the edge, add `plot_margin = margin(r = 12)`; `set_maison(plot_margin = )` sets a margin for every chart. `background = "transparent"` drops the background as well.
 - **Fonts must be installed.** Run `check_maison_fonts()` once per machine. A missing font gets one warning and charts fall back to the default sans. In Quarto, render figures with `ragg_png` so the fonts are used:
 
