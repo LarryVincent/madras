@@ -66,7 +66,7 @@ These hold for every chart, whatever the type.
   units. With both in place, axis titles are usually redundant, so set
   `x = NULL, y = NULL`.
 - **One highlight color, used once.** Red marks the one thing you want the
-  client to see. Everything else is plum, olive or gray. If two things
+  client to see. Everything else is gray or plum. If two things
   compete for red, the chart is making two points; make two charts.
 - **Flush left.** Titles, legends, facet titles and category labels all
   start at the left edge. The theme handles titles and legends. Category
@@ -114,8 +114,9 @@ ggplot(markets, aes(score, market, fill = market)) +
   theme(axis.text.y = element_text(hjust = 0))
 ```
 
-**maison vs ggplot2:** `maison_highlight()` builds the red-and-olive color
-vector, and `maison_label_color()` picks dark or light text for each bar.
+**maison vs ggplot2:** `scale_fill_manual()` colors Denver red and sends
+every other bar to `na.value`, a light gray, and `maison_label_color()`
+picks dark or light text for each bar.
 The sorting, the labels and the dropped axis are plain ggplot2.
 `maison_label_color()` goes inside `after_scale()` so it sees the fill the
 scale chose.
