@@ -78,22 +78,31 @@ such as `ragg::agg_png()` (`dev = "ragg_png"` in knitr).
 maison_colors[c("plum", "red", "olive", "warm_white")]
 ```
 
-These are the palettes:
+These are the palettes, each at its full length. A swatch shows its
+`maison_colors` name when it has one, otherwise its hex code:
 
 ```{r palettes, fig.height = 5.2, echo = FALSE}
-palettes <- c(
-  "categorical", "categorical_dark", "seq_purple", "seq_gray", "seq_cobalt",
-  "seq_green", "diverging", "quiet", "likert"
+sizes <- c(
+  categorical = 8, categorical_dark = 6, seq_purple = 7, seq_gray = 7,
+  seq_cobalt = 7, seq_green = 7, diverging = 4, quiet = 5, likert = 5
 )
+palettes <- names(sizes)
 swatches <- do.call(rbind, lapply(palettes, function(p) {
-  colors <- maison_pal(p)(if (grepl("^categorical", p)) 6 else 7)
+  colors <- maison_pal(p)(sizes[[p]])
   data.frame(palette = p, step = seq_along(colors), color = colors)
 }))
 swatches$palette <- factor(swatches$palette, levels = rev(palettes))
+swatches$label <- names(maison_colors)[match(swatches$color, maison_colors)]
+swatches$label <- ifelse(is.na(swatches$label), swatches$color, swatches$label)
 
 ggplot(swatches, aes(step, palette, fill = color)) +
   geom_tile(colour = maison_colors[["warm_white"]], linewidth = 1.5) +
+  geom_text(
+    aes(x = step - 0.42, label = label, colour = maison_label_color(color)),
+    hjust = 0, size = 2.5, family = "sans"
+  ) +
   scale_fill_identity() +
+  scale_colour_identity() +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
   labs(title = "maison palettes", x = NULL, y = NULL) +
   theme_maison(base_family = "sans", grid = "") +
