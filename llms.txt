@@ -177,7 +177,7 @@ a transparent background.
 
 ## License
 
-MIT © Larry Vincent
+MIT © Laurence Vincent
 
 # Package index
 
@@ -228,4 +228,5 @@ MIT © Larry Vincent
 
 ### Articles
 
-- [Gallery](https://maison.profvincent.com/articles/gallery.md):
+- [Charts for client
+  work](https://maison.profvincent.com/articles/gallery.md):

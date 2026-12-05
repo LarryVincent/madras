@@ -177,4 +177,4 @@ a transparent background.
 
 ## License
 
-MIT © Larry Vincent
+MIT © Laurence Vincent
