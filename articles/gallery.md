@@ -58,9 +58,8 @@ These hold for every chart, whatever the type.
   in what units. With both in place, axis titles are usually redundant,
   so set `x = NULL, y = NULL`.
 - **One highlight color, used once.** Red marks the one thing you want
-  the client to see. Everything else is plum, olive or gray. If two
-  things compete for red, the chart is making two points; make two
-  charts.
+  the client to see. Everything else is gray or plum. If two things
+  compete for red, the chart is making two points; make two charts.
 - **Flush left.** Titles, legends, facet titles and category labels all
   start at the left edge. The theme handles titles and legends. Category
   labels on horizontal bars need
@@ -113,8 +112,9 @@ ggplot(markets, aes(score, market, fill = market)) +
 ![](gallery_files/figure-html/ranked-bars-1.png)
 
 **maison vs ggplot2:**
-[`maison_highlight()`](https://maison.profvincent.com/reference/maison_highlight.md)
-builds the red-and-olive color vector, and
+[`scale_fill_manual()`](https://ggplot2.tidyverse.org/reference/scale_manual.html)
+colors Denver red and sends every other bar to `na.value`, a light gray,
+and
 [`maison_label_color()`](https://maison.profvincent.com/reference/maison_label_color.md)
 picks dark or light text for each bar. The sorting, the labels and the
 dropped axis are plain ggplot2.
