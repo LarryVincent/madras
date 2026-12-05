@@ -72,11 +72,35 @@ such as `ragg::agg_png()` (`dev = "ragg_png"` in knitr).
 
 ## Colors and palettes
 
-`maison_colors` holds every house color by name. Use names, not hex codes:
+maison has 18 named colors, stored in `maison_colors`:
+
+```{r named-colors, fig.height = 2.6, echo = FALSE}
+named <- data.frame(name = names(maison_colors), color = unname(maison_colors))
+named$col <- (seq_len(nrow(named)) - 1) %% 6
+named$row <- (seq_len(nrow(named)) - 1) %/% 6
+
+ggplot(named, aes(col, -row, fill = color)) +
+  geom_tile(colour = maison_colors[["warm_white"]], linewidth = 1.5) +
+  geom_text(
+    aes(x = col - 0.42, label = paste0(name, "\n", color), colour = maison_label_color(color)),
+    hjust = 0, size = 2.8, lineheight = 1.1, family = "sans"
+  ) +
+  scale_fill_identity() +
+  scale_colour_identity() +
+  scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
+  scale_y_continuous(breaks = NULL, expand = c(0, 0)) +
+  labs(x = NULL, y = NULL) +
+  theme_maison(base_family = "sans", grid = "")
+```
+
+Where a color has a name, use the name rather than the hex code:
 
 ```{r colors}
 maison_colors[c("plum", "red", "olive", "warm_white")]
 ```
+
+Most shades inside the palettes below have no name. Get them from
+`maison_pal()`, or use the hex code.
 
 These are the palettes, each at its full length. A swatch shows its
 `maison_colors` name when it has one, otherwise its hex code:
