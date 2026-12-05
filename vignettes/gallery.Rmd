@@ -66,7 +66,7 @@ These hold for every chart, whatever the type.
   units. With both in place, axis titles are usually redundant, so set
   `x = NULL, y = NULL`.
 - **One highlight color, used once.** Red marks the one thing you want the
-  client to see. Everything else is plum, olive or gray. If two things
+  client to see. Everything else is gray or plum. If two things
   compete for red, the chart is making two points; make two charts.
 - **Flush left.** Titles, legends, facet titles and category labels all
   start at the left edge. The theme handles titles and legends. Category
@@ -97,13 +97,16 @@ markets <- data.frame(
 )
 markets$market <- reorder(markets$market, markets$score)
 
+fills <- maison_highlight(markets$market, "Denver")
+fills[names(fills) != "Denver"] <- maison_pal("seq_gray")(7)[4]
+
 ggplot(markets, aes(score, market, fill = market)) +
-  geom_col(width = 0.7, show.legend = FALSE) +
+  geom_col(show.legend = FALSE) +
   geom_text(
     aes(label = score, colour = after_scale(maison_label_color(fill))),
     hjust = 1.4, fontface = "bold"
   ) +
-  scale_fill_manual(values = maison_highlight(markets$market, "Denver", base = "olive")) +
+  scale_fill_manual(values = fills) +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
   labs(
     title = "Denver is the most satisfied market",
@@ -114,8 +117,9 @@ ggplot(markets, aes(score, market, fill = market)) +
   theme(axis.text.y = element_text(hjust = 0))
 ```
 
-**maison vs ggplot2:** `maison_highlight()` builds the red-and-olive color
-vector, and `maison_label_color()` picks dark or light text for each bar.
+**maison vs ggplot2:** `maison_highlight()` builds the color vector, the
+second line turns the rest light gray from `maison_pal("seq_gray")`, and
+`maison_label_color()` picks dark or light text for each bar.
 The sorting, the labels and the dropped axis are plain ggplot2.
 `maison_label_color()` goes inside `after_scale()` so it sees the fill the
 scale chose.
