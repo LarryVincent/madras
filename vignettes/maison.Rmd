@@ -72,19 +72,21 @@ such as `ragg::agg_png()` (`dev = "ragg_png"` in knitr).
 
 ## Colors and palettes
 
-maison has 18 named colors, stored in `maison_colors`:
+Hex codes work anywhere ggplot2 takes a color. maison also names 18 of its
+colors in `maison_colors`, as a shortcut: `maison_colors[["plum"]]` is
+`"#463752"`. `maison_highlight()` takes these names.
 
 ```{r named-colors, fig.height = 2.6, echo = FALSE}
 named <- data.frame(name = names(maison_colors), color = unname(maison_colors))
 named$col <- (seq_len(nrow(named)) - 1) %% 6
 named$row <- (seq_len(nrow(named)) - 1) %/% 6
 
-ggplot(named, aes(col, -row, fill = color)) +
+ggplot(named, aes(col, -row, fill = color, colour = maison_label_color(color))) +
   geom_tile(colour = maison_colors[["warm_white"]], linewidth = 1.5) +
-  geom_text(
-    aes(x = col - 0.42, label = paste0(name, "\n", color), colour = maison_label_color(color)),
-    hjust = 0, size = 2.8, lineheight = 1.1, family = "sans"
-  ) +
+  geom_text(aes(x = col - 0.42, y = -row + 0.1, label = color),
+            hjust = 0, size = 3.2, fontface = "bold", family = "sans") +
+  geom_text(aes(x = col - 0.42, y = -row - 0.15, label = name),
+            hjust = 0, size = 2.6, family = "sans") +
   scale_fill_identity() +
   scale_colour_identity() +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
@@ -93,17 +95,8 @@ ggplot(named, aes(col, -row, fill = color)) +
   theme_maison(base_family = "sans", grid = "")
 ```
 
-Where a color has a name, use the name rather than the hex code:
-
-```{r colors}
-maison_colors[c("plum", "red", "olive", "warm_white")]
-```
-
-Most shades inside the palettes below have no name. Get them from
-`maison_pal()`, or use the hex code.
-
-These are the palettes, each at its full length. A swatch shows its
-`maison_colors` name when it has one, otherwise its hex code:
+These are the palettes, each at its full length, with the name below the hex
+code where there is one:
 
 ```{r palettes, fig.height = 5.2, echo = FALSE}
 sizes <- c(
@@ -116,18 +109,20 @@ swatches <- do.call(rbind, lapply(palettes, function(p) {
   data.frame(palette = p, step = seq_along(colors), color = colors)
 }))
 swatches$palette <- factor(swatches$palette, levels = rev(palettes))
-swatches$label <- names(maison_colors)[match(swatches$color, maison_colors)]
-swatches$label <- ifelse(is.na(swatches$label), swatches$color, swatches$label)
+swatches$name <- names(maison_colors)[match(swatches$color, maison_colors)]
+swatches$name[is.na(swatches$name)] <- ""
+swatches$y <- as.numeric(swatches$palette)
 
-ggplot(swatches, aes(step, palette, fill = color)) +
+ggplot(swatches, aes(step, y, fill = color, colour = maison_label_color(color))) +
   geom_tile(colour = maison_colors[["warm_white"]], linewidth = 1.5) +
-  geom_text(
-    aes(x = step - 0.42, label = label, colour = maison_label_color(color)),
-    hjust = 0, size = 2.5, family = "sans"
-  ) +
+  geom_text(aes(x = step - 0.42, y = y + 0.12, label = color),
+            hjust = 0, size = 2.5, fontface = "bold", family = "sans") +
+  geom_text(aes(x = step - 0.42, y = y - 0.17, label = name),
+            hjust = 0, size = 2.2, family = "sans") +
   scale_fill_identity() +
   scale_colour_identity() +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
+  scale_y_continuous(breaks = seq_along(palettes), labels = rev(palettes), expand = c(0, 0)) +
   labs(title = "maison palettes", x = NULL, y = NULL) +
   theme_maison(base_family = "sans", grid = "") +
   theme(axis.text.y = element_text(hjust = 0))
