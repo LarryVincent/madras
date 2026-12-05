@@ -11,7 +11,7 @@ downstream inherits the look.
 > **Status: 0.3.0, the first CRAN release candidate.** The interface is
 > frozen for this release. See `NEWS.md` for what changed since 0.2.0.
 
-## Where it fits
+## Where it fits in a tool ecosystem
 
 | Project | Role |
 |----|----|
@@ -20,40 +20,27 @@ downstream inherits the look.
 | [Tweed](https://github.com/LarryVincent/tweed) | Quarto HTML report template |
 | [Twill](https://github.com/LarryVincent/twill) | Quarto revealjs deck template |
 
-Analysis packages such as loom never set a color or a font. maison does,
-and only maison.
-
 ## Principles
 
-- **Type first.** A strict typographic hierarchy (an 18 pt bold title,
-  12 pt subtitle, 9 pt axis titles and caption, flush-left headings) and
-  almost no non-data ink. The approach owes a lot to
-  [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes); maison is built
-  natively on ggplot2 rather than ported.
+- **Type first.** A strict typographic hierarchy and almost no “non-data
+  ink.”
 - **One theme, many arguments.** A single
   [`theme_maison()`](https://maison.profvincent.com/reference/theme_maison.md)
-  with arguments for font, size, grid and margins, not one function per
-  variant.
+  with arguments for font, size, grid and margins.
 - **Palettes ship with the theme.** Categorical, sequential, diverging
-  and Likert palettes are defined once, so no report hard-codes a hex
-  value.
+  and Likert palettes are defined once.
 - **Text on the chart matches the chart.** Labels drawn with
   [`geom_text()`](https://ggplot2.tidyverse.org/reference/geom_text.html)
   and
   [`geom_label()`](https://ggplot2.tidyverse.org/reference/geom_text.html)
   inherit the theme’s font and type scale.
 - **Tables follow the same scale.** The tinytable theme draws the rules,
-  bold headers and alignment, and tags tables for Tweed and Twill’s
-  stylesheet; typeface and size stay in CSS.
+  bold headers and alignment, and tags tables using the same principles
+  used in plots.
 - **Free fonts by default.** The defaults are free Google fonts (Hanken
-  Grotesk, Newsreader, IBM Plex Mono), and a licensed face such as Aktiv
-  Grotesk can be swapped in. Fonts are found through systemfonts and
-  drawn with ragg; maison bundles no font files.
+  Grotesk, Newsreader, IBM Plex Mono).
 - **No global state.** Geom defaults and palettes travel inside the
-  theme object. maison never calls
-  [`update_geom_defaults()`](https://ggplot2.tidyverse.org/reference/update_defaults.html)
-  or sets `ggplot2.*` options, so nothing leaks from one document into
-  the next.
+  theme object.
 - **Light dependencies.** ggplot2, scales and tinytable, and little
   else.
 
@@ -84,9 +71,10 @@ ggplot(df, aes(share, item, fill = segment)) +
 tinytable::tt(summary_tbl)   # styled to match
 ```
 
+Use
 [`set_maison()`](https://maison.profvincent.com/reference/set_maison.md)
-goes in each document’s setup chunk. It sets the default ggplot2 theme
-and the default tinytable theme, and nothing else.
+in a document’s setup chunk. It sets the default ggplot2 theme and the
+default tinytable theme.
 
 The pieces also work on their own:
 
@@ -96,8 +84,8 @@ The pieces also work on their own:
 | `maison_colors`, [`maison_pal()`](https://maison.profvincent.com/reference/maison_pal.md) | Brand colors by name; palettes as functions of `n` |
 | [`scale_fill_maison_d()`](https://maison.profvincent.com/reference/scale_fill_maison_d.md), `_c()`, `_div()` | Explicit scales, with `colour`/`color` versions, for when the theme default isn’t what the chart needs |
 | [`scale_fill_maison_likert()`](https://maison.profvincent.com/reference/scale_fill_maison_likert.md) | Agreement scales of 2 to 11 points, rust to green or `palette = "quiet"` |
-| [`maison_highlight()`](https://maison.profvincent.com/reference/maison_highlight.md) | One category in red, the rest in plum or `base = "olive"` |
-| [`maison_label_color()`](https://maison.profvincent.com/reference/maison_label_color.md) | Ink or warm_white for a label, whichever reads better on its fill |
+| [`maison_highlight()`](https://maison.profvincent.com/reference/maison_highlight.md) | For when you want to highlight one bar in a chart or other plot |
+| [`maison_label_color()`](https://maison.profvincent.com/reference/maison_label_color.md) | Light or dark labeling that reacts to the chart’s colors |
 | [`theme_maison_tt()`](https://maison.profvincent.com/reference/theme_maison_tt.md) | The table theme: `tt(df, theme = theme_maison_tt)` |
 | [`check_maison_fonts()`](https://maison.profvincent.com/reference/find_maison_fonts.md) | Which house fonts are installed, and how to get the rest |
 
@@ -131,10 +119,6 @@ Six things to know:
   groups, use
   [`maison_highlight()`](https://maison.profvincent.com/reference/maison_highlight.md),
   or pick a ramped palette.
-
-- **Red is for emphasis.** It is not a categorical color;
-  [`maison_highlight()`](https://maison.profvincent.com/reference/maison_highlight.md)
-  uses it.
 
 - **Charts have no outer margin**, so their edges align on a slide or
   page. If an axis label is cut off at the edge, add

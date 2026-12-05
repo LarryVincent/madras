@@ -71,7 +71,7 @@
 <p><strong>Status: 0.3.0, the first CRAN release candidate.</strong> The interface is frozen for this release. See <code>NEWS.md</code> for what changed since 0.2.0.</p>
 </blockquote>
 <div class="section level2">
-<h2 id="where-it-fits">Where it fits<a class="anchor" aria-label="anchor" href="#where-it-fits"></a>
+<h2 id="where-it-fits-in-a-tool-ecosystem">Where it fits in a tool ecosystem<a class="anchor" aria-label="anchor" href="#where-it-fits-in-a-tool-ecosystem"></a>
 </h2>
 <table class="table">
 <colgroup>
@@ -101,26 +101,25 @@
 </tr>
 </tbody>
 </table>
-<p>Analysis packages such as loom never set a color or a font. maison does, and only maison.</p>
 </div>
 <div class="section level2">
 <h2 id="principles">Principles<a class="anchor" aria-label="anchor" href="#principles"></a>
 </h2>
 <ul>
 <li>
-<strong>Type first.</strong> A strict typographic hierarchy (an 18 pt bold title, 12 pt subtitle, 9 pt axis titles and caption, flush-left headings) and almost no non-data ink. The approach owes a lot to <a href="https://github.com/hrbrmstr/hrbrthemes" class="external-link">hrbrthemes</a>; maison is built natively on ggplot2 rather than ported.</li>
+<strong>Type first.</strong> A strict typographic hierarchy and almost no “non-data ink.”</li>
 <li>
-<strong>One theme, many arguments.</strong> A single <code><a href="reference/theme_maison.html">theme_maison()</a></code> with arguments for font, size, grid and margins, not one function per variant.</li>
+<strong>One theme, many arguments.</strong> A single <code><a href="reference/theme_maison.html">theme_maison()</a></code> with arguments for font, size, grid and margins.</li>
 <li>
-<strong>Palettes ship with the theme.</strong> Categorical, sequential, diverging and Likert palettes are defined once, so no report hard-codes a hex value.</li>
+<strong>Palettes ship with the theme.</strong> Categorical, sequential, diverging and Likert palettes are defined once.</li>
 <li>
 <strong>Text on the chart matches the chart.</strong> Labels drawn with <code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_label()</a></code> inherit the theme’s font and type scale.</li>
 <li>
-<strong>Tables follow the same scale.</strong> The tinytable theme draws the rules, bold headers and alignment, and tags tables for Tweed and Twill’s stylesheet; typeface and size stay in CSS.</li>
+<strong>Tables follow the same scale.</strong> The tinytable theme draws the rules, bold headers and alignment, and tags tables using the same principles used in plots.</li>
 <li>
-<strong>Free fonts by default.</strong> The defaults are free Google fonts (Hanken Grotesk, Newsreader, IBM Plex Mono), and a licensed face such as Aktiv Grotesk can be swapped in. Fonts are found through systemfonts and drawn with ragg; maison bundles no font files.</li>
+<strong>Free fonts by default.</strong> The defaults are free Google fonts (Hanken Grotesk, Newsreader, IBM Plex Mono).</li>
 <li>
-<strong>No global state.</strong> Geom defaults and palettes travel inside the theme object. maison never calls <code><a href="https://ggplot2.tidyverse.org/reference/update_defaults.html" class="external-link">update_geom_defaults()</a></code> or sets <code>ggplot2.*</code> options, so nothing leaks from one document into the next.</li>
+<strong>No global state.</strong> Geom defaults and palettes travel inside the theme object.</li>
 <li>
 <strong>Light dependencies.</strong> ggplot2, scales and tinytable, and little else.</li>
 </ul>
@@ -149,7 +148,7 @@
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="op">)</span>      <span class="co"># picks up the maison theme and palette, no extra calls</span></span>
 <span></span>
 <span><span class="fu">tinytable</span><span class="fu">::</span><span class="fu"><a href="https://vincentarelbundock.github.io/tinytable/man/tt.html" class="external-link">tt</a></span><span class="op">(</span><span class="va">summary_tbl</span><span class="op">)</span>   <span class="co"># styled to match</span></span></code></pre></div>
-<p><code><a href="reference/set_maison.html">set_maison()</a></code> goes in each document’s setup chunk. It sets the default ggplot2 theme and the default tinytable theme, and nothing else.</p>
+<p>Use <code><a href="reference/set_maison.html">set_maison()</a></code> in a document’s setup chunk. It sets the default ggplot2 theme and the default tinytable theme.</p>
 <p>The pieces also work on their own:</p>
 <table class="table">
 <colgroup>
@@ -186,12 +185,11 @@
 </tr>
 <tr>
 <td><code><a href="reference/maison_highlight.html">maison_highlight()</a></code></td>
-<td>One category in red, the rest in plum or <code>base = "olive"</code>
-</td>
+<td>For when you want to highlight one bar in a chart or other plot</td>
 </tr>
 <tr>
 <td><code><a href="reference/maison_label_color.html">maison_label_color()</a></code></td>
-<td>Ink or warm_white for a label, whichever reads better on its fill</td>
+<td>Light or dark labeling that reacts to the chart’s colors</td>
 </tr>
 <tr>
 <td><code><a href="reference/theme_maison_tt.html">theme_maison_tt()</a></code></td>
@@ -249,7 +247,6 @@
 <li><p><strong>Likert charts need their scale.</strong> ggplot2 doesn’t apply theme palettes to ordered factors, so add <code><a href="reference/scale_fill_maison_likert.html">scale_fill_maison_likert()</a></code>. With long statement labels, <code>theme_maison(legend_location = "panel")</code> starts the legend where the bars start.</p></li>
 <li><p><strong>Horizontal bars need <code>grid = "X"</code>.</strong> The default grid suits vertical bars and time series. When values run along the x axis, including with <code><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip()</a></code>, use <code>theme_maison(grid = "X")</code>.</p></li>
 <li><p><strong>The categorical palette has eight colors, six on dark.</strong> One group too many is an error, not a recycled or invented color. Combine groups, use <code><a href="reference/maison_highlight.html">maison_highlight()</a></code>, or pick a ramped palette.</p></li>
-<li><p><strong>Red is for emphasis.</strong> It is not a categorical color; <code><a href="reference/maison_highlight.html">maison_highlight()</a></code> uses it.</p></li>
 <li><p><strong>Charts have no outer margin</strong>, so their edges align on a slide or page. If an axis label is cut off at the edge, add <code>plot_margin = margin(r = 12)</code>; <code>set_maison(plot_margin = )</code> sets a margin for every chart. <code>background = "transparent"</code> drops the background as well.</p></li>
 <li>
 <p><strong>Fonts must be installed.</strong> Run <code><a href="reference/find_maison_fonts.html">check_maison_fonts()</a></code> once per machine. A missing font gets one warning and charts fall back to the default sans. In Quarto, render figures with <code>ragg_png</code> so the fonts are used:</p>
