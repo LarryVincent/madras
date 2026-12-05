@@ -94,16 +94,16 @@ markets <- data.frame(
 markets$market <- reorder(markets$market, markets$score)
 
 ggplot(markets, aes(score, market, fill = market)) +
-  geom_col(width = 0.7, show.legend = FALSE) +
+  geom_col(show.legend = FALSE) +
   geom_text(
     aes(label = score, colour = after_scale(maison_label_color(fill))),
     hjust = 1.4, fontface = "bold"
   ) +
-  scale_fill_manual(values = maison_highlight(markets$market, "Denver", base = "olive")) +
+  scale_fill_manual(values = c(Denver = "#C0292D"), na.value = "#B8B6B7") +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
   labs(
     title = "Denver is the most satisfied market",
-    subtitle = "Satisfaction score, 0 to 100",
+    subtitle = "Satisfaction score (0 to 100)",
     x = NULL, y = NULL
   ) +
   theme_maison(base_family = "sans", grid = "") +
@@ -141,17 +141,20 @@ attributes$attribute <- reorder(attributes$attribute, attributes$after)
 top <- attributes[attributes$attribute == "Innovative", ]
 
 ggplot(attributes, aes(y = attribute)) +
-  geom_segment(aes(x = before, xend = after)) +
-  geom_point(aes(x = before), shape = 21, size = 3, fill = maison_colors[["warm_white"]]) +
-  geom_point(aes(x = after), size = 3) +
-  geom_point(aes(x = after), data = top, size = 3, colour = red) +
+  geom_segment(aes(x = before, xend = after), linewidth=1.5, alpha = 0.6) +
+  geom_point(aes(x = before), shape = 21, size = 3.5, fill = maison_colors[["warm_white"]]) +
+  geom_point(aes(x = after), size = 4) +
+  geom_point(aes(x = after), data = top, size = 4, colour = red) +
   labs(
     title = "Innovation moved the most",
     subtitle = "Percent agreeing, before (hollow) and after (solid) the campaign",
     x = NULL, y = NULL
   ) +
   theme_maison(base_family = "sans", grid = "X") +
-  theme(axis.text.y = element_text(hjust = 0))
+  theme(
+    axis.text.y = element_text(hjust = 0),
+    axis.text.x = element_text(size = 9, face = "bold")
+    )
 ```
 
 ![](gallery_files/figure-html/dumbbell-1.png)
@@ -194,11 +197,14 @@ ggplot(concepts, aes(score, concept)) +
   scale_x_continuous(limits = c(0, 10), breaks = seq(0, 10, 2)) +
   labs(
     title = "Concept A leads on appeal",
-    subtitle = "Appeal, 0 to 10. The dot is the mean.",
+    subtitle = "Appeal (0 to 10). The dot is the mean.",
     x = NULL, y = NULL
   ) +
   theme_maison(base_family = "sans", grid = "X") +
-  theme(axis.text.y = element_text(face = "bold", hjust = 0))
+  theme(
+    axis.text.y = element_text(face = "bold", hjust = 0),
+    axis.text.x = element_text(face = "bold", size = 9)
+    )
 ```
 
 ![](gallery_files/figure-html/boxplot-1.png)
@@ -323,14 +329,14 @@ quarters$share <- 18 + cumsum(rnorm(16, sd = 0.4)) + 2.5 * (1:16 > 5) + 2.5 * (1
 launches <- quarters[quarters$launch, ]
 
 ggplot(quarters, aes(quarter, share)) +
-  geom_line(linewidth = 1.25, alpha = 0.6) +
-  geom_point(size = 3.75) +
-  geom_point(data = launches, shape = 21, size = 6, stroke = 1, colour = red) +
+  geom_line(linewidth = 1.5, alpha = 0.6) +
+  geom_point(size = 4) +
+  geom_point(data = launches, shape = 21, size = 6.5, stroke = 1, colour = red) +
   geom_text(aes(label = "Launch"), data = launches, vjust = 2.8, size = small, colour = red) +
   scale_y_continuous(expand = expansion(mult = c(0.15, 0.05))) +
   labs(
     title = "Share steps up after each launch",
-    subtitle = "Market share by quarter, percent",
+    subtitle = "Market share by quarter (percent)",
     x = NULL, y = NULL
   ) +
   theme_maison(base_family = "sans")
